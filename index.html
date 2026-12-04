@@ -867,8 +867,8 @@ function ambStart(kind){ambStop();sndBtn();if(!ambOn||!kind)return;audioUnlock()
   // ночь в башне: тихий ветер за окном
   if(kind==="night"){const n=brown(4,2.5),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=300;g.gain.value=.1;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.05;lg.gain.value=.06;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
   // сад: тихое журчание воды в пруду
-  if(kind==="rose"||kind.startsWith("fountain")){const n=actx.createBufferSource();n.buffer=white(3);n.loop=true;const bp=actx.createBiquadFilter(),g=actx.createGain();bp.type="bandpass";bp.frequency.value=2400;bp.Q.value=.9;const fv=kind.startsWith("fountain")?2.2:1;g.gain.value=.012*fv;n.connect(bp).connect(g).connect(out);n.start();nodes.push(n);
-    const fl=()=>{bp.frequency.setTargetAtTime(1800+Math.random()*1600,actx.currentTime,.08);g.gain.setTargetAtTime((.008+Math.random()*.012)*fv,actx.currentTime,.1);later(fl,140)};fl()}
+  if(kind==="rose"||kind==="fountain"){const n=actx.createBufferSource();n.buffer=white(3);n.loop=true;const bp=actx.createBiquadFilter(),g=actx.createGain();bp.type="bandpass";bp.frequency.value=2400;bp.Q.value=.9;const fv=kind.startsWith("fountain")?2.2:1;g.gain.value=.012*fv;n.connect(bp).connect(g).connect(out);n.start();nodes.push(n);
+    bp.Q.value=.5;bp.frequency.value=1400;const lp2=actx.createBiquadFilter();lp2.type="lowpass";lp2.frequency.value=2500;bp.disconnect();bp.connect(lp2).connect(g);g.gain.value=.007*fv;const fl=()=>{bp.frequency.setTargetAtTime(1200+Math.random()*500,actx.currentTime,1.2);later(fl,1500)};fl()}
   // скрип крыльев мельницы и деревянных балок
   if(kind==="mill"||kind==="millin"){const creak=()=>{const t=actx.currentTime,o=actx.createOscillator(),f=actx.createBiquadFilter(),g=actx.createGain();o.type="sawtooth";const f0=kind==="mill"?95:120;o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f0*1.45,t+.35);o.frequency.linearRampToValueAtTime(f0*1.1,t+.6);
       f.type="bandpass";f.frequency.value=900;f.Q.value=3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==="mill"?.028:.02,t+.08);g.gain.linearRampToValueAtTime(0,t+.62);o.connect(f).connect(g).connect(out);o.start(t);o.stop(t+.7);
@@ -879,8 +879,6 @@ function ambStart(kind){ambStop();sndBtn();if(!ambOn||!kind)return;audioUnlock()
     const flick=()=>{gg.gain.setTargetAtTime(.01+Math.random()*.02,actx.currentTime,.05);later(flick,120)};flick()}
   // очаг: потрескивание огня, тиканье часов, тихая музыкальная шкатулка
   if(kind==="hearth"||kind==="momhearth"){const n=brown(3,2.2),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=220;g.gain.value=kind==="momhearth"?.09:.07;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.13;lg.gain.value=.03;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
-  // ожидание: мягкое «сердцебиение» малыша, очень тихо
-  if(kind==="momwait"){const beat=()=>{const t=actx.currentTime;[0,.32].forEach((d,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=62;g.gain.setValueAtTime(.0001,t+d);g.gain.linearRampToValueAtTime(i?.05:.08,t+d+.03);g.gain.exponentialRampToValueAtTime(.0005,t+d+.25);o.connect(g).connect(out);o.start(t+d);o.stop(t+d+.3)});later(beat,1500)};later(beat,1500)}
   }catch(_){}}
 function sndBtn(){const b=$("#ssnd");b.textContent=ambOn?"🔊 Звуки":"🔈 Включить звуки";b.setAttribute("aria-pressed",ambOn)}
 $("#ssnd").addEventListener("click",()=>{ambOn=!ambOn;if(ambOn&&scC){const L=LANDS.find(x=>x.id===curLand);ambStart(!$("#vLand").classList.contains("hidden")&&L&&L.hero&&L.hero.sound?L.hero.sound:scC.scene.views[scView].sound)}else{ambStop();sndBtn()}});
