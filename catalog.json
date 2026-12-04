@@ -498,7 +498,7 @@
      "main": {
       "sound": "rose",
       "t": {
-       "img": "scenes/lyubov-t-1254.webp",
+       "img": "scenes/lyubov-t-1200.webp",
        "ratio": 1,
        "spots": {
         "sama-sebe-tsenna": [
@@ -527,7 +527,8 @@
          "y": 76,
          "w": 28
         }
-       ]
+       ],
+       "hi": "scenes/lyubov-t-2400.webp"
       },
       "w": {
        "img": "scenes/lyubov-w-1920.webp",
