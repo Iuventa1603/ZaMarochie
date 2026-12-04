@@ -105,6 +105,34 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .castle b{display:block;font-family:Bonche,Georgia,serif;font-weight:400;font-size:26px}.castle small{color:var(--fg2);font-size:15px}
 .castle:hover{border-color:rgba(255,230,180,.8)}
 .zone{font-family:Bonche,Georgia,serif;font-weight:400;font-size:24px;margin:28px 0 12px;color:var(--fg2)}
+.ksearch{display:flex;gap:8px;margin:4px 0 12px}
+.ksearch input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 16px;border-radius:999px;border:1px solid rgba(255,230,180,.4);background:rgba(255,255,255,.08);color:var(--fg);outline:none}
+.ksearch input::placeholder{color:var(--fg3)}
+.ksearch input:focus{border-color:rgba(255,230,180,.85)}
+.ksearch button{font:inherit;font-size:15px;padding:0 18px;border-radius:999px;border:0;background:#f0d29a;color:#3a2a1a;cursor:pointer}
+.kfound{margin:0 0 12px;padding:12px 16px;border-radius:16px;background:rgba(255,230,180,.12);border:1px solid rgba(255,230,180,.35);font-size:15px;color:var(--fg2)}
+.kfound b{color:var(--fg);font-weight:400;font-family:Bonche,Georgia,serif;font-size:19px}
+.kfound button{margin-left:6px;font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:0;background:#f0d29a;color:#3a2a1a;cursor:pointer}
+.kmap{position:relative;width:100%;height:min(150vw,82vh);max-height:1100px;overflow:hidden;border-radius:22px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:#3b3560;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.kmap::before{content:"";position:absolute;inset:-40px;background:url(map/kingdom-1024.webp) center/cover;filter:blur(28px) brightness(.7);opacity:.9}
+.kmap.drag{cursor:grabbing}
+.kworld{position:absolute;left:0;top:0;width:1000px;height:1500px;transform-origin:0 0;will-change:transform}
+.kimg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.khot{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.khot .hot{fill:rgba(255,240,200,0);stroke:rgba(255,236,190,0);stroke-width:4;cursor:pointer;transition:fill .3s,stroke .3s}
+.khot .hot:hover,.khot .hot.lit{fill:rgba(255,240,200,.22);stroke:rgba(255,236,190,.95)}
+.khot .hot.lit{animation:litpulse 1.4s ease-in-out 3}
+@keyframes litpulse{50%{fill:rgba(255,240,200,.05);stroke-width:10}}
+.klbls{position:absolute;inset:0;pointer-events:none}
+.klbl{position:absolute;width:max-content;opacity:0;transition:opacity .35s;transform:translate(-50%,0) scale(var(--inv,1));transform-origin:50% 0;white-space:nowrap;font-family:Bonche,Georgia,serif;font-size:14px;line-height:1.05;text-align:center;color:#fffaf0;padding:3px 9px 4px;border-radius:10px;background:rgba(40,28,60,.62);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.kmap.near .klbl{opacity:1}
+.kmap.near .khint{opacity:0}
+.khint{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:max-content;max-width:86%;text-align:center;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(30,22,50,.66);color:#fff6e6;pointer-events:none;transition:opacity .4s;backdrop-filter:blur(4px)}
+.klbl.castle{font-size:17px;background:rgba(90,50,30,.7)}
+.kctl{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}
+.kctl button{width:40px;height:40px;border-radius:12px;border:0;background:rgba(30,22,50,.7);color:#fff6e6;font-size:22px;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}
+.ztitle{margin-top:34px}
+h3.zone{font-size:20px;margin:18px 0 10px}
 .zname{font-family:Kalissa,Georgia,serif;color:var(--gold,#e9c48a);white-space:nowrap}
 .psub{font-family:Bonche,Georgia,serif;font-size:clamp(20px,2.6vw,26px);color:var(--fg2);margin:0 0 14px}
 .phint{text-align:center;font-size:14px;color:var(--fg3);margin:0 0 clamp(22px,4vh,36px)}
@@ -248,15 +276,26 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
       <h1 class="welcome">Добро пожаловать в&nbsp;королевство <span class="zname">Замарочье</span></h1>
       <p class="psub">волшебное королевство, где решаются все заморочки</p>
       <p class="lead">Здесь у&nbsp;каждой заморочки есть своё место. Бессонница живёт в&nbsp;Башне Сладкого Сна, старые обиды несут на&nbsp;Мельницу «Всё Перемелется», а&nbsp;тех, кто устал быть сильной, ждёт Долина Отдыха. Найди место, где живёт то, что тревожит тебя сейчас, и&nbsp;загляни в&nbsp;его уголки: в&nbsp;каждом на&nbsp;полке ждёт сказка, которая распутает этот узелок, пока ты слушаешь.</p>
-      <button class="castle" id="castle" aria-label="Замок: Королевская библиотека — все сказки и подписка">
-        <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M14 76V40h10v-8h8v8h8V24h-5l15-18 15 18h-5v16h8v-8h8v8h10v36z" /><path d="M52 76V60a8 8 0 0 1 16 0v16M22 50h6v8h-6zM92 50h6v8h-6zM57 32h6v8h-6z" fill="none"/><path d="M60 6V0l8 3-8 3" /></svg>
-        <span><b>Замок Замарочья</b><small>Королевская библиотека: все сказки и подписка</small></span>
-      </button>
-      <h2 class="zone">В стенах королевства</h2>
+      <form class="ksearch" id="ksearch" autocomplete="off">
+        <input id="kq" type="search" enterkeyhint="search" placeholder="Что тебя тревожит? Например: не могу уснуть" aria-label="Что тебя тревожит?">
+        <button type="submit">Найти</button>
+      </form>
+      <div class="kfound hidden" id="kfound"></div>
+      <div class="kmap" id="kmap" aria-label="Карта королевства Замарочье">
+        <div class="kworld" id="kworld">
+          <img class="kimg" id="kimg" src="map/kingdom-1024.webp" alt="" draggable="false">
+          <svg class="khot" id="khot" viewBox="0 0 1000 1500" aria-hidden="true"></svg>
+          <div class="klbls" id="klbls"></div>
+        </div>
+        <div class="khint">Приблизь — и появятся названия мест</div><div class="kctl"><button id="kin" aria-label="Приблизить">+</button><button id="kout" aria-label="Отдалить">−</button><button id="kfit" aria-label="Показать всё королевство">⤢</button></div>
+      </div>
+      <p class="phint">Приближай карту пальцами, двигай её и касайся мест. Замок наверху — Королевская библиотека.</p>
+      <h2 class="zone ztitle">Или выбери из списка</h2>
+      <h3 class="zone">В стенах королевства</h3>
       <div class="lands" id="zIn"></div>
-      <h2 class="zone">Ворота</h2>
+      <h3 class="zone">Ворота</h3>
       <div class="lands" id="zGate"></div>
-      <h2 class="zone">За стенами</h2>
+      <h3 class="zone">За стенами</h3>
       <div class="lands" id="zOut"></div>
     </div>
     <div class="view hidden" id="vCountry">
@@ -304,10 +343,10 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 <audio id="aud" preload="none"></audio>
 <script>
 {
-let T=[],LANDS=[],COUNTRIES=[];
+let T=[],LANDS=[],COUNTRIES=[],KING={};
 /* каталог земель и сказок — один файл для Телеграма, Макса и сайта */
 const catalogReady=fetch("catalog.json",{cache:"no-cache"}).then(r=>r.json()).then(c=>{
-  COUNTRIES=c.countries||[];LANDS=c.cities||c.lands||[];
+  COUNTRIES=c.countries||[];KING=c.kingdom||{};LANDS=c.cities||c.lands||[];
   T=(c.tales||[]).map(x=>({t:x.title,land:x.city||x.land,a:x.preview||"",tag:x.tag,who:x.who,d:x.duration||"",when:x.when,c:x.color,x:x.ink,h:x.height||.9,w:x.width||58}));
 }).catch(e=>{console.log("Каталог не загрузился",e)});
 const $=s=>document.querySelector(s);
@@ -383,11 +422,78 @@ function talesIn(country){const ids=LANDS.filter(l=>l.country===country).map(l=>
 function card(C,k){const cities=LANDS.filter(l=>l.country===C.id),bs=talesIn(C.id);
   return `<button class="land" data-c="${esc(C.id)}" style="--k:${k};--lc:${esc(C.color)}"><span class="ico">${glyph(C.glyph)}</span><b>${esc(C.name)}</b><small>${esc(C.sub)}</small><span class="cities">${cities.map(l=>esc(l.name)).join(" · ")}</span>${bs.length?`<span class="cnt">${bs.length} ${plural(bs.length)}</span>`:`<span class="cnt">скоро</span>`}</button>`}
 function renderPlanet(){
+  renderMap();
   let k=0;for(const [z,el] of [["in","#zIn"],["gate","#zGate"],["out","#zOut"]])$(el).innerHTML=COUNTRIES.filter(C=>(C.zone||"out")===z).map(C=>card(C,k++)).join("");
 }
 function pickCountry(e){const b=e.target.closest(".land");if(b)showCountry(b.dataset.c)}
 for(const z of ["#zIn","#zGate","#zOut"])$(z).addEventListener("click",pickCountry);
-$("#castle").addEventListener("click",()=>$("#subs").scrollIntoView({behavior:"smooth"}));
+
+
+/* ---------- карта королевства: приближение, перетаскивание, касание мест, поиск ---------- */
+const kmap=$("#kmap"),kworld=$("#kworld"),kimg=$("#kimg"),khot=$("#khot"),klbls=$("#klbls");
+let ks=1,kx=0,ky=0,kfitS=1,kanim=null;
+const MAXZ=6;
+function kbox(){return {w:kmap.clientWidth,h:kmap.clientHeight}}
+function kclamp(){const {w,h}=kbox();const W=1000*ks,H=1500*ks;
+  kx=W<=w?(w-W)/2:Math.min(0,Math.max(w-W,kx));ky=H<=h?(h-H)/2:Math.min(0,Math.max(h-H,ky))}
+function kapply(){kclamp();kworld.style.transform=`translate(${kx}px,${ky}px) scale(${ks})`;kworld.style.setProperty("--inv",(1/ks).toFixed(4));kmap.classList.toggle("near",1000*ks>=720);
+  if(ks/kfitS>1.6&&!kimg.dataset.hi){kimg.dataset.hi=1;const im=new Image();im.onload=()=>{kimg.src=im.src};im.src="map/kingdom-4096.webp"}}
+function kfit(){const {w,h}=kbox();if(!w||!h)return;kfitS=Math.min(w/1000,h/1500);ks=kfitS;kx=0;ky=0;kapply()}
+function kzoomAt(f,px,py){const n=Math.min(kfitS*MAXZ,Math.max(kfitS,ks*f));const r=n/ks;kx=px-(px-kx)*r;ky=py-(py-ky)*r;ks=n;kapply()}
+function kfly(s2,cx,cy,ms=650,done){ // cx,cy — точка карты (0..1000, 0..1500), которую ставим в центр
+  cancelAnimationFrame(kanim);const {w,h}=kbox();const s0=ks,x0=kx,y0=ky;s2=Math.min(kfitS*MAXZ,Math.max(kfitS,s2));
+  const x1=w/2-cx*s2,y1=h/2-cy*s2,t0=performance.now();if(reduce)ms=1;
+  const step=t=>{let p=Math.min(1,(t-t0)/ms);p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;ks=s0+(s2-s0)*p;kx=x0+(x1-x0)*p;ky=y0+(y1-y0)*p;kapply();if(p<1)kanim=requestAnimationFrame(step);else done&&done()};
+  kanim=requestAnimationFrame(step)}
+function renderMap(){
+  const C0=KING.castle||{x:53,y:6,r:13};
+  khot.innerHTML=`<circle class="hot" data-c="__castle" cx="${C0.x*10}" cy="${C0.y*15}" r="${C0.r*10}"/>`+COUNTRIES.filter(C=>C.map).map(C=>`<circle class="hot" data-c="${esc(C.id)}" cx="${C.map.x*10}" cy="${C.map.y*15}" r="${C.map.r*10}"><title>${esc(C.name)}</title></circle>`).join("");
+  klbls.innerHTML=`<div class="klbl castle" style="left:${C0.x}%;top:${(C0.y*15+C0.r*10*.75)/15}%">Замок · Королевская библиотека</div>`+COUNTRIES.filter(C=>C.map).map(C=>`<div class="klbl" style="left:${C.map.x}%;top:${(C.map.y*15+C.map.r*10*.62)/15}%">${esc(C.name)}</div>`).join("");
+  requestAnimationFrame(kfit);
+}
+function kopen(id){
+  if(id==="__castle"){$("#subs").scrollIntoView({behavior:"smooth"});return}
+  const C=COUNTRIES.find(x=>x.id===id);if(!C)return;
+  try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred("light")}catch(_){}
+  kfly(kfitS*3.2,C.map.x*10,C.map.y*15,600,()=>setTimeout(()=>showCountry(id),120));
+}
+const kp=new Map();let kpan=null,kpinch=null,ktap=null,klastTap=0;
+kmap.addEventListener("pointerdown",e=>{if(e.target.closest(".kctl"))return;cancelAnimationFrame(kanim);kp.set(e.pointerId,{x:e.clientX,y:e.clientY});try{kmap.setPointerCapture(e.pointerId)}catch(_){}
+  const r=kmap.getBoundingClientRect();
+  if(kp.size===1){kpan={x:e.clientX,y:e.clientY,kx,ky};ktap={x:e.clientX,y:e.clientY,t:performance.now(),moved:0};kmap.classList.add("drag")}
+  else if(kp.size===2){const [a,b]=[...kp.values()];kpinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:ks,mx:(a.x+b.x)/2-r.left,my:(a.y+b.y)/2-r.top,kx,ky};ktap=null}});
+kmap.addEventListener("pointermove",e=>{if(!kp.has(e.pointerId))return;kp.set(e.pointerId,{x:e.clientX,y:e.clientY});const r=kmap.getBoundingClientRect();
+  if(kpinch&&kp.size>=2){const [a,b]=[...kp.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const mx=(a.x+b.x)/2-r.left,my=(a.y+b.y)/2-r.top;
+    const n=Math.min(kfitS*MAXZ,Math.max(kfitS,kpinch.s*d/kpinch.d));const q=n/kpinch.s;ks=n;kx=mx-(kpinch.mx-kpinch.kx)*q;ky=my-(kpinch.my-kpinch.ky)*q;kapply()}
+  else if(kpan){const dx=e.clientX-kpan.x,dy=e.clientY-kpan.y;if(ktap)ktap.moved=Math.max(ktap.moved,Math.hypot(dx,dy));kx=kpan.kx+dx;ky=kpan.ky+dy;kapply()}});
+function kup(e){if(!kp.has(e.pointerId))return;kp.delete(e.pointerId);try{kmap.releasePointerCapture(e.pointerId)}catch(_){}
+  if(kp.size===1){const [a]=[...kp.values()];kpan={x:a.x,y:a.y,kx,ky};kpinch=null;return}
+  kmap.classList.remove("drag");kpan=null;kpinch=null;
+  if(e.type==="pointerup"&&ktap&&ktap.moved<8&&performance.now()-ktap.t<500){
+    const now=performance.now(),el=document.elementFromPoint(e.clientX,e.clientY),hot=el&&el.closest&&el.closest(".hot");
+    if(hot){kopen(hot.dataset.c)}
+    else if(now-klastTap<320){const r=kmap.getBoundingClientRect();cancelAnimationFrame(kanim);kzoomAt(2,e.clientX-r.left,e.clientY-r.top);klastTap=0}
+    else klastTap=now}
+  ktap=null}
+kmap.addEventListener("pointerup",kup);kmap.addEventListener("pointercancel",kup);
+kmap.addEventListener("wheel",e=>{e.preventDefault();const r=kmap.getBoundingClientRect();cancelAnimationFrame(kanim);kzoomAt(Math.exp(-e.deltaY*.0018),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$("#kin").addEventListener("click",()=>{const {w,h}=kbox();kfly(ks*1.8,(w/2-kx)/ks,(h/2-ky)/ks,350)});
+$("#kout").addEventListener("click",()=>{const {w,h}=kbox();kfly(ks/1.8,(w/2-kx)/ks,(h/2-ky)/ks,350)});
+$("#kfit").addEventListener("click",()=>kfly(kfitS,500,750,450));
+new ResizeObserver(()=>{const {w,h}=kbox();if(!w||!h)return;const was=!kfitS||ks<=kfitS*1.01||kfitS<.01;kfitS=Math.min(w/1000,h/1500);if(was)kfit();else kapply()}).observe(kmap);
+/* поиск: «что тебя тревожит» → подлетаем к месту */
+const kstem=w=>w.toLowerCase().replace(/ё/g,"е").replace(/[^а-яa-z]/g,"").slice(0,5);
+$("#ksearch").addEventListener("submit",e=>{e.preventDefault();const q=$("#kq").value.trim();if(!q)return;$("#kq").blur();
+  const words=q.split(/\s+/).map(kstem).filter(w=>w.length>=3);let best=null,bs=0;
+  for(const C of COUNTRIES){const blob=[C.name,C.sub,C.keys||"",...LANDS.filter(l=>l.country===C.id).map(l=>l.name+" "+(l.sub||"")+" "+(l.about||""))].join(" ").toLowerCase().replace(/ё/g,"е");
+    let sc=0;for(const w of words)if(blob.includes(w))sc+=(C.keys||"").toLowerCase().includes(w)?2:1;if(sc>bs){bs=sc;best=C}}
+  const f=$("#kfound");f.classList.remove("hidden");
+  if(!best){f.innerHTML="Не нашла такое место. Попробуй сказать по-другому — или напиши боту, он поможет подобрать сказку.";return}
+  f.innerHTML=`Похоже, тебе сюда: <b>${esc(best.name)}</b><button id="kgo">Зайти</button>`;$("#kgo").onclick=()=>showCountry(best.id);
+  kmap.scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(()=>kfly(kfitS*2.6,best.map.x*10,best.map.y*15,900,()=>{const h=khot.querySelector(`[data-c="${best.id}"]`);if(h){h.classList.remove("lit");void h.getBBox();h.classList.add("lit");setTimeout(()=>h.classList.remove("lit"),4500)}}),350)});
+try{tg&&tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(_){}
+
 function setView(id){for(const v of ["vPlanet","vCountry","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
 function showCountry(id){
   const C=COUNTRIES.find(x=>x.id===id);if(!C)return;curCountry=id;curLand=null;
