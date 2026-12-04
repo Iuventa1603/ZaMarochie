@@ -796,6 +796,10 @@ const MUSIC={
   lakeboat:{root:293.7,scale:MAJ,chords:[[0,4,7,11],[-3,0,4,7],[5,9,12,16],[0,4,7,14]],bar:6,beat:1,inst:"flute",mel:.03,pad:.03,rest:.45},  // ре мажор, лодочка покачивается — флейта
   lakestone:{root:220,scale:MAJ,chords:[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],bar:4.5,beat:.8,inst:"harp",mel:.045,pad:.035,rest:.3,start:4},     // ля мажор, твёрдо и тепло — опора
   lakecalm:{root:261.6,scale:MAJ,chords:[[0,4,7,11],[0,4,7,14],[5,9,12,16],[5,9,12,14]],bar:8,beat:1.6,inst:"bell",mel:.022,pad:.035,rest:.55,padCut:500}, // до мажор, ритм спокойного дыхания: вдох-выдох по 4 секунды
+  bridge:{root:349.2,scale:LYD,chords:[[0,4,7,11],[2,6,9,14],[-3,0,4,7],[-5,-1,2,7]],bar:5,beat:.85,inst:"harp",mel:.045,pad:.032,rest:.3},       // фа лидийский — романтичная арфа над рекой
+  bridgemid:{root:233.1,scale:MAJ,chords:[[0,4,7,11],[-3,0,4,7],[-7,-3,0,4],[-5,-1,2,5]],bar:4.8,beat:.8,inst:"flute",mel:.035,pad:.035,rest:.3}, // си-бемоль мажор — нежная флейта, «встреча посередине»
+  bridgelamp:{root:220,scale:MAJ,chords:[[-3,0,4],[5,9,12],[0,4,7],[7,11,14]],bar:5.5,beat:.75,inst:"box",mel:.035,pad:.03,rest:.35},            // из минора в мажор — шкатулка, примирение
+  bridgewillow:{root:293.7,scale:MAJ,chords:[[0,4,7,11],[5,9,12,16],[2,5,9,12],[7,11,14,17]],bar:6.5,beat:1.05,inst:"harp",mel:.035,pad:.035,rest:.45}, // ре мажор — медленная, доверительная арфа под ивой
   rose:{root:440,scale:LYD,chords:[[0,4,7,11],[2,6,9,14],[-1,2,7,11],[0,4,7,14]],bar:5,beat:.8,inst:"harp",mel:.045,pad:.032,rest:.3},        // ля лидийский, мечтательная арфа — сад
 };
 /* звуки долины: ветер в траве, птицы, тихие тёплые аккорды (синтез, без файлов) */
@@ -840,7 +844,7 @@ function ambStart(kind){ambStop();sndBtn();if(!ambOn||!kind)return;audioUnlock()
       step++;later(melody,d*1000)};
     later(melody,1800)}}
   // птицы
-  if(kind==="valley"||kind==="garden"||kind==="mill"||kind==="sunny"||kind==="rose"||kind==="lake"||kind==="lakestone"){const bird=()=>{const t=actx.currentTime+.05,o=actx.createOscillator(),g=actx.createGain(),f0=2200+Math.random()*1800,k=2+Math.floor(Math.random()*4);
+  if(kind==="valley"||kind==="garden"||kind==="mill"||kind==="sunny"||kind==="rose"||kind==="lake"||kind==="lakestone"||kind==="bridge"||kind==="bridgewillow"){const bird=()=>{const t=actx.currentTime+.05,o=actx.createOscillator(),g=actx.createGain(),f0=2200+Math.random()*1800,k=2+Math.floor(Math.random()*4);
     o.type="sine";g.gain.setValueAtTime(0,t);for(let j=0;j<k;j++){const tt=t+j*(.09+Math.random()*.06);o.frequency.setValueAtTime(f0,tt);o.frequency.exponentialRampToValueAtTime(f0*(1.3+Math.random()*.4),tt+.06);g.gain.linearRampToValueAtTime(.022,tt+.01);g.gain.linearRampToValueAtTime(0,tt+.07)}
     const pan=actx.createStereoPanner?actx.createStereoPanner():null;if(pan){pan.pan.value=Math.random()*1.6-.8;o.connect(g).connect(pan).connect(out)}else o.connect(g).connect(out);o.start(t);o.stop(t+k*.16+.1);
     later(bird,(kind==="garden"?2600:1800)+Math.random()*4200)};later(bird,1200)}
@@ -850,7 +854,7 @@ function ambStart(kind){ambStop();sndBtn();if(!ambOn||!kind)return;audioUnlock()
 
 
   // озеро: тихий плеск у берега
-  if(kind&&kind.startsWith("lake")){const wb=white(2),lap=()=>{const t=actx.currentTime,n=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();n.buffer=wb;f.type="bandpass";f.frequency.value=600+Math.random()*500;f.Q.value=1.2;
+  if(kind&&(kind.startsWith("lake")||kind.startsWith("bridge"))){const wb=white(2),lap=()=>{const t=actx.currentTime,n=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();n.buffer=wb;f.type="bandpass";f.frequency.value=600+Math.random()*500;f.Q.value=1.2;
       const d=.6+Math.random()*.6;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==="lakecalm"?.025:.04,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d);n.connect(f).connect(g).connect(out);n.start(t);n.stop(t+d+.05);
       later(lap,(kind==="lakecalm"?2500:1500)+Math.random()*2500)};later(lap,700);
     if(kind!=="lakecalm"){const n=brown(4,2.5),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=450;g.gain.value=.08;n.connect(lp).connect(g).connect(out);n.start()}}
