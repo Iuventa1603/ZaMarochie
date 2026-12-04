@@ -116,6 +116,8 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .kmap{position:relative;width:100%;height:min(150vw,82vh);max-height:1100px;overflow:hidden;border-radius:22px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:#3b3560;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .kmap::before{content:"";position:absolute;inset:-40px;background:url(map/kingdom-1024.webp) center/cover;filter:blur(28px) brightness(.7);opacity:.9}
 .kmap.drag{cursor:grabbing}
+.kmap.wide{width:100vw;margin-left:calc(50% - 50vw);height:auto;aspect-ratio:16/9;max-height:92vh;max-width:none;border-radius:0}
+.kmap.wide::before{background-image:url(map/kingdom-wide-1600.webp)}
 .kworld{position:absolute;left:0;top:0;width:1000px;height:1500px;transform-origin:0 0;will-change:transform}
 .kimg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .khot{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -127,9 +129,9 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .klbl{position:absolute;width:max-content;opacity:0;transition:opacity .35s;transform:translate(-50%,0) scale(var(--inv,1));transform-origin:50% 0;white-space:nowrap;font-family:Bonche,Georgia,serif;font-size:14px;line-height:1.05;text-align:center;color:#fffaf0;padding:3px 9px 4px;border-radius:10px;background:rgba(40,28,60,.62);box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .kmap.near .klbl{opacity:1}
 .kmap.near .khint{opacity:0}
-.khint{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:max-content;max-width:86%;text-align:center;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(30,22,50,.66);color:#fff6e6;pointer-events:none;transition:opacity .4s;backdrop-filter:blur(4px)}
+.khint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:max-content;max-width:86%;text-align:center;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(30,22,50,.66);color:#fff6e6;pointer-events:none;transition:opacity .4s;backdrop-filter:blur(4px)}
 .klbl.castle{font-size:17px;background:rgba(90,50,30,.7)}
-.kctl{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}
+.kctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 .kctl button{width:40px;height:40px;border-radius:12px;border:0;background:rgba(30,22,50,.7);color:#fff6e6;font-size:22px;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}
 .ztitle{margin-top:34px}
 h3.zone{font-size:20px;margin:18px 0 10px}
@@ -431,31 +433,40 @@ for(const z of ["#zIn","#zGate","#zOut"])$(z).addEventListener("click",pickCount
 
 /* ---------- карта королевства: приближение, перетаскивание, касание мест, поиск ---------- */
 const kmap=$("#kmap"),kworld=$("#kworld"),kimg=$("#kimg"),khot=$("#khot"),klbls=$("#klbls");
-let ks=1,kx=0,ky=0,kfitS=1,kanim=null;
+let ks=1,kx=0,ky=0,kfitS=1,kanim=null,KW=1000,KH=1500,kwide=false;
+const kpos=C=>kwide?(C.mapw||C.map):C.map;
 const MAXZ=6;
 function kbox(){return {w:kmap.clientWidth,h:kmap.clientHeight}}
-function kclamp(){const {w,h}=kbox();const W=1000*ks,H=1500*ks;
+function kclamp(){const {w,h}=kbox();const W=KW*ks,H=KH*ks;
   kx=W<=w?(w-W)/2:Math.min(0,Math.max(w-W,kx));ky=H<=h?(h-H)/2:Math.min(0,Math.max(h-H,ky))}
-function kapply(){kclamp();kworld.style.transform=`translate(${kx}px,${ky}px) scale(${ks})`;kworld.style.setProperty("--inv",(1/ks).toFixed(4));kmap.classList.toggle("near",1000*ks>=720);
-  if(ks/kfitS>1.6&&!kimg.dataset.hi){kimg.dataset.hi=1;const im=new Image();im.onload=()=>{kimg.src=im.src};im.src="map/kingdom-4096.webp"}}
-function kfit(){const {w,h}=kbox();if(!w||!h)return;kfitS=Math.min(w/1000,h/1500);ks=kfitS;kx=0;ky=0;kapply()}
+function kapply(){kclamp();kworld.style.transform=`translate(${kx}px,${ky}px) scale(${ks})`;kworld.style.setProperty("--inv",(1/ks).toFixed(4));kmap.classList.toggle("near",KW*ks>=(kwide?1700:720));
+  if(ks/kfitS>1.5&&!kimg.dataset.hi){kimg.dataset.hi=1;const want=kwide?"map/kingdom-wide-4800.webp":"map/kingdom-4096.webp";const im=new Image();im.onload=()=>{if(kimg.dataset.hi==="1")kimg.src=want};im.src=want}}
+function kfit(){const {w,h}=kbox();if(!w||!h)return;kfitS=Math.min(w/KW,h/KH);ks=kfitS;kx=0;ky=0;kapply()}
 function kzoomAt(f,px,py){const n=Math.min(kfitS*MAXZ,Math.max(kfitS,ks*f));const r=n/ks;kx=px-(px-kx)*r;ky=py-(py-ky)*r;ks=n;kapply()}
 function kfly(s2,cx,cy,ms=650,done){ // cx,cy — точка карты (0..1000, 0..1500), которую ставим в центр
   cancelAnimationFrame(kanim);const {w,h}=kbox();const s0=ks,x0=kx,y0=ky;s2=Math.min(kfitS*MAXZ,Math.max(kfitS,s2));
   const x1=w/2-cx*s2,y1=h/2-cy*s2,t0=performance.now();if(reduce)ms=1;
   const step=t=>{let p=Math.min(1,(t-t0)/ms);p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;ks=s0+(s2-s0)*p;kx=x0+(x1-x0)*p;ky=y0+(y1-y0)*p;kapply();if(p<1)kanim=requestAnimationFrame(step);else done&&done()};
   kanim=requestAnimationFrame(step)}
+function kmode(){
+  kwide=innerWidth>=900;KW=kwide?1600:1000;KH=kwide?900:1500;
+  kmap.classList.toggle("wide",kwide);kworld.style.width=KW+"px";kworld.style.height=KH+"px";khot.setAttribute("viewBox",`0 0 ${KW} ${KH}`);
+  delete kimg.dataset.hi;kimg.src=kwide?"map/kingdom-wide-1600.webp":"map/kingdom-1024.webp";
+}
 function renderMap(){
-  const C0=KING.castle||{x:53,y:6,r:13};
-  khot.innerHTML=`<circle class="hot" data-c="__castle" cx="${C0.x*10}" cy="${C0.y*15}" r="${C0.r*10}"/>`+COUNTRIES.filter(C=>C.map).map(C=>`<circle class="hot" data-c="${esc(C.id)}" cx="${C.map.x*10}" cy="${C.map.y*15}" r="${C.map.r*10}"><title>${esc(C.name)}</title></circle>`).join("");
-  klbls.innerHTML=`<div class="klbl castle" style="left:${C0.x}%;top:${(C0.y*15+C0.r*10*.75)/15}%">Замок · Королевская библиотека</div>`+COUNTRIES.filter(C=>C.map).map(C=>`<div class="klbl" style="left:${C.map.x}%;top:${(C.map.y*15+C.map.r*10*.62)/15}%">${esc(C.name)}</div>`).join("");
+  kmode();
+  const C0=(kwide?KING.castlew:KING.castle)||{x:53,y:6,r:13};
+  const X=p=>p.x*KW/100,Y=p=>p.y*KH/100,Rr=p=>p.r*KW/100;
+  khot.innerHTML=`<circle class="hot" data-c="__castle" cx="${X(C0)}" cy="${Y(C0)}" r="${Rr(C0)}"/>`+COUNTRIES.filter(kpos).map(C=>{const p=kpos(C);return `<circle class="hot" data-c="${esc(C.id)}" cx="${X(p)}" cy="${Y(p)}" r="${Rr(p)}"><title>${esc(C.name)}</title></circle>`}).join("");
+  const top=(p,k)=>(Y(p)+Rr(p)*k)/KH*100;
+  klbls.innerHTML=`<div class="klbl castle" style="left:${C0.x}%;top:${top(C0,.75)}%">Замок · Королевская библиотека</div>`+COUNTRIES.filter(kpos).map(C=>{const p=kpos(C);return `<div class="klbl" style="left:${p.x}%;top:${top(p,.62)}%">${esc(C.name)}</div>`}).join("");
   requestAnimationFrame(kfit);
 }
 function kopen(id){
   if(id==="__castle"){$("#subs").scrollIntoView({behavior:"smooth"});return}
   const C=COUNTRIES.find(x=>x.id===id);if(!C)return;
   try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred("light")}catch(_){}
-  kfly(kfitS*3.2,C.map.x*10,C.map.y*15,600,()=>setTimeout(()=>showCountry(id),120));
+  {const p=kpos(C);kfly(kfitS*(kwide?4:3.2),p.x*KW/100,p.y*KH/100,600,()=>setTimeout(()=>showCountry(id),120))}
 }
 const kp=new Map();let kpan=null,kpinch=null,ktap=null,klastTap=0;
 kmap.addEventListener("pointerdown",e=>{if(e.target.closest(".kctl"))return;cancelAnimationFrame(kanim);kp.set(e.pointerId,{x:e.clientX,y:e.clientY});try{kmap.setPointerCapture(e.pointerId)}catch(_){}
@@ -479,8 +490,8 @@ kmap.addEventListener("pointerup",kup);kmap.addEventListener("pointercancel",kup
 kmap.addEventListener("wheel",e=>{e.preventDefault();const r=kmap.getBoundingClientRect();cancelAnimationFrame(kanim);kzoomAt(Math.exp(-e.deltaY*.0018),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 $("#kin").addEventListener("click",()=>{const {w,h}=kbox();kfly(ks*1.8,(w/2-kx)/ks,(h/2-ky)/ks,350)});
 $("#kout").addEventListener("click",()=>{const {w,h}=kbox();kfly(ks/1.8,(w/2-kx)/ks,(h/2-ky)/ks,350)});
-$("#kfit").addEventListener("click",()=>kfly(kfitS,500,750,450));
-new ResizeObserver(()=>{const {w,h}=kbox();if(!w||!h)return;const was=!kfitS||ks<=kfitS*1.01||kfitS<.01;kfitS=Math.min(w/1000,h/1500);if(was)kfit();else kapply()}).observe(kmap);
+$("#kfit").addEventListener("click",()=>kfly(kfitS,KW/2,KH/2,450));
+new ResizeObserver(()=>{if((innerWidth>=900)!==kwide&&COUNTRIES.length){renderMap();return}const {w,h}=kbox();if(!w||!h)return;const was=!kfitS||ks<=kfitS*1.01||kfitS<.01;kfitS=Math.min(w/KW,h/KH);if(was)kfit();else kapply()}).observe(kmap);
 /* поиск: «что тебя тревожит» → подлетаем к месту */
 const kstem=w=>w.toLowerCase().replace(/ё/g,"е").replace(/[^а-яa-z]/g,"").slice(0,5);
 $("#ksearch").addEventListener("submit",e=>{e.preventDefault();const q=$("#kq").value.trim();if(!q)return;$("#kq").blur();
@@ -491,7 +502,7 @@ $("#ksearch").addEventListener("submit",e=>{e.preventDefault();const q=$("#kq").
   if(!best){f.innerHTML="Не нашла такое место. Попробуй сказать по-другому — или напиши боту, он поможет подобрать сказку.";return}
   f.innerHTML=`Похоже, тебе сюда: <b>${esc(best.name)}</b><button id="kgo">Зайти</button>`;$("#kgo").onclick=()=>showCountry(best.id);
   kmap.scrollIntoView({behavior:"smooth",block:"center"});
-  setTimeout(()=>kfly(kfitS*2.6,best.map.x*10,best.map.y*15,900,()=>{const h=khot.querySelector(`[data-c="${best.id}"]`);if(h){h.classList.remove("lit");void h.getBBox();h.classList.add("lit");setTimeout(()=>h.classList.remove("lit"),4500)}}),350)});
+  setTimeout(()=>{const p=kpos(best);kfly(kfitS*(kwide?3.5:2.6),p.x*KW/100,p.y*KH/100,900,()=>{const h=khot.querySelector(`[data-c="${best.id}"]`);if(h){h.classList.remove("lit");void h.getBBox();h.classList.add("lit");setTimeout(()=>h.classList.remove("lit"),4500)}})},350)});
 try{tg&&tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(_){}
 
 function setView(id){for(const v of ["vPlanet","vCountry","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
