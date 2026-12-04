@@ -746,6 +746,7 @@ function fxHTML(list){let h="";
     else if(f.k==="lamp")h+=`<i class="lamp" style="${pos};--sc:${s}"></i>`;
     else if(f.k==="candle")h+=`<i class="cnd" style="${pos};--d:${(Math.random()*2).toFixed(2)}s"></i>`;
     else if(f.k==="fire")h+=`<i class="fire" style="${pos}"></i><i class="fire b" style="${pos}"></i>`;
+    else if(f.k==="sun")h+=`<i class="sun" style="${pos}"></i>`;
     else if(f.k==="shine")h+=`<i class="shn" style="${pos};width:${f.w||40}%"></i>`;
     else if(f.k==="ff")for(let k=0;k<(f.n||14);k++)h+=`<i class="ff" style="left:${6+Math.random()*88}%;top:${(f.y0||35)+Math.random()*((f.y1||85)-(f.y0||35))}%;--t:${6+Math.random()*6}s;--d:${-Math.random()*8}s;--x:${(Math.random()-.5)*60}px;--y:${(Math.random()-.5)*50}px"></i>`;
     else if(f.k==="dust")for(let k=0;k<(f.n||12);k++)h+=`<i class="ds" style="left:${10+Math.random()*80}%;top:${10+Math.random()*70}%;--t:${10+Math.random()*8}s;--d:${-Math.random()*10}s;--x:${(Math.random()-.5)*80}px;--y:${-20-Math.random()*60}px"></i>`}
@@ -790,21 +791,28 @@ function ambStart(kind){ambStop();sndBtn();if(!ambOn||!kind)return;audioUnlock()
   const white=sec=>{const b=actx.createBuffer(1,sr*sec,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
   const later=(fn,ms)=>{const id=setTimeout(()=>{if(amb===A)fn()},ms);ivs.push(id)};
   // ветер / воздух
-  if(kind==="valley"||kind==="garden"||kind==="mill"){const n=brown(4,3.5),lp=actx.createBiquadFilter(),wg=actx.createGain();lp.type="lowpass";lp.frequency.value=kind==="garden"?500:700;wg.gain.value=kind==="garden"?.12:.2;
+  if(kind==="valley"||kind==="garden"||kind==="mill"||kind==="sunny"){const n=brown(4,3.5),lp=actx.createBiquadFilter(),wg=actx.createGain();lp.type="lowpass";lp.frequency.value=kind==="garden"?500:700;wg.gain.value=kind==="garden"?.12:.2;
     const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.07;lg.gain.value=.1;lfo.connect(lg).connect(wg.gain);n.connect(lp).connect(wg).connect(out);n.start();lfo.start();nodes.push(lfo)}
   // море: мягкие накаты волн
   if(kind==="valley"){const wb=white(3),wave=()=>{const t=actx.currentTime,n=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();n.buffer=wb;n.loop=true;f.type="lowpass";f.frequency.setValueAtTime(300,t);f.frequency.linearRampToValueAtTime(1100,t+2.2);f.frequency.linearRampToValueAtTime(250,t+5.5);
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+2.2);g.gain.linearRampToValueAtTime(0,t+5.8);n.connect(f).connect(g).connect(out);n.start(t);n.stop(t+6);later(wave,5200+Math.random()*2500)};later(wave,600)}
   // тёплые аккорды
-  if(kind==="valley"||kind==="garden"||kind==="mill"||kind==="millin"){const plp=actx.createBiquadFilter();plp.type="lowpass";plp.frequency.value=900;plp.connect(out);
+  if(kind==="valley"||kind==="garden"||kind==="mill"||kind==="millin"||kind==="sunny"){const plp=actx.createBiquadFilter();plp.type="lowpass";plp.frequency.value=900;plp.connect(out);
     const CH=[[261.6,329.6,392,493.9],[220,277.2,329.6,440],[174.6,220,261.6,329.6],[196,246.9,293.7,392]];let ci=0;
     const chord=()=>{const t=actx.currentTime;CH[ci++%CH.length].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=i?"sine":"triangle";o.frequency.value=f*(i?1:.5);o.detune.value=(Math.random()-.5)*8;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==="valley"?.065:kind==="millin"?.035:.05,t+2.5);g.gain.linearRampToValueAtTime(.045,t+6);g.gain.linearRampToValueAtTime(0,t+9);o.connect(g).connect(plp);o.start(t);o.stop(t+9.2)});later(chord,8000)};chord()}
   // птицы
-  if(kind==="valley"||kind==="garden"||kind==="mill"){const bird=()=>{const t=actx.currentTime+.05,o=actx.createOscillator(),g=actx.createGain(),f0=2200+Math.random()*1800,k=2+Math.floor(Math.random()*4);
+  if(kind==="valley"||kind==="garden"||kind==="mill"||kind==="sunny"){const bird=()=>{const t=actx.currentTime+.05,o=actx.createOscillator(),g=actx.createGain(),f0=2200+Math.random()*1800,k=2+Math.floor(Math.random()*4);
     o.type="sine";g.gain.setValueAtTime(0,t);for(let j=0;j<k;j++){const tt=t+j*(.09+Math.random()*.06);o.frequency.setValueAtTime(f0,tt);o.frequency.exponentialRampToValueAtTime(f0*(1.3+Math.random()*.4),tt+.06);g.gain.linearRampToValueAtTime(.035,tt+.01);g.gain.linearRampToValueAtTime(0,tt+.07)}
     const pan=actx.createStereoPanner?actx.createStereoPanner():null;if(pan){pan.pan.value=Math.random()*1.6-.8;o.connect(g).connect(pan).connect(out)}else o.connect(g).connect(out);o.start(t);o.stop(t+k*.16+.1);
     later(bird,(kind==="garden"?2600:1800)+Math.random()*4200)};later(bird,1200)}
 
+
+  // пчёлы: то подлетают, то улетают
+  if(kind==="sunny"){const bee=()=>{const t=actx.currentTime,o=actx.createOscillator(),am=actx.createOscillator(),ag=actx.createGain(),lp=actx.createBiquadFilter(),g=actx.createGain(),d=2.5+Math.random()*2;
+      o.type="sawtooth";o.frequency.setValueAtTime(190+Math.random()*50,t);o.frequency.linearRampToValueAtTime(210+Math.random()*50,t+d);am.frequency.value=22+Math.random()*8;ag.gain.value=.5;lp.type="lowpass";lp.frequency.value=700;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.018,t+d*.45);g.gain.linearRampToValueAtTime(0,t+d);am.connect(ag).connect(g.gain);
+      const pan=actx.createStereoPanner?actx.createStereoPanner():null;if(pan){pan.pan.setValueAtTime(Math.random()*2-1,t);pan.pan.linearRampToValueAtTime(Math.random()*2-1,t+d);o.connect(lp).connect(g).connect(pan).connect(out)}else o.connect(lp).connect(g).connect(out);
+      o.start(t);am.start(t);o.stop(t+d+.1);am.stop(t+d+.1);later(bee,2500+Math.random()*5000)};later(bee,900)}
   // скрип крыльев мельницы и деревянных балок
   if(kind==="mill"||kind==="millin"){const creak=()=>{const t=actx.currentTime,o=actx.createOscillator(),f=actx.createBiquadFilter(),g=actx.createGain();o.type="sawtooth";const f0=kind==="mill"?95:120;o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f0*1.45,t+.35);o.frequency.linearRampToValueAtTime(f0*1.1,t+.6);
       f.type="bandpass";f.frequency.value=900;f.Q.value=3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==="mill"?.028:.02,t+.08);g.gain.linearRampToValueAtTime(0,t+.62);o.connect(f).connect(g).connect(out);o.start(t);o.stop(t+.7);
