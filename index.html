@@ -56,7 +56,7 @@ button:focus-visible,.book:focus-visible{outline:2px solid var(--cream);outline-
 .top b{font-family:Kalissa,cursive;font-weight:400;font-size:30px;color:var(--fg);line-height:1;margin-right:auto}
 .ghost{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:30px;background:transparent;font-size:15px;color:var(--fg)}
 .mode{display:inline-flex;align-items:center;gap:8px}.mode svg{width:18px;height:18px;fill:currentColor}
-h1{font-family:Callysto,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:clamp(24px,5vh,48px) 0 10px;text-wrap:balance;color:var(--fg)}
+h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:clamp(24px,5vh,48px) 0 10px;text-wrap:balance;color:var(--fg)}
 .lead{max-width:60ch;margin:0 0 clamp(26px,5vh,46px);color:var(--fg2);font-size:18px;transition:color 1.2s}
 .shelves{display:flex;flex-direction:column;gap:clamp(34px,6vh,56px)}
 .row{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.2vw,14px);padding:0 4%}
@@ -66,6 +66,24 @@ h1{font-family:Callysto,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw
 .book::before,.book::after{content:"";position:absolute;left:10%;right:10%;height:3px;border-radius:2px;background:rgba(246,220,176,.75)}
 .book::before{top:10%}.book::after{bottom:10%}
 .book span{position:absolute;inset:16% 0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(14px,1.55vw,18px);line-height:1.1;text-align:center;letter-spacing:.02em;padding:0 2px}
+/* земли Заморочья */
+.lands{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.land{position:relative;text-align:left;padding:18px 18px 14px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--fg);min-height:168px;display:flex;flex-direction:column;gap:4px;overflow:hidden;transition:transform .3s cubic-bezier(.3,1.4,.5,1),border-color .3s,background 1.2s}
+.land::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--lc)}
+.land:hover,.land:focus-visible{transform:translateY(-4px);border-color:var(--fg)}
+.land b{font-family:Bonche,Georgia,serif;font-weight:400;font-size:25px;line-height:1.1}
+.land small{font-size:15px;color:var(--fg2)}
+.land .mini{display:flex;gap:4px;align-items:flex-end;margin-top:auto;height:46px;padding-top:10px}
+.land .mini i{display:block;width:12px;border-radius:2px 2px 1px 1px;background:var(--c);box-shadow:inset 3px 0 4px -3px rgba(0,0,0,.5)}
+.land .mini em{font-style:normal;font-size:13px;color:var(--fg3);align-self:center}
+.land .cnt{position:absolute;right:14px;bottom:12px;font-size:13px;color:var(--fg3);white-space:nowrap}
+#library.enter .land{animation:rise .9s cubic-bezier(.2,.9,.25,1.12) backwards;animation-delay:calc(var(--k) * 60ms + .6s)}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:clamp(18px,4vh,36px);padding:6px 16px 6px 12px;border:1px solid var(--line);border-radius:30px;background:transparent;color:var(--fg);font-size:15px}
+.landh{font-family:Bonche,Georgia,serif}
+.zam{margin:-4px 0 clamp(26px,5vh,40px);font-size:15px;color:var(--fg3)}
+.empty{text-align:center;padding:clamp(28px,6vh,56px) 20px;border:1px dashed var(--line);border-radius:16px;color:var(--fg2)}
+.empty b{display:block;font-family:Bonche,Georgia,serif;font-weight:400;font-size:22px;color:var(--fg);margin-bottom:6px}
+.view.hidden{display:none}
 .note{margin:46px 0 0;font-size:14px;color:var(--fg3);text-align:center}
 footer{margin-top:auto;padding-top:46px;font-size:13px;line-height:1.6;color:var(--fg3);text-align:center}
 
@@ -94,7 +112,7 @@ footer{margin-top:auto;padding-top:46px;font-size:13px;line-height:1.6;color:var
 .book .dot{position:absolute;top:3%;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--t);opacity:.85}
 .alt{display:block;width:100%;margin-top:8px;min-height:44px;border:0;background:none;color:var(--plum);font-size:15px;text-decoration:underline}
 .subs{margin-top:70px;padding:clamp(22px,4vw,36px);border-radius:18px;background:var(--panel);border:1px solid var(--line);transition:background 1.2s}
-.subs h2,.sec h2{font-family:Callysto,Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 10px;color:var(--fg)}
+.subs h2,.sec h2{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 10px;color:var(--fg)}
 .subs .lead{margin-bottom:22px}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
 @media(min-width:760px){.plans{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -196,17 +214,26 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
       <button class="ghost mode" id="mode" aria-label="Переключить свет: день или ночь"><svg viewBox="0 0 24 24" id="modeI"></svg><span id="modeT"></span></button>
       <button class="ghost" id="again">Пролететь ещё раз</button>
     </div>
-    <h1>Выбери свою сказку</h1>
-    <p class="lead">Каждая книга на этой полке — сказка-медитация для одной жизненной ситуации. Найди ту, что про тебя сейчас, и открой её.</p>
-    <div class="shelves" id="shelves"></div>
+    <div class="view" id="vLands">
+      <h1>Земли Заморочья</h1>
+      <p class="lead">У каждой заморочки здесь своя земля, а в каждой земле — своя полка сказок. Найди землю, где живёт то, что тебя сейчас беспокоит, и загляни на её полку.</p>
+      <div class="lands" id="lands"></div>
+    </div>
+    <div class="view hidden" id="vLand">
+      <button class="back" id="toLands">← Все земли</button>
+      <h1 class="landh" id="lName"></h1>
+      <p class="lead" id="lSub"></p>
+      <p class="zam" id="lAbout"></p>
+      <div class="shelves" id="shelves"></div>
+    </div>
     <section class="subs" id="subs" aria-labelledby="sh">
       <h2 id="sh">Вся библиотека</h2>
-      <p class="lead">Одна подписка — и открыты все сказки на полке, а ещё каждая новая, как только появится.</p>
+      <p class="lead">Одна подписка — и открыты все сказки во всех землях, а ещё каждая новая, как только появится.</p>
       <div class="plans" id="plans"></div>
       <button class="buy big" id="subBuy"></button>
       <p class="fine">Без автосписаний: оплачиваешь срок один раз. За 3 дня до конца бот напомнит, и продлить можно в одно касание.</p>
     </section>
-    <p class="note">Книги с точкой наверху уже можно послушать. Это прототип для Телеграм-бота: оплата пока не подключена.</p>
+    <p class="note">Книги с точкой наверху уже можно послушать. Оплата пока не подключена.</p>
     <footer>ИП Марченко Нина Александровна · ИНН 631815230109 · ОГРНИП 324460000021582</footer>
   </div>
 </section>
@@ -231,17 +258,12 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 <audio id="aud" preload="none"></audio>
 <script>
 {
-const T=[
- {t:"Ночной настройщик",a:"preview3.mp3",tag:"Когда не спится",who:"Для тех, кто лежит без сна и не может выключить голову. Сказка помогает телу и мыслям сбавить обороты.",d:"34 минуты",when:"перед сном",c:"#262848",x:"#f6dcb0",h:0.92,w:58},
- {t:"Бюро потерянных выдохов",tag:"Когда трудно расслабиться",who:"Для тех, кто к вечеру всё ещё в напряжении. Мягкая сказка, в которой можно наконец выдохнуть.",d:"",when:"перед сном",c:"#d4a3c0",x:"#3a2433",h:0.84,w:52},
- {t:"Небо держится само",tag:"Когда тревожно",who:"Для тех, кто привык всё держать на себе и боится отпустить. Сказка о том, что можно позволить миру держаться самому.",d:"",when:"в любое время",c:"#775c78",x:"#f6dcb0",h:1,w:62},
- {t:"Маяк, который зажгла ты",a:"preview2.mp3",tag:"Мамам после родов",who:"Для мамы, которой сейчас тяжело в первые месяцы с малышом. Сказка-поддержка: ты справляешься лучше, чем думаешь.",d:"",when:"когда удастся выдохнуть",d:"27 минут",c:"#e8bf8e",x:"#3a2c26",h:0.88,w:56},
- {t:"Мастерская Первого Года",tag:"Мамам первого года",who:"Для мам, которые проживают первый год с ребёнком и не замечают, как много уже сделали.",d:"",when:"в любое время",c:"#cfc9ce",x:"#262848",h:0.95,w:60},
- {t:"Двое на одном мосту",a:"preview1.mp3",tag:"Паре после рождения малыша",who:"Для мамы, которая хочет сохранить близость с мужем, когда в семье появился ребёнок.",d:"23 минуты",when:"в любое время",c:"#2c4649",x:"#f6dcb0",h:0.9,w:54},
- {t:"Сад, который знает меру",a:"preview4.mp3",tag:"Когда хочется есть больше, чем нужно",who:"Для тех, кто хочет мягко вернуть себе чувство меры в еде — без запретов и насилия над собой.",d:"35 минут",when:"перед сном",c:"#f6dcb0",x:"#4a2f1c",h:0.86,w:66},
- {t:"День Взвешивания",tag:"Когда мучает чувство вины",who:"Для тех, кто снова и снова винит себя. Сказка помогает понять, какая вина действительно твоя, а какую можно положить.",d:"около 20 минут",when:"в любое время",c:"#4b3550",x:"#e8bf8e",h:0.97,w:58}
-
-];
+let T=[],LANDS=[];
+/* каталог земель и сказок — один файл для Телеграма, Макса и сайта */
+const catalogReady=fetch("catalog.json",{cache:"no-cache"}).then(r=>r.json()).then(c=>{
+  LANDS=c.lands||[];
+  T=(c.tales||[]).map(x=>({t:x.title,land:x.land,a:x.preview||"",tag:x.tag,who:x.who,d:x.duration||"",when:x.when,c:x.color,x:x.ink,h:x.height||.9,w:x.width||58}));
+}).catch(e=>{console.log("Каталог не загрузился",e)});
 const $=s=>document.querySelector(s);
 const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand()}catch(e){}}
@@ -304,21 +326,51 @@ $("#skip").addEventListener("click",()=>toShelf(true));
 $("#again").addEventListener("click",again);
 
 /* полки: 8 книг в ряд на широком экране, по 4 на узком */
-const shelves=$("#shelves");
+const shelves=$("#shelves"),landsEl=$("#lands");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let curLand=null;
+const plural=n=>n%10===1&&n%100!==11?"сказка":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"сказки":"сказок";
+function renderLands(){
+  landsEl.innerHTML=LANDS.map((L,k)=>{
+    const bs=T.filter(b=>b.land===L.id);
+    const mini=bs.length?bs.map(b=>`<i style="--c:${esc(b.c)};height:${Math.round(30+b.h*14)}px"></i>`).join(""):`<em>скоро здесь появятся сказки</em>`;
+    return `<button class="land" data-l="${esc(L.id)}" style="--k:${k};--lc:${esc(L.color)}"><b>${esc(L.name)}</b><small>${esc(L.sub)}</small><span class="mini">${mini}</span>${bs.length?`<span class="cnt">${bs.length} ${plural(bs.length)}</span>`:""}</button>`;
+  }).join("");
+}
+landsEl.addEventListener("click",e=>{const b=e.target.closest(".land");if(b)showLand(b.dataset.l)});
+function showLand(id,instant){
+  const L=LANDS.find(x=>x.id===id);if(!L)return;
+  curLand=id;
+  $("#lName").textContent=L.name;$("#lSub").textContent=L.sub[0].toUpperCase()+L.sub.slice(1)+".";
+  $("#lAbout").textContent="Здесь живут: "+L.about+".";
+  $("#vLands").classList.add("hidden");$("#vLand").classList.remove("hidden");
+  renderShelves();
+  if(!instant)lib.scrollTo({top:0,behavior:"smooth"});
+  try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
+}
+function showLands(){
+  curLand=null;
+  $("#vLand").classList.add("hidden");$("#vLands").classList.remove("hidden");
+  lib.scrollTo({top:0,behavior:"smooth"});
+  try{if(tg&&tg.BackButton&&open.classList.contains("hidden"))tg.BackButton.hide()}catch(_){}
+}
+$("#toLands").addEventListener("click",showLands);
 function renderShelves(){
   const per=innerWidth<620?4:8, H=innerWidth<620?200:260;
+  const idx=T.map((b,n)=>n).filter(n=>T[n].land===curLand);
+  if(!idx.length){shelves.innerHTML=`<div class="empty"><b>Полка ещё пустует</b>Сказки для этой земли уже пишутся. Загляни сюда чуть позже — или напиши боту, что тебя беспокоит, и он подберёт сказку из других земель.</div>`;return}
   let out="";
-  for(let i=0;i<T.length;i+=per){
-    out+=`<div class="row">`+T.slice(i,i+per).map((b,k)=>{
-      const n=i+k,w=Math.round(b.w*(innerWidth<620?.95:1.15));
+  for(let i=0;i<idx.length;i+=per){
+    out+=`<div class="row">`+idx.slice(i,i+per).map((n,k)=>{
+      const b=T[n],w=Math.round(b.w*(innerWidth<620?.95:1.15));
       return `<button class="book" data-i="${n}" style="--k:${n};--c:${b.c};--t:${b.x};height:${Math.round(H*b.h)}px;width:${w}px" aria-label="Открыть сказку «${b.t}»">${b.a?'<i class="dot"></i>':''}<span>${b.t}</span></button>`
     }).join("")+`</div>`;
   }
   shelves.innerHTML=out;
 }
-renderShelves();
+catalogReady.then(()=>{renderLands();if(curLand)renderShelves()});
 let lastPer=innerWidth<620;
-addEventListener("resize",()=>{const p=innerWidth<620;if(p!==lastPer){lastPer=p;renderShelves()}});
+addEventListener("resize",()=>{const p=innerWidth<620;if(p!==lastPer){lastPer=p;if(curLand)renderShelves()}});
 
 let opener=null,busy=false;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -352,7 +404,7 @@ function closeBook(instant){
   if(open.classList.contains("hidden")&&!opener)return;
   stopAudio();
   open.classList.remove("on");open.classList.add("hidden");open.setAttribute("aria-hidden","true");
-  try{tg&&tg.BackButton&&tg.BackButton.hide()}catch(_){}
+  try{if(tg&&tg.BackButton&&!curLand)tg.BackButton.hide()}catch(_){}
   const b=opener;opener=null;
   const done=()=>{shelves.classList.remove("dim");if(b){b.classList.remove("out");b.focus({preventScroll:true})}};
   if(!b||instant===true||reduce||!Element.prototype.animate){done();return}
@@ -361,7 +413,7 @@ function closeBook(instant){
    .finished.then(()=>{done();f.remove()});
 }
 $("#close").addEventListener("click",()=>closeBook());
-try{tg&&tg.BackButton&&tg.BackButton.onClick(()=>closeBook())}catch(_){}
+try{tg&&tg.BackButton&&tg.BackButton.onClick(()=>{if(!open.classList.contains("hidden"))closeBook();else if(curLand)showLands()})}catch(_){}
 open.addEventListener("click",e=>{if(e.target===open)closeBook()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!open.classList.contains("hidden"))closeBook()});
 

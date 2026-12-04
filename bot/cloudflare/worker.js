@@ -29,27 +29,63 @@ const WELCOME =
   "За дверью уже ждёт полка с книгами. Одна из них — про тебя.\n\n" +
   "Толкни дверь 👇 или просто расскажи мне, что тебя сейчас заморачивает, — и я найду твою сказку.";
 
-// Каталог: название, о чём сказка и ключевые слова (запасной вариант без ИИ)
-const TALES = [
-  { t: "Ночной настройщик", about: "для тех, кто лежит без сна и не может выключить голову; помогает телу и мыслям сбавить обороты",
-    w: ["сон", "спать", "усну", "засып", "бессон", "не сплю", "ночь", "ночью"] },
-  { t: "Бюро потерянных выдохов", about: "для тех, кто к вечеру всё ещё в напряжении и не может расслабиться",
-    w: ["расслаб", "напряж", "устал", "выдох", "зажат"] },
-  { t: "Небо держится само", about: "когда тревожно; для тех, кто привык всё держать на себе и боится отпустить контроль",
-    w: ["тревог", "тревож", "страх", "боюсь", "контрол", "волну", "паник"] },
-  { t: "Маяк, который зажгла ты", about: "для мамы, которой тяжело в первые месяцы после родов с малышом",
-    w: ["роды", "родил", "после родов", "малыш", "младен", "декрет"] },
-  { t: "Мастерская Первого Года", about: "для мам первого года с ребёнком, которые не замечают, как много уже сделали",
-    w: ["первый год", "мама", "мамой", "ребён", "ребен"] },
-  { t: "Двое на одном мосту", about: "для мамы, которая хочет сохранить близость с мужем после рождения ребёнка; отношения в паре",
-    w: ["муж", "пара", "отношен", "близост", "ссор", "супруг", "обним"] },
-  { t: "Сад, который знает меру", about: "когда хочется есть больше, чем нужно; мягко вернуть чувство меры в еде без запретов",
-    w: ["еда", "ем ", "есть много", "переед", "похуд", "вес", "сладк", "аппетит", "заед"] },
-  { t: "День Взвешивания", about: "когда мучает чувство вины, человек снова и снова винит себя",
-    w: ["вина", "виню", "винов", "стыд", "сожале", "корю"] },
-];
+// Каталог берётся из того же файла, что и библиотека (catalog.json на GitHub),
+// поэтому новые сказки появляются и в боте, и в мини-приложении одновременно.
+const CATALOG_URL = APP_URL + "catalog.json";
 
-const CATALOG = TALES.map((x, i) => `${i + 1}. «${x.t}» — ${x.about}`).join("\n");
+// Ключевые слова для запасного подбора без ИИ — по землям
+const LAND_WORDS = {
+  zatrevozhye: ["тревог", "тревож", "страх", "боюсь", "контрол", "волну", "паник"],
+  zabessonye: ["сон", "спать", "усну", "засып", "бессон", "не сплю", "ночью"],
+  otdohnovye: ["расслаб", "напряж", "устал", "выдох", "зажат", "выгор"],
+  zaobidye: ["обид", "злюсь", "злость", "раздраж", "простить"],
+  otpustye: ["вина", "виню", "винов", "стыд", "сожале", "корю"],
+  samotsvetye: ["неувер", "недостаточн", "сравнива", "самооцен", "не нрав"],
+  pereputye: ["выбор", "выбрать", "решени", "перемен", "не знаю чего"],
+  zaodno: ["муж", "пара", "отношен", "близост", "ссор", "супруг", "обним", "ревн"],
+  zarazluchye: ["расстал", "развод", "бросил", "утрат", "умер", "горе", "тоск"],
+  zaodinochye: ["одинок", "одна", "никто не понимает", "друзей нет"],
+  kolybelye: ["роды", "родил", "после родов", "малыш", "младен", "декрет", "беремен"],
+  merye: ["еда", "ем ", "переед", "похуд", "вес", "сладк", "аппетит", "заед"],
+  zadumye: ["прокраст", "откладыва", "лень", "нет сил начать", "работ", "деньг"],
+};
+
+// Запасной каталог — если catalog.json вдруг недоступен
+const FALLBACK = {
+  lands: [],
+  tales: [
+    { title: "Бюро потерянных выдохов", land: "otdohnovye", about: "для тех, кто к вечеру всё ещё в напряжении и не может расслабиться" },
+    { title: "Небо держится само", land: "zatrevozhye", about: "когда тревожно; для тех, кто привык всё держать на себе и боится отпустить контроль" },
+    { title: "Маяк, который зажгла ты", land: "kolybelye", about: "для мамы, которой тяжело в первые месяцы после родов с малышом" },
+    { title: "Двое на одном мосту", land: "zaodno", about: "для мамы, которая хочет сохранить близость с мужем после рождения ребёнка; отношения в паре" },
+    { title: "Сад, который знает меру", land: "merye", about: "когда хочется есть больше, чем нужно; мягко вернуть чувство меры в еде без запретов" },
+    { title: "День Взвешивания", land: "otpustye", about: "когда мучает чувство вины, человек снова и снова винит себя" },
+  ],
+};
+
+let cache = { at: 0, data: null };
+async function getCatalog() {
+  if (cache.data && Date.now() - cache.at < 5 * 60 * 1000) return cache.data;
+  try {
+    const r = await fetch(CATALOG_URL, { cf: { cacheTtl: 300 } });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const c = await r.json();
+    if (!c.tales || !c.tales.length) throw new Error("пустой каталог");
+    // советуем только записанные сказки (у которых уже есть отрывок)
+    const ready = { lands: c.lands || [], tales: c.tales.filter((t) => t.preview) };
+    cache = { at: Date.now(), data: ready.tales.length ? ready : c };
+    return cache.data;
+  } catch (e) {
+    console.log("catalog.json недоступен, беру запасной:", String(e));
+    return cache.data || FALLBACK;
+  }
+}
+
+function systemPrompt(cat) {
+  const landName = (id) => (cat.lands.find((l) => l.id === id) || {}).name;
+  const list = cat.tales.map((x, i) => `${i + 1}. «${x.title}»${landName(x.land) ? ` (земля ${landName(x.land)})` : ""} — ${x.about}`).join("\n");
+  return SYSTEM_PROMPT.replace("{{CATALOG}}", list);
+}
 
 const SYSTEM_PROMPT = `Ты — тёплый проводник Заморочья, страны сказок-медитаций, которые пишет и озвучивает врач-психотерапевт Нина Марченко по своему методу «Сказка с выбором».
 Ты разговариваешь с человеком в Телеграме. Обращайся на «ты», по-русски, тепло, просто и по-человечески, без канцелярита и без эзотерики.
@@ -68,7 +104,7 @@ const SYSTEM_PROMPT = `Ты — тёплый проводник Заморочь
 - Если человек пишет о желании умереть, причинить себе вред или о насилии — не предлагай сказку, а бережно попроси позвонить 112 или обратиться к близким и специалистам.
 
 Каталог сказок:
-${CATALOG}
+{{CATALOG}}
 
 В САМОМ КОНЦЕ каждого ответа, отдельной последней строкой, напиши служебную метку: [[N]], где N — номер сказки, которую ты сейчас предлагаешь, или [[0]], если сейчас сказку не предлагаешь. Человек эту метку не увидит.`;
 
@@ -108,9 +144,9 @@ async function clearHistory(env, chat) {
 }
 
 // ---------- ИИ ----------
-async function askAI(env, history) {
+async function askAI(env, history, cat) {
   if (!env.AI) return null;
-  const messages = [{ role: "system", content: SYSTEM_PROMPT }, ...history];
+  const messages = [{ role: "system", content: systemPrompt(cat) }, ...history];
   for (const model of AI_MODELS) {
     try {
       const res = await env.AI.run(model, { messages, max_tokens: 400, temperature: 0.6 });
@@ -124,16 +160,17 @@ async function askAI(env, history) {
   return null;
 }
 
-function parseAnswer(raw) {
+function parseAnswer(raw, cat) {
   const m = raw.match(/\[\[\s*(\d+)\s*\]\]/);
   const n = m ? parseInt(m[1], 10) : 0;
   const text = raw.replace(/\[\[\s*\d+\s*\]\]/g, "").trim();
-  return { text, tale: n >= 1 && n <= TALES.length ? TALES[n - 1] : null };
+  return { text, tale: n >= 1 && n <= cat.tales.length ? cat.tales[n - 1] : null };
 }
 
-function byKeywords(text) {
+function byKeywords(text, cat) {
   const s = " " + text.toLowerCase() + " ";
-  return TALES.find((x) => x.w.some((w) => s.includes(w)));
+  const land = Object.keys(LAND_WORDS).find((id) => LAND_WORDS[id].some((w) => s.includes(w)));
+  return land ? cat.tales.find((x) => x.land === land) || null : null;
 }
 
 // ---------- обработка сообщений ----------
@@ -166,15 +203,16 @@ async function handle(update, env) {
 
   await tg(env, "sendChatAction", { chat_id: chat, action: "typing" });
 
+  const cat = await getCatalog();
   const history = await loadHistory(env, chat);
   history.push({ role: "user", content: text.slice(0, 1500) });
 
-  const raw = await askAI(env, history);
+  const raw = await askAI(env, history, cat);
   if (raw) {
-    const { text: answer, tale } = parseAnswer(raw);
+    const { text: answer, tale } = parseAnswer(raw, cat);
     history.push({ role: "assistant", content: raw });
     await saveHistory(env, chat, history);
-    const body = esc(answer) + (tale ? `\n\n📖 <b>«${esc(tale.t)}»</b> — найди её на полке и послушай отрывок.` : "");
+    const body = esc(answer) + (tale ? `\n\n📖 <b>«${esc(tale.title)}»</b> — найди её на полке и послушай отрывок.` : "");
     await tg(env, "sendMessage", {
       chat_id: chat, text: body, parse_mode: "HTML",
       ...(tale ? { reply_markup: openButton("Открыть библиотеку") } : {}),
@@ -183,9 +221,9 @@ async function handle(update, env) {
   }
 
   // Запасной вариант без ИИ
-  const tale = byKeywords(text);
+  const tale = byKeywords(text, cat);
   const reply = tale
-    ? `Кажется, тебе может подойти сказка <b>«${tale.t}»</b> — ${tale.about}.\n\nОткрой библиотеку, найди её на полке и послушай отрывок — почувствуешь, твоя ли она.`
+    ? `Кажется, тебе может подойти сказка <b>«${esc(tale.title)}»</b> — ${esc(tale.about)}.\n\nОткрой библиотеку, найди её на полке и послушай отрывок — почувствуешь, твоя ли она.`
     : "Спасибо, что поделилась. Расскажи чуть подробнее, что именно тебя сейчас заморачивает, — и мы вместе распутаем, какая сказка твоя. А ещё можно заглянуть на полку: на каждой книге написано, с какой заморочкой она помогает.";
   await tg(env, "sendMessage", { chat_id: chat, text: reply, parse_mode: "HTML", reply_markup: openButton("Открыть библиотеку") });
 }
@@ -210,7 +248,7 @@ export default {
     if (url.pathname === "/test") {
       if (!env.WEBHOOK_SECRET || url.searchParams.get("key") !== env.WEBHOOK_SECRET) return new Response("Неверный ключ", { status: 403 });
       const q = url.searchParams.get("q") || "не могу уснуть";
-      const raw = await askAI(env, [{ role: "user", content: q }]);
+      const raw = await askAI(env, [{ role: "user", content: q }], await getCatalog());
       return new Response(raw ? raw : "ИИ не ответил — смотри логи (Observability).", { headers: { "content-type": "text/plain; charset=utf-8" } });
     }
 
