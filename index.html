@@ -132,29 +132,49 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .kwrap.near .klbl{opacity:1}
 .kwrap.near .khint,.kwrap.scroll .khint,.kwrap.scroll .kctl{opacity:0;pointer-events:none}
 .kctl,.khint{transition:opacity .5s}
-/* свиток: разворачивается, на нём проявляется рисунок, потом карта оживает в цвете */
-.kscroll{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:3}
+@keyframes colorin{from{opacity:1;filter:sepia(1) saturate(.3) brightness(1.15)}to{opacity:1;filter:none}}
+/* свиток: закрытый свиток с печатью → разворачивается → проявляется рисунок → карта оживает в цвете */
+.kscroll{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;display:grid;place-items:center}
 .kwrap.scroll .kscroll{opacity:1}
 #library:not(.hidden) .kwrap.scroll .kscroll{pointer-events:auto}
 .kwrap.scroll:not(.unroll) .kworld{opacity:0}
-.kparch{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.35),transparent 60%),radial-gradient(ellipse at 70% 80%,rgba(160,110,60,.18),transparent 55%),radial-gradient(circle at 50% 50%,#f4e6c4,#e6cf9e 75%,#d6b97f);clip-path:inset(50% 0 50% 0)}
+.kpaper{position:relative;width:90%;height:92%}
+.kwrap.wide .kpaper{width:94%;height:88%}
+.kwrap.wide .ksketch{left:-3.191%;top:-6.818%;width:106.38%;height:113.64%}
+.kparch{position:absolute;inset:0;background:#f1e2bf;clip-path:inset(50% 0 50% 0);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.kparch::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(150,100,40,.28)),linear-gradient(to bottom,rgba(120,80,30,.18),transparent 6%,transparent 94%,rgba(120,80,30,.18))}
 .kwrap.wide .kparch{clip-path:inset(0 50% 0 50%)}
-.ksketch{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 55%);mask-image:linear-gradient(to bottom,#000 45%,transparent 55%);-webkit-mask-size:100% 300%;mask-size:100% 300%;-webkit-mask-position:0 100%;mask-position:0 100%}
-.krod{position:absolute;left:-2%;right:-2%;height:18px;top:50%;margin-top:-9px;border-radius:9px;background:linear-gradient(to bottom,#c99a5b,#8a5a2b 55%,#5e3a18);box-shadow:0 3px 8px rgba(0,0,0,.35)}
-.kwrap.wide .krod{top:-2%;bottom:-2%;left:50%;right:auto;width:18px;height:auto;margin:0 0 0 -9px;background:linear-gradient(to right,#c99a5b,#8a5a2b 55%,#5e3a18)}
-.kwrap.unroll .kparch{animation:unroll 1.1s cubic-bezier(.6,0,.3,1) forwards}
-.kwrap.unroll .krod.a{animation:rodA 1.1s cubic-bezier(.6,0,.3,1) forwards}
-.kwrap.unroll .krod.b{animation:rodB 1.1s cubic-bezier(.6,0,.3,1) forwards}
-.kwrap.wide.unroll .krod.a{animation-name:rodAw}.kwrap.wide.unroll .krod.b{animation-name:rodBw}
-.kwrap.unroll .ksketch{animation:draw 2.4s ease-in-out .9s forwards}
-.kwrap.unroll .kscroll{animation:scrollout 1.5s ease 3.4s forwards}
-.kwrap.unroll .kworld{opacity:0;animation:colorin 1.8s ease 3.3s forwards}
-@keyframes unroll{to{clip-path:inset(0 0 0 0)}}
-@keyframes rodA{to{top:0%;opacity:.0}}@keyframes rodB{to{top:100%;opacity:0}}
-@keyframes rodAw{to{left:0%;opacity:0}}@keyframes rodBw{to{left:100%;opacity:0}}
-@keyframes draw{to{-webkit-mask-position:0 0;mask-position:0 0}}
-@keyframes scrollout{to{opacity:0}}
-@keyframes colorin{from{opacity:1;filter:sepia(1) saturate(.3) brightness(1.15)}to{opacity:1;filter:none}}
+.kwrap.wide .kparch::after{background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(150,100,40,.28)),linear-gradient(to right,rgba(120,80,30,.18),transparent 5%,transparent 95%,rgba(120,80,30,.18))}
+.ksketch{position:absolute;left:-5.556%;top:-4.348%;width:111.11%;height:108.7%;object-fit:fill;-webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 55%);mask-image:linear-gradient(to bottom,#000 45%,transparent 55%);-webkit-mask-size:100% 300%;mask-size:100% 300%;-webkit-mask-position:0 100%;mask-position:0 100%}
+/* рулоны бумаги с деревянными ручками */
+.kroll{position:absolute;left:-4%;right:-4%;top:50%;height:44px;transform:translateY(-50%);border-radius:22px;
+ background:repeating-linear-gradient(100deg,transparent 0 22px,rgba(120,80,30,.08) 22px 24px),linear-gradient(to bottom,#b8935a,#f6e6c2 28%,#fff6de 40%,#d9bd88 72%,#8c6634);box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.kroll::before,.kroll::after{content:"";position:absolute;top:50%;width:26px;height:56px;transform:translateY(-50%);border-radius:10px;background:linear-gradient(to bottom,#7a4a20,#c58a4a 35%,#5a3212);box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.kroll::before{left:-18px}.kroll::after{right:-18px}
+.kwrap.wide .kroll{top:-4%;bottom:-4%;left:50%;right:auto;width:44px;height:auto;transform:translateX(-50%);
+ background:repeating-linear-gradient(10deg,transparent 0 22px,rgba(120,80,30,.08) 22px 24px),linear-gradient(to right,#b8935a,#f6e6c2 28%,#fff6de 40%,#d9bd88 72%,#8c6634)}
+.kwrap.wide .kroll::before,.kwrap.wide .kroll::after{left:50%;top:auto;width:56px;height:26px;transform:translateX(-50%);background:linear-gradient(to right,#7a4a20,#c58a4a 35%,#5a3212)}
+.kwrap.wide .kroll::before{top:-18px}.kwrap.wide .kroll::after{bottom:-18px}
+.kroll.b{margin-top:0}
+.kseal{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#d4554a,#8e1f1f 70%);box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 0 0 5px rgba(0,0,0,.12);z-index:2}
+.kseal::after{content:"З";position:absolute;inset:0;display:grid;place-items:center;font-family:Kalissa,cursive;font-size:28px;color:#f6d3b0}
+.kpaper{transform:scale(.6);opacity:0}
+.kwrap.unroll .kpaper{animation:kappear .6s cubic-bezier(.3,1.4,.5,1) forwards}
+.kwrap.unroll .kseal{animation:ksealOff .5s ease .75s forwards}
+.kwrap.unroll .kparch{animation:kopen 1.9s cubic-bezier(.55,0,.25,1) 1.1s forwards}
+.kwrap.unroll .kroll.a{animation:krollA 1.9s cubic-bezier(.55,0,.25,1) 1.1s forwards}
+.kwrap.unroll .kroll.b{animation:krollB 1.9s cubic-bezier(.55,0,.25,1) 1.1s forwards}
+.kwrap.wide.unroll .kroll.a{animation-name:krollAw}.kwrap.wide.unroll .kroll.b{animation-name:krollBw}
+.kwrap.unroll .ksketch{animation:kdraw 2.3s ease-in-out 2.7s forwards}
+.kwrap.unroll .kscroll{animation:kfade 1.4s ease 5.2s forwards}
+.kwrap.unroll .kworld{opacity:0;animation:colorin 1.8s ease 5s forwards}
+@keyframes kappear{to{transform:none;opacity:1}}
+@keyframes ksealOff{to{transform:scale(1.6);opacity:0}}
+@keyframes kopen{to{clip-path:inset(0 0 0 0)}}
+@keyframes krollA{to{top:0}}@keyframes krollB{to{top:100%}}
+@keyframes krollAw{to{left:0}}@keyframes krollBw{to{left:100%}}
+@keyframes kdraw{to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes kfade{to{opacity:0}}
 .klbl.castle{font-size:17px;background:rgba(90,50,30,.7)}
 .kctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 .kctl button{width:40px;height:40px;border-radius:12px;border:0;background:rgba(30,22,50,.7);color:#fff6e6;font-size:22px;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}
@@ -276,6 +296,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 }
 @media(prefers-reduced-motion:reduce){.handle{animation:none}.book,.cover{transition:none}}
 </style>
+<link rel="preload" as="image" href="map/sketch-tall.jpg" media="(max-width: 899px)"><link rel="preload" as="image" href="map/kingdom-1024.webp" media="(max-width: 899px)"><link rel="preload" as="image" href="map/sketch-wide.jpg" media="(min-width: 900px)"><link rel="preload" as="image" href="map/kingdom-wide-1600.webp" media="(min-width: 900px)">
 </head>
 <body>
 
@@ -302,7 +323,6 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
     <div class="view" id="vPlanet">
       <h1 class="welcome">Добро пожаловать в&nbsp;королевство <span class="zname">Замарочье</span></h1>
       <p class="psub">волшебное королевство, где решаются все заморочки</p>
-      <p class="lead">Здесь у&nbsp;каждой заморочки есть своё место. Бессонница живёт в&nbsp;Башне Сладкого Сна, старые обиды несут на&nbsp;Мельницу «Всё Перемелется», а&nbsp;тех, кто устал быть сильной, ждёт Долина Отдыха. Найди место, где живёт то, что тревожит тебя сейчас, и&nbsp;загляни в&nbsp;его уголки: в&nbsp;каждом на&nbsp;полке ждёт сказка, которая распутает этот узелок, пока ты слушаешь.</p>
       <form class="ksearch" id="ksearch" autocomplete="off">
         <input id="kq" type="search" enterkeyhint="search" placeholder="Что тебя тревожит? Например: не могу уснуть" aria-label="Что тебя тревожит?">
         <button type="submit">Найти</button>
@@ -315,12 +335,13 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
           <svg class="khot" id="khot" viewBox="0 0 1000 1500" aria-hidden="true"></svg>
           <div class="klbls" id="klbls"></div>
         </div>
-        <div class="kscroll" id="kscroll"><div class="kparch"><img class="ksketch" id="ksketch" src="map/sketch-tall.webp" alt=""></div><div class="krod a"></div><div class="krod b"></div></div>
       </div>
+        <div class="kscroll" id="kscroll"><div class="kpaper"><div class="kparch"><img class="ksketch" id="ksketch" src="map/sketch-tall.jpg" alt=""></div><div class="kroll a"></div><div class="kroll b"></div><div class="kseal"></div></div></div>
         <div class="khint">Приблизь — и появятся названия мест</div><div class="kctl"><button id="kin" aria-label="Приблизить">+</button><button id="kout" aria-label="Отдалить">−</button><button id="kfit" aria-label="Показать всё королевство">⤢</button></div>
       </div>
       </div>
       <p class="phint">Приближай карту пальцами, двигай её и касайся мест. Замок наверху — Королевская библиотека.</p>
+      <p class="lead">Здесь у&nbsp;каждой заморочки есть своё место. Бессонница живёт в&nbsp;Башне Сладкого Сна, старые обиды несут на&nbsp;Мельницу «Всё Перемелется», а&nbsp;тех, кто устал быть сильной, ждёт Долина Отдыха. Найди место, где живёт то, что тревожит тебя сейчас, и&nbsp;загляни в&nbsp;его уголки: в&nbsp;каждом на&nbsp;полке ждёт сказка, которая распутает этот узелок, пока ты слушаешь.</p>
       <h2 class="zone ztitle">Или выбери из списка</h2>
       <h3 class="zone">В стенах королевства</h3>
       <div class="lands" id="zIn"></div>
@@ -479,7 +500,7 @@ function kfly(s2,cx,cy,ms=650,done){ // cx,cy — точка карты (0..1000
   kanim=requestAnimationFrame(step)}
 function kmode(){
   kwide=innerWidth>=900;KW=kwide?1600:1000;KH=kwide?900:1500;
-  kwrap.classList.toggle("wide",kwide);$("#ksketch").src=kwide?"map/sketch-wide.webp":"map/sketch-tall.webp";kworld.style.width=KW+"px";kworld.style.height=KH+"px";khot.setAttribute("viewBox",`0 0 ${KW} ${KH}`);
+  kwrap.classList.toggle("wide",kwide);$("#ksketch").src=kwide?"map/sketch-wide.jpg":"map/sketch-tall.jpg";kworld.style.width=KW+"px";kworld.style.height=KH+"px";khot.setAttribute("viewBox",`0 0 ${KW} ${KH}`);
   delete kimg.dataset.hi;kimg.src=kwide?"map/kingdom-wide-1600.webp":"map/kingdom-1024.webp";
 }
 function renderMap(){
@@ -533,11 +554,24 @@ $("#ksearch").addEventListener("submit",e=>{e.preventDefault();const q=$("#kq").
   kwrap.scrollIntoView({behavior:"smooth",block:"center"});kintroSkip();
   setTimeout(()=>{const p=kpos(best);kfly(kfitS*(kwide?3.5:2.6),p.x*KW/100,p.y*KH/100,900,()=>{const h=khot.querySelector(`[data-c="${best.id}"]`);if(h){h.classList.remove("lit");void h.getBBox();h.classList.add("lit");setTimeout(()=>h.classList.remove("lit"),4500)}})},350)});
 
+/* звук свитка: щелчок печати, шелест бумаги, мягкий стук рулонов и тихий перезвон (синтез, без файлов) */
+let actx=null;
+function audioUnlock(){try{if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A()}if(actx&&actx.state==="suspended")actx.resume()}catch(_){}}
+addEventListener("pointerdown",audioUnlock,{passive:true});addEventListener("keydown",audioUnlock);
+function ksound(){if(!actx)return;try{actx.resume();const t0=actx.currentTime+.05,sr=actx.sampleRate,out=actx.createGain();out.gain.value=.55;out.connect(actx.destination);
+  const noise=len=>{const b=actx.createBuffer(1,Math.ceil(sr*len),sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=actx.createBufferSource();n.buffer=b;return n};
+  {const n=noise(.1),f=actx.createBiquadFilter(),g=actx.createGain();f.type="bandpass";f.frequency.value=1800;f.Q.value=2;g.gain.setValueAtTime(0,t0+.75);g.gain.linearRampToValueAtTime(.9,t0+.76);g.gain.exponentialRampToValueAtTime(.001,t0+.84);n.connect(f).connect(g).connect(out);n.start(t0+.74)}
+  {const n=noise(2.2),hp=actx.createBiquadFilter(),bp=actx.createBiquadFilter(),g=actx.createGain();hp.type="highpass";hp.frequency.value=700;bp.type="bandpass";bp.frequency.value=3200;bp.Q.value=.6;
+   g.gain.setValueAtTime(0,t0+1.05);for(let t=1.1;t<3.0;t+=.025){const env=Math.sin(Math.PI*(t-1.1)/1.9);g.gain.linearRampToValueAtTime((.15+Math.random()*.85*(Math.random()<.18?1.6:1))*.55*env,t0+t)}
+   g.gain.linearRampToValueAtTime(0,t0+3.05);bp.frequency.setValueAtTime(2400,t0+1.1);bp.frequency.linearRampToValueAtTime(4200,t0+3);n.connect(hp).connect(bp).connect(g).connect(out);n.start(t0+1.05)}
+  {const o=actx.createOscillator(),g=actx.createGain();o.frequency.setValueAtTime(140,t0+3);o.frequency.exponentialRampToValueAtTime(55,t0+3.25);g.gain.setValueAtTime(.0001,t0+2.99);g.gain.linearRampToValueAtTime(.5,t0+3.01);g.gain.exponentialRampToValueAtTime(.001,t0+3.35);o.connect(g).connect(out);o.start(t0+2.98);o.stop(t0+3.4)}
+  [659,784,988,1175,1319,1568].forEach((fq,i)=>{const t=t0+2.8+i*.32+Math.random()*.08,o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=fq;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.09,t+.02);g.gain.exponentialRampToValueAtTime(.0005,t+1.6);o.connect(g).connect(out);o.start(t);o.stop(t+1.7)});
+}catch(_){}}
 /* свиток: играем один раз, когда карта впервые видна на экране */
 let kplayed=false,kintroT=null;
-function kintro(){if(kplayed||lib.classList.contains("hidden"))return;kplayed=true;
+function kintro(){if(kplayed||lib.classList.contains("hidden"))return;const sk=$("#ksketch");if(!(sk.complete&&sk.naturalWidth&&kimg.complete&&kimg.naturalWidth))return;kplayed=true;
   if(reduce){kintroSkip();return}
-  kwrap.classList.add("unroll");kintroT=setTimeout(kintroSkip,5000)}
+  kwrap.classList.add("unroll");kintroT=setTimeout(kintroSkip,6800);ksound()}
 function kintroSkip(){kplayed=true;clearTimeout(kintroT);kwrap.classList.remove("scroll","unroll")}
 function kcheck(){if(kplayed||lib.classList.contains("hidden")||$("#vPlanet").classList.contains("hidden"))return;const r=kwrap.getBoundingClientRect(),vh=innerHeight;const vis=Math.min(r.bottom,vh)-Math.max(r.top,0);if(r.height&&vis/Math.min(r.height,vh)>.45)setTimeout(kintro,200)}
 new IntersectionObserver(()=>kcheck(),{threshold:[0,.25,.45,.6,.8]}).observe(kwrap);
