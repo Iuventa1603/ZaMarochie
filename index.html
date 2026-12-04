@@ -251,6 +251,25 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 @keyframes ds{0%{opacity:0;transform:none}20%{opacity:.8}80%{opacity:.6}100%{opacity:0;transform:translate(var(--x),var(--y))}}
 .sfx .shn{position:absolute;height:9%;transform:translate(-50%,-50%);background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,240,200,.45) 22px 26px,transparent 26px 60px);filter:blur(2px);mix-blend-mode:screen;animation:shn 4s linear infinite;-webkit-mask-image:radial-gradient(ellipse,#000 30%,transparent 70%);mask-image:radial-gradient(ellipse,#000 30%,transparent 70%)}
 @keyframes shn{to{background-position:120px 0}}
+/* крупный план уголка над полкой */
+.lhero{--mw:min(100vw,calc(80vh * var(--ar)));position:relative;width:var(--mw);margin:6px 0 10px calc(50% - var(--mw) / 2);aspect-ratio:var(--ar);overflow:hidden;
+ -webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 88%,transparent);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 88%,transparent);mask-composite:intersect}
+.lhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:breathe 18s ease-in-out infinite alternate}
+.lhero.in{animation:sin 1.3s cubic-bezier(.2,.6,.2,1) both}
+.lhero .sfx{pointer-events:none}
+/* подписи в стиле пергаментной ленточки */
+.sspot b,.klbl{font-family:Bonche,Georgia,serif;font-weight:400;color:#4a2f14;background:linear-gradient(180deg,#fbf0d4,#ecd6a6);border:1px solid rgba(150,105,50,.55);box-shadow:0 3px 10px rgba(30,15,0,.35),inset 0 1px 0 rgba(255,255,255,.6);text-shadow:0 1px 0 rgba(255,250,235,.7)}
+.sspot b{padding:5px 13px 6px;border-radius:7px;font-size:15px;letter-spacing:.2px;position:relative}
+.sspot b::before,.sspot b::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;background:#ecd6a6;border:1px solid rgba(150,105,50,.55);transform:rotate(45deg)}
+.sspot b::before{left:-4px;border-right:0;border-top:0}.sspot b::after{right:-4px;border-left:0;border-bottom:0}
+.sspot:hover b,.sspot:focus-visible b{background:linear-gradient(180deg,#fff6df,#f3dfb3)}
+.sspot.go b{color:#1e3a5a;background:linear-gradient(180deg,#eef6ff,#d3e6f7);border-color:rgba(70,110,160,.5)}
+.sspot.go b::before,.sspot.go b::after{background:#d3e6f7;border-color:rgba(70,110,160,.5)}
+.klbl{padding:3px 10px 4px;border-radius:6px;font-size:14px}
+.klbl.castle{font-size:16px;color:#5a2a10;background:linear-gradient(180deg,#fff1c9,#f0cf8a)}
+.klbl.hid{opacity:0!important;pointer-events:none}
+.klbl{transform:translate(calc(-50% + var(--dx,0px)),var(--dy,0px)) scale(var(--inv,1))!important;transition:opacity .3s}
 .klbl.castle{font-size:17px;background:rgba(90,50,30,.7)}
 .kctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 .kctl button{width:40px;height:40px;border-radius:12px;border:0;background:rgba(30,22,50,.7);color:#fff6e6;font-size:22px;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}
@@ -444,6 +463,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
     </div>
     <div class="view hidden" id="vLand">
       <button class="back" id="toLands">← Назад</button>
+      <div class="lhero hidden" id="lhero"><img id="lheroImg" alt=""><div class="sfx" id="lheroFx"></div></div>
       <h1 class="landh" id="lName"></h1>
       <p class="lead" id="lSub"></p>
       <p class="zam" id="lAbout"></p>
@@ -575,7 +595,7 @@ const MAXZ=6;
 function kbox(){return {w:kmap.clientWidth,h:kmap.clientHeight}}
 function kclamp(){const {w,h}=kbox();const W=KW*ks,H=KH*ks;
   kx=W<=w?(w-W)/2:Math.min(0,Math.max(w-W,kx));ky=H<=h?(h-H)/2:Math.min(0,Math.max(h-H,ky))}
-function kapply(){kclamp();kworld.style.transform=`translate(${kx}px,${ky}px) scale(${ks})`;kworld.style.setProperty("--inv",(1/ks).toFixed(4));kwrap.classList.toggle("near",KW*ks>=(kwide?1700:720));
+function kapply(){kclamp();kworld.style.transform=`translate(${kx}px,${ky}px) scale(${ks})`;kworld.style.setProperty("--inv",(1/ks).toFixed(4));kwrap.classList.toggle("near",KW*ks>=(kwide?1700:720));klayLater();
   if(ks/kfitS>1.5&&!kimg.dataset.hi){kimg.dataset.hi=1;const want=kwide?"map/kingdom-wide-4800.webp":"map/kingdom-4096.webp";const im=new Image();im.onload=()=>{if(kimg.dataset.hi==="1")kimg.src=want};im.src=want}}
 function kfit(){const {w,h}=kbox();if(!w||!h)return;kfitS=Math.min(w/KW,h/KH);ks=kfitS;kx=0;ky=0;kapply()}
 function kzoomAt(f,px,py){const n=Math.min(kfitS*MAXZ,Math.max(kfitS,ks*f));const r=n/ks;kx=px-(px-kx)*r;ky=py-(py-ky)*r;ks=n;kapply()}
@@ -595,7 +615,7 @@ function renderMap(){
   const X=p=>p.x*KW/100,Y=p=>p.y*KH/100,Rr=p=>p.r*KW/100;
   khot.innerHTML=`<circle class="hot" data-c="__castle" cx="${X(C0)}" cy="${Y(C0)}" r="${Rr(C0)}"/>`+COUNTRIES.filter(kpos).map(C=>{const p=kpos(C);return `<circle class="hot" data-c="${esc(C.id)}" cx="${X(p)}" cy="${Y(p)}" r="${Rr(p)}"><title>${esc(C.name)}</title></circle>`}).join("");
   const top=(p,k)=>(Y(p)+Rr(p)*k)/KH*100;
-  klbls.innerHTML=`<div class="klbl castle" style="left:${C0.x}%;top:${top(C0,.75)}%">Замок · Королевская библиотека</div>`+COUNTRIES.filter(kpos).map(C=>{const p=kpos(C);return `<div class="klbl" style="left:${p.x}%;top:${top(p,.62)}%">${esc(C.name)}</div>`}).join("");
+  klbls.innerHTML=`<div class="klbl castle" style="left:${C0.x}%;top:${top(C0,.75)}%">Замок · Королевская библиотека</div>`+COUNTRIES.filter(kpos).map(C=>{const p=kpos(C);return `<div class="klbl" data-p="${talesIn(C.id).length*100+p.r}" style="left:${p.x}%;top:${top(p,.62)}%">${esc(C.name)}</div>`}).join("");
   requestAnimationFrame(kfit);
 }
 function kopen(id){
@@ -640,6 +660,22 @@ $("#ksearch").addEventListener("submit",e=>{e.preventDefault();const q=$("#kq").
   kwrap.scrollIntoView({behavior:"smooth",block:"center"});kintroSkip();
   setTimeout(()=>{const p=kpos(best);kfly(kfitS*(kwide?3.5:2.6),p.x*KW/100,p.y*KH/100,900,()=>{const h=khot.querySelector(`[data-c="${best.id}"]`);if(h){h.classList.remove("lit");void h.getBBox();h.classList.add("lit");setTimeout(()=>h.classList.remove("lit"),4500)}})},350)});
 
+
+/* подписи на карте не налезают друг на друга: важные ставим первыми, остальные сдвигаем или прячем */
+let klayRAF=0,klayS=0;
+function klayout(){klayRAF=0;if(!kwrap.classList.contains("near")){klayS=0;return}
+  const L=[...klbls.children];if(!L.length)return;
+  L.forEach(e=>{e.style.setProperty("--dx","0px");e.style.setProperty("--dy","0px");e.classList.remove("hid")});
+  const rs=L.map(e=>e.getBoundingClientRect());
+  const pri=e=>e.classList.contains("castle")?1e9:(+e.dataset.p||0);
+  const order=L.map((e,i)=>i).sort((a,b)=>pri(L[b])-pri(L[a]));
+  const placed=[],m=4,hit=(a)=>placed.some(b=>a.l<b.r+m&&a.r>b.l-m&&a.t<b.b+m&&a.b>b.t-m);
+  for(const i of order){const r=rs[i],h=r.height,w=r.width;let ok=false;
+    for(const [dx,dy] of [[0,0],[0,h+4],[0,-(h+4)],[w*.6,0],[-w*.6,0],[0,2*(h+4)],[w*.6,h+4],[-w*.6,h+4]]){
+      const c={l:r.left+dx,r:r.right+dx,t:r.top+dy,b:r.bottom+dy};if(!hit(c)){placed.push(c);if(dx||dy){L[i].style.setProperty("--dx",(dx/ks)+"px");L[i].style.setProperty("--dy",(dy/ks)+"px")}ok=true;break}}
+    if(!ok)L[i].classList.add("hid")}
+  klayS=ks}
+function klayLater(){if(Math.abs(ks-klayS)>.0001&&!klayRAF)klayRAF=requestAnimationFrame(()=>setTimeout(klayout,60))}
 /* звук свитка: щелчок печати, шелест бумаги, мягкий стук рулонов и тихий перезвон (синтез, без файлов) */
 let actx=null;
 function audioUnlock(){try{if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A()}if(actx&&actx.state==="suspended")actx.resume()}catch(_){}}
@@ -754,20 +790,29 @@ function ambStart(kind){ambStop();sndBtn();if(!ambOn||!kind)return;audioUnlock()
   const white=sec=>{const b=actx.createBuffer(1,sr*sec,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
   const later=(fn,ms)=>{const id=setTimeout(()=>{if(amb===A)fn()},ms);ivs.push(id)};
   // ветер / воздух
-  if(kind==="valley"||kind==="garden"){const n=brown(4,3.5),lp=actx.createBiquadFilter(),wg=actx.createGain();lp.type="lowpass";lp.frequency.value=kind==="garden"?500:700;wg.gain.value=kind==="garden"?.12:.2;
+  if(kind==="valley"||kind==="garden"||kind==="mill"){const n=brown(4,3.5),lp=actx.createBiquadFilter(),wg=actx.createGain();lp.type="lowpass";lp.frequency.value=kind==="garden"?500:700;wg.gain.value=kind==="garden"?.12:.2;
     const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.07;lg.gain.value=.1;lfo.connect(lg).connect(wg.gain);n.connect(lp).connect(wg).connect(out);n.start();lfo.start();nodes.push(lfo)}
   // море: мягкие накаты волн
   if(kind==="valley"){const wb=white(3),wave=()=>{const t=actx.currentTime,n=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();n.buffer=wb;n.loop=true;f.type="lowpass";f.frequency.setValueAtTime(300,t);f.frequency.linearRampToValueAtTime(1100,t+2.2);f.frequency.linearRampToValueAtTime(250,t+5.5);
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+2.2);g.gain.linearRampToValueAtTime(0,t+5.8);n.connect(f).connect(g).connect(out);n.start(t);n.stop(t+6);later(wave,5200+Math.random()*2500)};later(wave,600)}
   // тёплые аккорды
-  if(kind==="valley"||kind==="garden"){const plp=actx.createBiquadFilter();plp.type="lowpass";plp.frequency.value=900;plp.connect(out);
+  if(kind==="valley"||kind==="garden"||kind==="mill"||kind==="millin"){const plp=actx.createBiquadFilter();plp.type="lowpass";plp.frequency.value=900;plp.connect(out);
     const CH=[[261.6,329.6,392,493.9],[220,277.2,329.6,440],[174.6,220,261.6,329.6],[196,246.9,293.7,392]];let ci=0;
-    const chord=()=>{const t=actx.currentTime;CH[ci++%CH.length].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=i?"sine":"triangle";o.frequency.value=f*(i?1:.5);o.detune.value=(Math.random()-.5)*8;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==="garden"?.05:.065,t+2.5);g.gain.linearRampToValueAtTime(.045,t+6);g.gain.linearRampToValueAtTime(0,t+9);o.connect(g).connect(plp);o.start(t);o.stop(t+9.2)});later(chord,8000)};chord()}
+    const chord=()=>{const t=actx.currentTime;CH[ci++%CH.length].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=i?"sine":"triangle";o.frequency.value=f*(i?1:.5);o.detune.value=(Math.random()-.5)*8;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==="valley"?.065:kind==="millin"?.035:.05,t+2.5);g.gain.linearRampToValueAtTime(.045,t+6);g.gain.linearRampToValueAtTime(0,t+9);o.connect(g).connect(plp);o.start(t);o.stop(t+9.2)});later(chord,8000)};chord()}
   // птицы
-  if(kind==="valley"||kind==="garden"){const bird=()=>{const t=actx.currentTime+.05,o=actx.createOscillator(),g=actx.createGain(),f0=2200+Math.random()*1800,k=2+Math.floor(Math.random()*4);
+  if(kind==="valley"||kind==="garden"||kind==="mill"){const bird=()=>{const t=actx.currentTime+.05,o=actx.createOscillator(),g=actx.createGain(),f0=2200+Math.random()*1800,k=2+Math.floor(Math.random()*4);
     o.type="sine";g.gain.setValueAtTime(0,t);for(let j=0;j<k;j++){const tt=t+j*(.09+Math.random()*.06);o.frequency.setValueAtTime(f0,tt);o.frequency.exponentialRampToValueAtTime(f0*(1.3+Math.random()*.4),tt+.06);g.gain.linearRampToValueAtTime(.035,tt+.01);g.gain.linearRampToValueAtTime(0,tt+.07)}
     const pan=actx.createStereoPanner?actx.createStereoPanner():null;if(pan){pan.pan.value=Math.random()*1.6-.8;o.connect(g).connect(pan).connect(out)}else o.connect(g).connect(out);o.start(t);o.stop(t+k*.16+.1);
     later(bird,(kind==="garden"?2600:1800)+Math.random()*4200)};later(bird,1200)}
+
+  // скрип крыльев мельницы и деревянных балок
+  if(kind==="mill"||kind==="millin"){const creak=()=>{const t=actx.currentTime,o=actx.createOscillator(),f=actx.createBiquadFilter(),g=actx.createGain();o.type="sawtooth";const f0=kind==="mill"?95:120;o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f0*1.45,t+.35);o.frequency.linearRampToValueAtTime(f0*1.1,t+.6);
+      f.type="bandpass";f.frequency.value=900;f.Q.value=3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==="mill"?.028:.02,t+.08);g.gain.linearRampToValueAtTime(0,t+.62);o.connect(f).connect(g).connect(out);o.start(t);o.stop(t+.7);
+      later(creak,kind==="mill"?3000+Math.random()*1500:5000+Math.random()*6000)};later(creak,1400)}
+  // внутри: гул жерновов и шорох сыплющегося зерна
+  if(kind==="millin"){const n=brown(4,4),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=160;g.gain.value=.3;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.33;lg.gain.value=.08;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo);
+    const gb=actx.createBufferSource();gb.buffer=white(2);gb.loop=true;const bp=actx.createBiquadFilter(),gg=actx.createGain();bp.type="bandpass";bp.frequency.value=4200;bp.Q.value=.7;gg.gain.value=.018;gb.connect(bp).connect(gg).connect(out);gb.start();nodes.push(gb);
+    const flick=()=>{gg.gain.setTargetAtTime(.01+Math.random()*.02,actx.currentTime,.05);later(flick,120)};flick()}
   // очаг: потрескивание огня, тиканье часов, тихая музыкальная шкатулка
   if(kind==="hearth"){const n=brown(3,2.2),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=380;g.gain.value=.16;n.connect(lp).connect(g).connect(out);n.start();
     const cb=white(.05);const crack=()=>{const t=actx.currentTime,s=actx.createBufferSource(),f=actx.createBiquadFilter(),gg=actx.createGain();s.buffer=cb;f.type="bandpass";f.frequency.value=1500+Math.random()*2500;f.Q.value=1.2;gg.gain.setValueAtTime(.12+Math.random()*.25,t);gg.gain.exponentialRampToValueAtTime(.001,t+.04+Math.random()*.05);s.connect(f).connect(gg).connect(out);s.start(t);later(crack,60+Math.random()*(Math.random()<.2?900:260))};later(crack,300);
@@ -804,6 +849,7 @@ function showLand(id,instant){
   {const ts=T.filter(b=>b.land===L.id).map(b=>"«"+b.t+"»");$("#lAbout").textContent=(L.does?L.does+" ":"")+(ts.length?"Здесь лежат: "+ts.join(", ")+".":"Сказки для этого уголка уже пишутся.")}
   curCountry=L.country;const C=COUNTRIES.find(x=>x.id===L.country);
   $("#toLands").textContent="← "+(C?C.name:"Все города");
+  {const H=L.hero,hb=$("#lhero");if(H){const wide=innerWidth>=900;$("#lheroImg").src=wide?H.w:H.t;hb.style.setProperty("--ar",wide?1.7778:.75);$("#lheroFx").innerHTML=fxHTML(wide?H.fx_w:H.fx_t);hb.classList.remove("hidden","in");void hb.offsetWidth;hb.classList.add("in")}else hb.classList.add("hidden")}
   renderShelves();setView("vLand");
   try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
 }
