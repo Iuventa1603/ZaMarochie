@@ -800,8 +800,8 @@ landsEl.addEventListener("click",e=>{const b=e.target.closest(".land");if(b)show
 function showLand(id,instant){
   const L=LANDS.find(x=>x.id===id);if(!L)return;
   curLand=id;
-  $("#lName").textContent=L.name;$("#lSub").textContent=L.sub[0].toUpperCase()+L.sub.slice(1)+".";
-  $("#lAbout").textContent="Здесь живут: "+L.about+".";
+  $("#lName").textContent=L.name;$("#lSub").textContent="Для кого: "+L.sub+".";
+  {const ts=T.filter(b=>b.land===L.id).map(b=>"«"+b.t+"»");$("#lAbout").textContent=(L.does?L.does+" ":"")+(ts.length?"Здесь лежат: "+ts.join(", ")+".":"Сказки для этого уголка уже пишутся.")}
   curCountry=L.country;const C=COUNTRIES.find(x=>x.id===L.country);
   $("#toLands").textContent="← "+(C?C.name:"Все города");
   renderShelves();setView("vLand");
