@@ -803,6 +803,9 @@ const MUSIC={
   fountain:{root:392,scale:LYD,chords:[[0,4,7,11],[2,6,9,14],[-3,0,4,7],[5,9,12,16]],bar:4.5,beat:.7,inst:"bell",mel:.028,pad:.03,rest:.3},     // соль лидийский — закат у фонтана, колокольчики
   fountainbowl:{root:329.6,scale:MAJ,chords:[[0,4,7,11],[5,9,12,16],[-3,0,4,7],[7,11,14,17]],bar:5.5,beat:.9,inst:"harp",mel:.04,pad:.032,rest:.35}, // ми мажор — арфа, загадать желание
   fountainarch:{root:261.6,scale:MAJ,chords:[[0,4,7,11],[-3,0,4,9],[5,9,12,16],[2,5,9,12]],bar:5,beat:.8,inst:"box",mel:.032,pad:.03,rest:.35},     // до мажор — шкатулка, свидание под аркой
+  momwait:{root:349.2,scale:MAJ,chords:[[0,4,7,11],[-3,0,4,7],[5,9,12,16],[2,5,9,12]],bar:7,beat:1.2,inst:"harp",mel:.03,pad:.03,rest:.45,padCut:600},  // фа мажор, кресло-качалка — очень медленная арфа
+  momhearth:{root:293.7,scale:MAJ,chords:[[0,4,7],[-3,0,4],[5,9,12],[7,11,14]],bar:6,beat:1,inst:"harp",mel:.03,pad:.035,rest:.4,padCut:650},          // ре мажор, тёплая арфа у очага
+  momcradle:{root:392,scale:MAJ,chords:[[0,4,7],[5,9,12],[0,4,7],[7,11,14]],bar:6,beat:.95,inst:"box",mel:.028,pad:.028,rest:.35,padCut:600},            // соль мажор, колыбельная шкатулка
   rose:{root:440,scale:LYD,chords:[[0,4,7,11],[2,6,9,14],[-1,2,7,11],[0,4,7,14]],bar:5,beat:.8,inst:"harp",mel:.045,pad:.032,rest:.3},        // ля лидийский, мечтательная арфа — сад
 };
 /* звуки долины: ветер в траве, птицы, тихие тёплые аккорды (синтез, без файлов) */
@@ -875,10 +878,9 @@ function ambStart(kind){ambStop();sndBtn();if(!ambOn||!kind)return;audioUnlock()
     const gb=actx.createBufferSource();gb.buffer=white(2);gb.loop=true;const bp=actx.createBiquadFilter(),gg=actx.createGain();bp.type="bandpass";bp.frequency.value=4200;bp.Q.value=.7;gg.gain.value=.018;gb.connect(bp).connect(gg).connect(out);gb.start();nodes.push(gb);
     const flick=()=>{gg.gain.setTargetAtTime(.01+Math.random()*.02,actx.currentTime,.05);later(flick,120)};flick()}
   // очаг: потрескивание огня, тиканье часов, тихая музыкальная шкатулка
-  if(kind==="hearth"){const n=brown(3,2.2),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=260;g.gain.value=.1;n.connect(lp).connect(g).connect(out);n.start();
-    const cb=white(.12);const crack=()=>{const t=actx.currentTime,s=actx.createBufferSource(),f=actx.createBiquadFilter(),gg=actx.createGain();s.buffer=cb;f.type="lowpass";f.frequency.value=700+Math.random()*500;gg.gain.setValueAtTime(.0001,t);gg.gain.linearRampToValueAtTime(.025+Math.random()*.025,t+.015);gg.gain.exponentialRampToValueAtTime(.001,t+.1+Math.random()*.08);s.connect(f).connect(gg).connect(out);s.start(t);later(crack,900+Math.random()*2600)};later(crack,1200);
-    let tk=0;const tick=()=>{const t=actx.currentTime,o=actx.createOscillator(),gg=actx.createGain();o.type="sine";o.frequency.value=tk++%2?1500:1300;gg.gain.setValueAtTime(.004,t);gg.gain.exponentialRampToValueAtTime(.0005,t+.03);o.connect(gg).connect(out);o.start(t);o.stop(t+.04);later(tick,1000)};later(tick,500);
-    const MEL=[659,784,880,784,659,587,523,587,659,659,587,523];let mi=0;const box=()=>{const t=actx.currentTime,f=MEL[mi++%MEL.length],o=actx.createOscillator(),o2=actx.createOscillator(),gg=actx.createGain();o.type="sine";o2.type="sine";o.frequency.value=f*2;o2.frequency.value=f*4.01;gg.gain.setValueAtTime(.0001,t);gg.gain.linearRampToValueAtTime(.035,t+.01);gg.gain.exponentialRampToValueAtTime(.0005,t+1.8);o.connect(gg);o2.connect(gg);gg.connect(out);o.start(t);o2.start(t);o.stop(t+1.9);o2.stop(t+1.9);later(box,mi%MEL.length===0?4200:700)};}
+  if(kind==="hearth"||kind==="momhearth"){const n=brown(3,2.2),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=220;g.gain.value=kind==="momhearth"?.09:.07;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.13;lg.gain.value=.03;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
+  // ожидание: мягкое «сердцебиение» малыша, очень тихо
+  if(kind==="momwait"){const beat=()=>{const t=actx.currentTime;[0,.32].forEach((d,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=62;g.gain.setValueAtTime(.0001,t+d);g.gain.linearRampToValueAtTime(i?.05:.08,t+d+.03);g.gain.exponentialRampToValueAtTime(.0005,t+d+.25);o.connect(g).connect(out);o.start(t+d);o.stop(t+d+.3)});later(beat,1500)};later(beat,1500)}
   }catch(_){}}
 function sndBtn(){const b=$("#ssnd");b.textContent=ambOn?"🔊 Звуки":"🔈 Включить звуки";b.setAttribute("aria-pressed",ambOn)}
 $("#ssnd").addEventListener("click",()=>{ambOn=!ambOn;if(ambOn&&scC){const L=LANDS.find(x=>x.id===curLand);ambStart(!$("#vLand").classList.contains("hidden")&&L&&L.hero&&L.hero.sound?L.hero.sound:scC.scene.views[scView].sound)}else{ambStop();sndBtn()}});
@@ -910,7 +912,7 @@ function showLand(id,instant){
   {const ts=T.filter(b=>b.land===L.id).map(b=>"«"+b.t+"»");$("#lAbout").textContent=(L.does?L.does+" ":"")+(ts.length?"Здесь лежат: "+ts.join(", ")+".":"Сказки для этого уголка уже пишутся.")}
   curCountry=L.country;const C=COUNTRIES.find(x=>x.id===L.country);
   $("#toLands").textContent="← "+(C?C.name:"Все города");
-  {const H=L.hero,hb=$("#lhero");if(H){const wide=innerWidth>=900;$("#lheroImg").src=wide?H.w:H.t;hb.style.setProperty("--ar",wide?1.7778:.75);$("#lheroFx").innerHTML=fxHTML(wide?H.fx_w:H.fx_t);hb.classList.remove("hidden","in");void hb.offsetWidth;hb.classList.add("in");if(H.sound)setTimeout(()=>ambStart(H.sound),250)}else hb.classList.add("hidden")}
+  {const H=L.hero,hb=$("#lhero");if(H){const wide=innerWidth>=900;$("#lheroImg").src=wide?H.w:H.t;hb.style.setProperty("--ar",wide?(H.w_ratio||1.7778):.75);$("#lheroFx").innerHTML=fxHTML(wide?H.fx_w:H.fx_t);hb.classList.remove("hidden","in");void hb.offsetWidth;hb.classList.add("in");if(H.sound)setTimeout(()=>ambStart(H.sound),250)}else hb.classList.add("hidden")}
   renderShelves();setView("vLand");
   try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
 }
