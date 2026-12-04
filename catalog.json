@@ -2497,8 +2497,7 @@
    "hero": {
     "sound": "momcradle",
     "t": "scenes/c-pervotsvet-t-1080.webp",
-    "w": "scenes/c-pervotsvet-t-1080.webp",
-    "w_ratio": 0.5625,
+    "w": "scenes/c-pervotsvet-w-1920.webp",
     "fx_t": [
      {
       "k": "lamp",
@@ -2519,18 +2518,24 @@
     "fx_w": [
      {
       "k": "lamp",
-      "x": 89,
-      "y": 65
+      "x": 84.5,
+      "y": 53
      },
      {
       "k": "lamp",
-      "x": 58,
-      "y": 38,
+      "x": 51,
+      "y": 25,
       "s": 0.8
      },
      {
+      "k": "lamp",
+      "x": 13.5,
+      "y": 18,
+      "s": 0.5
+     },
+     {
       "k": "dust",
-      "n": 14
+      "n": 16
      }
     ]
    }
