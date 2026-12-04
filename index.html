@@ -230,6 +230,27 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 @keyframes lampf{0%,100%{opacity:.6;transform:scale(1)}45%{opacity:1;transform:scale(1.12)}60%{opacity:.75}}
 .sfx .sun{position:absolute;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.55),rgba(255,190,140,.18) 40%,transparent 68%);mix-blend-mode:screen;animation:sunp 7s ease-in-out infinite}
 @keyframes sunp{50%{transform:translate(-50%,-50%) scale(1.15);opacity:.8}}
+.swrap{aspect-ratio:var(--ar,1)}
+.swrap:not(.wide){--mw:min(100vw,calc(88vh * var(--ar,1)))}
+.svia{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transform-origin:var(--fx) var(--fy)}
+.swrap.via .svia{animation:viaZoom 2.6s cubic-bezier(.45,0,.2,1) forwards}
+.swrap.via .sstage{animation:viaIn 1.2s ease 1.7s both}
+@keyframes viaZoom{0%{opacity:0;transform:scale(1.08);filter:blur(4px)}18%{opacity:1;filter:none}65%{opacity:1}100%{opacity:0;transform:scale(var(--fz));filter:blur(3px)}}
+@keyframes viaIn{from{opacity:0;transform:scale(.9);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.sspot.go i{background:radial-gradient(circle,#fff,#bfe3ff 45%,rgba(150,200,255,0) 72%);box-shadow:0 0 18px 6px rgba(190,225,255,.55)}
+.sfx .sm{position:absolute;width:30px;height:46px;margin:-46px 0 0 -15px;border-radius:50%;background:radial-gradient(ellipse,rgba(235,235,240,.7),transparent 70%);filter:blur(5px);opacity:0;animation:smoke 6.4s ease-in var(--d) infinite}
+@keyframes smoke{0%{opacity:0;transform:translate(0,4px) scale(.6)}25%{opacity:.75}100%{opacity:0;transform:translate(calc(var(--x) + 30px),-110px) scale(2.2,1.8)}}
+.sfx .st{transform:scale(var(--sc,1))}
+.sfx .lamp{transform:scale(var(--sc,1))}
+.sfx .cnd{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.9),rgba(255,180,90,.3) 40%,transparent 68%);mix-blend-mode:screen;animation:cnd 1.8s ease-in-out var(--d) infinite}
+@keyframes cnd{0%,100%{opacity:.75;transform:scale(1)}20%{opacity:1;transform:scale(1.15,1.25)}40%{opacity:.85;transform:scale(.95)}70%{opacity:1;transform:scale(1.08)}}
+.sfx .fire{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.75),rgba(255,120,40,.3) 40%,transparent 70%);mix-blend-mode:screen;animation:fire .9s steps(6) infinite alternate}
+.sfx .fire.b{width:260px;height:260px;margin:-130px 0 0 -130px;opacity:.5;animation:fire 2.3s ease-in-out infinite alternate}
+@keyframes fire{0%{opacity:.55;transform:scale(.95)}30%{opacity:.9;transform:scale(1.05,1.1)}60%{opacity:.7;transform:scale(1)}100%{opacity:1;transform:scale(1.1,1.03)}}
+.sfx .ds{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(255,240,200,.85);box-shadow:0 0 6px 2px rgba(255,230,170,.5);opacity:0;animation:ds var(--t) linear var(--d) infinite}
+@keyframes ds{0%{opacity:0;transform:none}20%{opacity:.8}80%{opacity:.6}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+.sfx .shn{position:absolute;height:9%;transform:translate(-50%,-50%);background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,240,200,.45) 22px 26px,transparent 26px 60px);filter:blur(2px);mix-blend-mode:screen;animation:shn 4s linear infinite;-webkit-mask-image:radial-gradient(ellipse,#000 30%,transparent 70%);mask-image:radial-gradient(ellipse,#000 30%,transparent 70%)}
+@keyframes shn{to{background-position:120px 0}}
 .klbl.castle{font-size:17px;background:rgba(90,50,30,.7)}
 .kctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 .kctl button{width:40px;height:40px;border-radius:12px;border:0;background:rgba(30,22,50,.7);color:#fff6e6;font-size:22px;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}
@@ -395,7 +416,6 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
         <canvas class="kwc" id="kwc"></canvas>
         <div class="khint">Приблизь — и появятся названия мест</div><div class="kctl"><button id="kin" aria-label="Приблизить">+</button><button id="kout" aria-label="Отдалить">−</button><button id="kfit" aria-label="Показать всё королевство">⤢</button></div>
       </div>
-      </div>
       <p class="phint">Приближай карту пальцами, двигай её и касайся мест. Замок наверху — Королевская библиотека.</p>
       <p class="lead">Здесь у&nbsp;каждой заморочки есть своё место. Бессонница живёт в&nbsp;Башне Сладкого Сна, старые обиды несут на&nbsp;Мельницу «Всё Перемелется», а&nbsp;тех, кто устал быть сильной, ждёт Долина Отдыха. Найди место, где живёт то, что тревожит тебя сейчас, и&nbsp;загляни в&nbsp;его уголки: в&nbsp;каждом на&nbsp;полке ждёт сказка, которая распутает этот узелок, пока ты слушаешь.</p>
       <h2 class="zone ztitle">Или выбери из списка</h2>
@@ -415,7 +435,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
     <div class="view hidden" id="vScene">
       <button class="back" id="scBack">← К карте королевства</button>
       <div class="swrap" id="swrap">
-        <div class="sstage" id="sstage"><img class="simg" id="simg" alt="" draggable="false"><div class="sfx" id="sfx"></div><div class="sspots" id="sspots"></div></div>
+        <img class="svia" id="svia" alt="" aria-hidden="true"><div class="sstage" id="sstage"><img class="simg" id="simg" alt="" draggable="false"><div class="sfx" id="sfx"></div><div class="sspots" id="sspots"></div></div>
         <button class="ssnd" id="ssnd" aria-pressed="true"></button>
       </div>
       <h1 class="landh" id="sName"></h1>
@@ -679,65 +699,88 @@ $("#kscroll").addEventListener("pointerdown",e=>{e.stopPropagation();kintroSkip(
 try{tg&&tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(_){}
 
 
-/* ---------- сцена места ---------- */
+/* ---------- сцена места: слои погружения (снаружи → внутри), уголки, живые детали ---------- */
 const swrap=$("#swrap"),sstage=$("#sstage"),simg=$("#simg"),sspots=$("#sspots"),sfx=$("#sfx");
-let scC=null;
-function showScene(C){
-  scC=C;const S=C.scene,wide=innerWidth>=900,V=wide?S.w:S.sq;
-  swrap.classList.toggle("wide",wide);sstage.classList.remove("dive");sstage.style.transform="";sstage.style.transformOrigin="";
-  simg.src=V.img;if(V.hi){const im=new Image();im.onload=()=>{if(scC===C)simg.src=V.hi};setTimeout(()=>{im.src=V.hi},1800)}
-  const cities=LANDS.filter(l=>l.country===C.id);
-  sspots.innerHTML=cities.filter(l=>V.spots[l.id]).map(l=>{const [x,y]=V.spots[l.id];return `<button class="sspot${x>76?" r":x<20?" l":""}" data-l="${esc(l.id)}" style="left:${x}%;top:${y}%"><i></i><b>${esc(l.name)}</b></button>`}).join("");
-  // живые детали: светлячки, пар над чашкой, мерцание фонарика, сияние солнца
-  let fx="";
-  if(V.sun)fx+=`<i class="sun" style="left:${V.sun[0]}%;top:${V.sun[1]}%"></i>`;
-  if(V.lamp)fx+=`<i class="lamp" style="left:${V.lamp[0]}%;top:${V.lamp[1]}%"></i>`;
-  if(V.steam)for(let k=0;k<3;k++)fx+=`<i class="st" style="left:${V.steam[0]}%;top:${V.steam[1]}%;--d:${k*1.2}s;--x:${(k-1)*8}px"></i>`;
-  for(let k=0;k<18;k++)fx+=`<i class="ff" style="left:${8+Math.random()*84}%;top:${38+Math.random()*52}%;--t:${6+Math.random()*6}s;--d:${-Math.random()*8}s;--x:${(Math.random()-.5)*60}px;--y:${(Math.random()-.5)*50}px"></i>`;
-  sfx.innerHTML=fx;
+let scC=null,scView="main";
+function scV(){const W=innerWidth>=900;const v=scC.scene.views[scView];return W?(v.w||v.t):(v.t||v.w)}
+function fxHTML(list){let h="";
+  for(const f of list||[]){const s=f.s||1,pos=`left:${f.x}%;top:${f.y}%`;
+    if(f.k==="steam")for(let k=0;k<3;k++)h+=`<i class="st" style="${pos};--d:${k*1.2}s;--x:${(k-1)*8}px;--sc:${s}"></i>`;
+    else if(f.k==="smoke")for(let k=0;k<4;k++)h+=`<i class="sm" style="${pos};--d:${k*1.6}s;--x:${(k-1.5)*14}px"></i>`;
+    else if(f.k==="lamp")h+=`<i class="lamp" style="${pos};--sc:${s}"></i>`;
+    else if(f.k==="candle")h+=`<i class="cnd" style="${pos};--d:${(Math.random()*2).toFixed(2)}s"></i>`;
+    else if(f.k==="fire")h+=`<i class="fire" style="${pos}"></i><i class="fire b" style="${pos}"></i>`;
+    else if(f.k==="shine")h+=`<i class="shn" style="${pos};width:${f.w||40}%"></i>`;
+    else if(f.k==="ff")for(let k=0;k<(f.n||14);k++)h+=`<i class="ff" style="left:${6+Math.random()*88}%;top:${(f.y0||35)+Math.random()*((f.y1||85)-(f.y0||35))}%;--t:${6+Math.random()*6}s;--d:${-Math.random()*8}s;--x:${(Math.random()-.5)*60}px;--y:${(Math.random()-.5)*50}px"></i>`;
+    else if(f.k==="dust")for(let k=0;k<(f.n||12);k++)h+=`<i class="ds" style="left:${10+Math.random()*80}%;top:${10+Math.random()*70}%;--t:${10+Math.random()*8}s;--d:${-Math.random()*10}s;--x:${(Math.random()-.5)*80}px;--y:${-20-Math.random()*60}px"></i>`}
+  return h}
+function showScene(C,view){
+  scC=C;scView=view||"main";const S=C.scene,VV=S.views[scView],V=scV(),wide=innerWidth>=900;
+  swrap.style.aspectRatio=String(V.ratio||1);swrap.style.setProperty("--ar",V.ratio||1);
+  sstage.classList.remove("dive");sstage.style.transform="";sstage.style.transformOrigin="";
+  simg.src=V.img;if(V.hi){const want=V.hi,im=new Image();im.onload=()=>{if(scC===C&&scV().hi===want)simg.src=want};setTimeout(()=>{im.src=want},1500)}
+  const cities=LANDS.filter(l=>l.country===C.id),cls=x=>x>78?" r":x<20?" l":"";
+  sspots.innerHTML=cities.filter(l=>V.spots&&V.spots[l.id]).map(l=>{const [x,y]=V.spots[l.id];return `<button class="sspot${cls(x)}" data-l="${esc(l.id)}" style="left:${x}%;top:${y}%"><i></i><b>${esc(l.name)}</b></button>`}).join("")+
+    Object.entries(V.links||{}).map(([to,[x,y,t]])=>`<button class="sspot go${cls(x)}" data-go="${esc(to)}" style="left:${x}%;top:${y}%"><i></i><b>${esc(t)} →</b></button>`).join("");
+  sfx.innerHTML=fxHTML(V.fx);
   $("#sName").textContent=S.title||C.name;$("#sSub").textContent=S.about||C.sub;
+  $("#scBack").textContent=VV.back||"← К карте королевства";
   renderLands($("#sCorners"));
-  setView("vScene");swrap.classList.remove("enter");void swrap.offsetWidth;swrap.classList.add("enter");
+  const first=$("#vScene").classList.contains("hidden");
+  setView("vScene");swrap.classList.remove("enter","via");void swrap.offsetWidth;
+  // подлёт: на компьютере сначала панорама окрестностей, из неё камера ныряет к месту
+  const via=S.via&&(wide?S.via.w:S.via.t);
+  if(first&&via&&scView==="main"&&!reduce){$("#svia").src=via.img;swrap.style.setProperty("--fx",via.focus[0]+"%");swrap.style.setProperty("--fy",via.focus[1]+"%");swrap.style.setProperty("--fz",via.zoom);swrap.classList.add("via")}
+  else swrap.classList.add("enter");
   try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
-  ambStart(S.sound);
+  ambStart(VV.sound);
 }
-function sceneDive(id){const V=innerWidth>=900?scC.scene.w:scC.scene.sq,p=V.spots[id];
+function sceneDive(id,goto){const V=scV(),p=goto?(V.links||{})[goto]:V.spots[id];
   try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred("light")}catch(_){}
-  if(p&&!reduce){sstage.style.transformOrigin=`${p[0]}% ${p[1]}%`;sstage.style.transform="scale(2.6)";sstage.classList.add("dive");setTimeout(()=>showLand(id),900)}else showLand(id)}
-sspots.addEventListener("click",e=>{const b=e.target.closest(".sspot");if(b)sceneDive(b.dataset.l)});
-$("#sCorners").addEventListener("click",e=>{const b=e.target.closest(".land");if(b){swrap.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>sceneDive(b.dataset.l),450)}});
-$("#scBack").addEventListener("click",showPlanet);
+  const next=()=>goto?showScene(scC,goto):showLand(id);
+  if(p&&!reduce){sstage.style.transformOrigin=`${p[0]}% ${p[1]}%`;sstage.style.transform="scale(2.6)";sstage.classList.add("dive");setTimeout(next,900)}else next()}
+sspots.addEventListener("click",e=>{const b=e.target.closest(".sspot");if(!b)return;if(b.dataset.go)sceneDive(null,b.dataset.go);else sceneDive(b.dataset.l)});
+$("#sCorners").addEventListener("click",e=>{const b=e.target.closest(".land");if(!b)return;const V=scV();if(V.spots&&V.spots[b.dataset.l]){swrap.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>sceneDive(b.dataset.l),450)}else showLand(b.dataset.l)});
+$("#scBack").addEventListener("click",()=>{if(scC&&scView!=="main")showScene(scC,"main");else showPlanet()});
+addEventListener("resize",()=>{if(scC&&!$("#vScene").classList.contains("hidden")){const V=scV();if(!simg.src.includes(V.img)&&!simg.src.includes(V.hi))showScene(scC,scView)}});
 
 /* звуки долины: ветер в траве, птицы, тихие тёплые аккорды (синтез, без файлов) */
 let amb=null,ambOn=true;
-function ambStop(){if(!amb)return;const a=amb;amb=null;try{const t=actx.currentTime;a.out.gain.cancelScheduledValues(t);a.out.gain.setValueAtTime(a.out.gain.value,t);a.out.gain.linearRampToValueAtTime(0,t+1.2);clearInterval(a.iv);clearTimeout(a.bt);setTimeout(()=>{try{a.nodes.forEach(n=>n.stop&&n.stop())}catch(_){}a.out.disconnect()},1400)}catch(_){}}
+function ambStop(){if(!amb)return;const a=amb;amb=null;try{const t=actx.currentTime;a.out.gain.cancelScheduledValues(t);a.out.gain.setValueAtTime(a.out.gain.value,t);a.out.gain.linearRampToValueAtTime(0,t+1.2);(a.ivs||[]).forEach(clearTimeout);setTimeout(()=>{try{a.nodes.forEach(n=>n.stop&&n.stop())}catch(_){}a.out.disconnect()},1400)}catch(_){}}
 function ambStart(kind){ambStop();sndBtn();if(!ambOn||!kind)return;audioUnlock();if(!actx)return;
   try{const t0=actx.currentTime,sr=actx.sampleRate,out=actx.createGain();out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(.5,t0+2.5);out.connect(actx.destination);
-  const nodes=[];
-  // ветер
-  const b=actx.createBuffer(1,sr*4,sr),d=b.getChannelData(0);let last=0;for(let i=0;i<d.length;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3.5}
-  const n=actx.createBufferSource();n.buffer=b;n.loop=true;const lp=actx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=700;const wg=actx.createGain();wg.gain.value=.22;
-  const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.07;lg.gain.value=.12;lfo.connect(lg).connect(wg.gain);n.connect(lp).connect(wg).connect(out);n.start();lfo.start();nodes.push(n,lfo);
+  const nodes=[],ivs=[],A={out,nodes,ivs,bt:null};amb=A;
+  const brown=(sec,amp)=>{const b=actx.createBuffer(1,sr*sec,sr),d=b.getChannelData(0);let last=0;for(let i=0;i<d.length;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*amp}const n=actx.createBufferSource();n.buffer=b;n.loop=true;nodes.push(n);return n};
+  const white=sec=>{const b=actx.createBuffer(1,sr*sec,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
+  const later=(fn,ms)=>{const id=setTimeout(()=>{if(amb===A)fn()},ms);ivs.push(id)};
+  // ветер / воздух
+  if(kind==="valley"||kind==="garden"){const n=brown(4,3.5),lp=actx.createBiquadFilter(),wg=actx.createGain();lp.type="lowpass";lp.frequency.value=kind==="garden"?500:700;wg.gain.value=kind==="garden"?.12:.2;
+    const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.07;lg.gain.value=.1;lfo.connect(lg).connect(wg.gain);n.connect(lp).connect(wg).connect(out);n.start();lfo.start();nodes.push(lfo)}
+  // море: мягкие накаты волн
+  if(kind==="valley"){const wb=white(3),wave=()=>{const t=actx.currentTime,n=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();n.buffer=wb;n.loop=true;f.type="lowpass";f.frequency.setValueAtTime(300,t);f.frequency.linearRampToValueAtTime(1100,t+2.2);f.frequency.linearRampToValueAtTime(250,t+5.5);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+2.2);g.gain.linearRampToValueAtTime(0,t+5.8);n.connect(f).connect(g).connect(out);n.start(t);n.stop(t+6);later(wave,5200+Math.random()*2500)};later(wave,600)}
   // тёплые аккорды
-  const pad=actx.createGain();pad.gain.value=.0;pad.connect(out);const plp=actx.createBiquadFilter();plp.type="lowpass";plp.frequency.value=900;plp.connect(pad);
-  const CH=[[261.6,329.6,392,493.9],[220,277.2,329.6,440],[174.6,220,261.6,329.6],[196,246.9,293.7,392]];let ci=0;
-  const chord=()=>{const t=actx.currentTime;CH[ci++%CH.length].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=i?"sine":"triangle";o.frequency.value=f*(i?1:.5);o.detune.value=(Math.random()-.5)*8;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+2.5);g.gain.linearRampToValueAtTime(.05,t+6);g.gain.linearRampToValueAtTime(0,t+9);o.connect(g).connect(plp);o.start(t);o.stop(t+9.2)})};
-  pad.gain.value=.9;chord();
+  if(kind==="valley"||kind==="garden"){const plp=actx.createBiquadFilter();plp.type="lowpass";plp.frequency.value=900;plp.connect(out);
+    const CH=[[261.6,329.6,392,493.9],[220,277.2,329.6,440],[174.6,220,261.6,329.6],[196,246.9,293.7,392]];let ci=0;
+    const chord=()=>{const t=actx.currentTime;CH[ci++%CH.length].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=i?"sine":"triangle";o.frequency.value=f*(i?1:.5);o.detune.value=(Math.random()-.5)*8;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==="garden"?.05:.065,t+2.5);g.gain.linearRampToValueAtTime(.045,t+6);g.gain.linearRampToValueAtTime(0,t+9);o.connect(g).connect(plp);o.start(t);o.stop(t+9.2)});later(chord,8000)};chord()}
   // птицы
-  const bird=()=>{if(!amb)return;const t=actx.currentTime+.05,o=actx.createOscillator(),g=actx.createGain(),f0=2200+Math.random()*1800,k=2+Math.floor(Math.random()*4);
+  if(kind==="valley"||kind==="garden"){const bird=()=>{const t=actx.currentTime+.05,o=actx.createOscillator(),g=actx.createGain(),f0=2200+Math.random()*1800,k=2+Math.floor(Math.random()*4);
     o.type="sine";g.gain.setValueAtTime(0,t);for(let j=0;j<k;j++){const tt=t+j*(.09+Math.random()*.06);o.frequency.setValueAtTime(f0,tt);o.frequency.exponentialRampToValueAtTime(f0*(1.3+Math.random()*.4),tt+.06);g.gain.linearRampToValueAtTime(.035,tt+.01);g.gain.linearRampToValueAtTime(0,tt+.07)}
     const pan=actx.createStereoPanner?actx.createStereoPanner():null;if(pan){pan.pan.value=Math.random()*1.6-.8;o.connect(g).connect(pan).connect(out)}else o.connect(g).connect(out);o.start(t);o.stop(t+k*.16+.1);
-    amb.bt=setTimeout(bird,1800+Math.random()*4200)};
-  amb={out,nodes,iv:setInterval(chord,8000),bt:null};amb.bt=setTimeout(bird,1200);
+    later(bird,(kind==="garden"?2600:1800)+Math.random()*4200)};later(bird,1200)}
+  // очаг: потрескивание огня, тиканье часов, тихая музыкальная шкатулка
+  if(kind==="hearth"){const n=brown(3,2.2),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=380;g.gain.value=.16;n.connect(lp).connect(g).connect(out);n.start();
+    const cb=white(.05);const crack=()=>{const t=actx.currentTime,s=actx.createBufferSource(),f=actx.createBiquadFilter(),gg=actx.createGain();s.buffer=cb;f.type="bandpass";f.frequency.value=1500+Math.random()*2500;f.Q.value=1.2;gg.gain.setValueAtTime(.12+Math.random()*.25,t);gg.gain.exponentialRampToValueAtTime(.001,t+.04+Math.random()*.05);s.connect(f).connect(gg).connect(out);s.start(t);later(crack,60+Math.random()*(Math.random()<.2?900:260))};later(crack,300);
+    let tk=0;const tick=()=>{const t=actx.currentTime,o=actx.createOscillator(),gg=actx.createGain();o.type="square";o.frequency.value=tk++%2?2900:2500;gg.gain.setValueAtTime(.012,t);gg.gain.exponentialRampToValueAtTime(.0005,t+.03);o.connect(gg).connect(out);o.start(t);o.stop(t+.04);later(tick,1000)};later(tick,500);
+    const MEL=[659,784,880,784,659,587,523,587,659,659,587,523];let mi=0;const box=()=>{const t=actx.currentTime,f=MEL[mi++%MEL.length],o=actx.createOscillator(),o2=actx.createOscillator(),gg=actx.createGain();o.type="sine";o2.type="sine";o.frequency.value=f*2;o2.frequency.value=f*4.01;gg.gain.setValueAtTime(.0001,t);gg.gain.linearRampToValueAtTime(.035,t+.01);gg.gain.exponentialRampToValueAtTime(.0005,t+1.8);o.connect(gg);o2.connect(gg);gg.connect(out);o.start(t);o2.start(t);o.stop(t+1.9);o2.stop(t+1.9);later(box,mi%MEL.length===0?4200:700)};later(box,1500)}
   }catch(_){}}
-try{aud.addEventListener("play",()=>{ambStop()})}catch(_){}
-function sndBtn(){const b=$("#ssnd");b.textContent=ambOn?"🔊 Звуки долины":"🔈 Включить звуки";b.setAttribute("aria-pressed",ambOn)}
-$("#ssnd").addEventListener("click",()=>{ambOn=!ambOn;if(ambOn&&scC)ambStart(scC.scene.sound);else{ambStop();sndBtn()}});
+function sndBtn(){const b=$("#ssnd");b.textContent=ambOn?"🔊 Звуки":"🔈 Включить звуки";b.setAttribute("aria-pressed",ambOn)}
+$("#ssnd").addEventListener("click",()=>{ambOn=!ambOn;if(ambOn&&scC)ambStart(scC.scene.views[scView].sound);else{ambStop();sndBtn()}});
 
 function setView(id){if(id!=="vScene"&&id!=="vLand")ambStop();for(const v of ["vPlanet","vCountry","vScene","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
 function showCountry(id){
   const C=COUNTRIES.find(x=>x.id===id);if(!C)return;curCountry=id;curLand=null;
-  if(C.scene){showScene(C);return}
+  if(C.scene){showScene(C,"main");return}
   $("#cName").textContent=C.name;$("#cSub").textContent=C.sub[0].toUpperCase()+C.sub.slice(1)+". Выбери уголок — в каждом своя полка сказок.";
   renderLands();setView("vCountry");
   try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
@@ -764,7 +807,7 @@ function showLand(id,instant){
   renderShelves();setView("vLand");
   try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
 }
-function showLands(){curLand=null;if(curCountry)showCountry(curCountry);else showPlanet()}
+function showLands(){curLand=null;const C=COUNTRIES.find(x=>x.id===curCountry);if(C&&C.scene&&scC&&scC.id===C.id){showScene(C,scView);return}if(curCountry)showCountry(curCountry);else showPlanet()}
 $("#toLands").addEventListener("click",showLands);
 function renderShelves(){
   const per=innerWidth<620?4:8, H=innerWidth<620?200:260;
@@ -824,7 +867,7 @@ function closeBook(instant){
    .finished.then(()=>{done();f.remove()});
 }
 $("#close").addEventListener("click",()=>closeBook());
-try{tg&&tg.BackButton&&tg.BackButton.onClick(()=>{if(!open.classList.contains("hidden"))closeBook();else if(curLand)showLands();else if(curCountry)showPlanet()})}catch(_){}
+try{tg&&tg.BackButton&&tg.BackButton.onClick(()=>{if(!open.classList.contains("hidden"))closeBook();else if(curLand)showLands();else if(scC&&scView!=="main"&&!$("#vScene").classList.contains("hidden"))showScene(scC,"main");else if(curCountry)showPlanet()})}catch(_){}
 open.addEventListener("click",e=>{if(e.target===open)closeBook()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!open.classList.contains("hidden"))closeBook()});
 
