@@ -791,6 +791,7 @@ const MUSIC={
   mill:{root:293.7,scale:MIXO,chords:[[0,4,7],[-2,2,5],[5,9,12],[0,4,7]],bar:4.5,beat:.7,inst:"flute",mel:.035,pad:.03,rest:.35},           // ре миксолидийский, пастушья флейта
   millin:{root:220,scale:MINP,chords:[[0,3,7],[5,8,12],[-2,2,5],[3,7,10]],bar:5,beat:.85,inst:"harp",mel:.04,pad:.03,rest:.4},              // ля, тёплая и задумчивая арфа
   sunny:{root:523.3,scale:MAJ,chords:[[0,4,7,11],[5,9,12,16],[-3,0,4,7],[7,11,14,17]],bar:3.6,beat:.5,inst:"bell",mel:.03,pad:.025,rest:.3,start:4}, // до мажор, светлые колокольчики
+  night:{root:329.6,scale:MAJ,chords:[[0,4,7,11],[-3,0,4,9],[-7,-3,0,5],[-5,-1,2,7]],bar:6,beat:1.1,inst:"box",mel:.03,pad:.03,rest:.45,padCut:600,start:5}, // ми мажор, медленная шкатулка — колыбельная
   rose:{root:440,scale:LYD,chords:[[0,4,7,11],[2,6,9,14],[-1,2,7,11],[0,4,7,14]],bar:5,beat:.8,inst:"harp",mel:.045,pad:.032,rest:.3},        // ля лидийский, мечтательная арфа — сад
 };
 /* звуки долины: ветер в траве, птицы, тихие тёплые аккорды (синтез, без файлов) */
@@ -842,6 +843,9 @@ function ambStart(kind){ambStop();sndBtn();if(!ambOn||!kind)return;audioUnlock()
 
 
 
+
+  // ночь в башне: тихий ветер за окном
+  if(kind==="night"){const n=brown(4,2.5),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=300;g.gain.value=.1;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.05;lg.gain.value=.06;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
   // сад: тихое журчание воды в пруду
   if(kind==="rose"){const n=actx.createBufferSource();n.buffer=white(3);n.loop=true;const bp=actx.createBiquadFilter(),g=actx.createGain();bp.type="bandpass";bp.frequency.value=2400;bp.Q.value=.9;g.gain.value=.012;n.connect(bp).connect(g).connect(out);n.start();nodes.push(n);
     const fl=()=>{bp.frequency.setTargetAtTime(1800+Math.random()*1600,actx.currentTime,.08);g.gain.setTargetAtTime(.008+Math.random()*.012,actx.currentTime,.1);later(fl,140)};fl()}
