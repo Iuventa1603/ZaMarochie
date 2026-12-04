@@ -66,7 +66,7 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .book::before,.book::after{content:"";position:absolute;left:10%;right:10%;height:3px;border-radius:2px;background:rgba(246,220,176,.75)}
 .book::before{top:10%}.book::after{bottom:10%}
 .book span{position:absolute;inset:16% 0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(14px,1.55vw,18px);line-height:1.1;text-align:center;letter-spacing:.02em;padding:0 2px}
-/* земли Заморочья */
+/* земли Замарочья */
 .lands{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
 .land{position:relative;text-align:left;padding:18px 18px 14px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--fg);min-height:168px;display:flex;flex-direction:column;gap:4px;overflow:hidden;transition:transform .3s cubic-bezier(.3,1.4,.5,1),border-color .3s,background 1.2s}
 .land::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--lc)}
@@ -76,7 +76,7 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .land .mini{display:flex;gap:4px;align-items:flex-end;margin-top:auto;height:46px;padding-top:10px}
 .land .mini i{display:block;width:12px;border-radius:2px 2px 1px 1px;background:var(--c);box-shadow:inset 3px 0 4px -3px rgba(0,0,0,.5)}
 .land .mini em{font-style:normal;font-size:13px;color:var(--fg3);align-self:center}
-.land .cnt{position:absolute;right:14px;bottom:12px;font-size:13px;color:var(--fg3);white-space:nowrap}
+.land .cnt{margin-top:auto;padding-top:10px;align-self:flex-end;font-size:13px;color:var(--fg3);white-space:nowrap}
 #library.enter .land{animation:rise .9s cubic-bezier(.2,.9,.25,1.12) backwards;animation-delay:calc(var(--k) * 60ms + .6s)}
 .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:clamp(18px,4vh,36px);padding:6px 16px 6px 12px;border:1px solid var(--line);border-radius:30px;background:transparent;color:var(--fg);font-size:15px}
 .landh{font-family:Bonche,Georgia,serif}
@@ -84,6 +84,22 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .empty{text-align:center;padding:clamp(28px,6vh,56px) 20px;border:1px dashed var(--line);border-radius:16px;color:var(--fg2)}
 .empty b{display:block;font-family:Bonche,Georgia,serif;font-weight:400;font-size:22px;color:var(--fg);margin-bottom:6px}
 .view.hidden{display:none}
+.planet{position:relative;width:min(90vw,500px);aspect-ratio:1;margin:0 auto clamp(20px,4vh,36px);cursor:pointer}
+.planet svg{width:100%;height:100%;overflow:visible;display:block}
+.planet .band{animation:drift 60s linear infinite}
+.planet .clouds{animation:drift 34s linear infinite}
+@keyframes drift{to{transform:translateX(-440px)}}
+.planet .ring{animation:spin 90s linear infinite;transform-origin:220px 220px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.planet .tw{animation:tw 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.planet .floaty{animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+.ptitle{font-family:Kalissa,cursive;font-size:clamp(30px,8vw,46px);fill:#fff6e6;paint-order:stroke;stroke:rgba(60,30,70,.35);stroke-width:4px}
+#library.enter .planet{animation:fadeup 1.2s ease backwards .5s}
+.ico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--lc);margin-bottom:8px;box-shadow:0 0 0 3px rgba(255,255,255,.08),0 6px 16px -6px var(--lc)}
+.ico svg{width:24px;height:24px;fill:none;stroke:#fffaf0;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.land .cities{font-size:14px;color:var(--fg3);margin-top:2px}
+@media(prefers-reduced-motion:reduce){.planet .band,.planet .clouds,.planet .ring,.planet .tw,.planet .floaty{animation:none}}
 .note{margin:46px 0 0;font-size:14px;color:var(--fg3);text-align:center}
 footer{margin-top:auto;padding-top:46px;font-size:13px;line-height:1.6;color:var(--fg3);text-align:center}
 
@@ -214,13 +230,20 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
       <button class="ghost mode" id="mode" aria-label="Переключить свет: день или ночь"><svg viewBox="0 0 24 24" id="modeI"></svg><span id="modeT"></span></button>
       <button class="ghost" id="again">Пролететь ещё раз</button>
     </div>
-    <div class="view" id="vLands">
-      <h1>Земли Заморочья</h1>
-      <p class="lead">У каждой заморочки здесь своя земля, а в каждой земле — своя полка сказок. Найди землю, где живёт то, что тебя сейчас беспокоит, и загляни на её полку.</p>
+    <div class="view" id="vPlanet">
+      <h1>Добро пожаловать на планету</h1>
+      <p class="lead">Планета, где распутываются заморочки. Выбери страну, где живёт то, что тебя сейчас беспокоит, — в каждой свои города, а в каждом городе своя полка сказок.</p>
+      <div class="planet" id="planet"></div>
+      <div class="lands" id="countries"></div>
+    </div>
+    <div class="view hidden" id="vCountry">
+      <button class="back" id="toPlanet">← К планете</button>
+      <h1 class="landh" id="cName"></h1>
+      <p class="lead" id="cSub"></p>
       <div class="lands" id="lands"></div>
     </div>
     <div class="view hidden" id="vLand">
-      <button class="back" id="toLands">← Все земли</button>
+      <button class="back" id="toLands">← Все города</button>
       <h1 class="landh" id="lName"></h1>
       <p class="lead" id="lSub"></p>
       <p class="zam" id="lAbout"></p>
@@ -228,7 +251,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
     </div>
     <section class="subs" id="subs" aria-labelledby="sh">
       <h2 id="sh">Вся библиотека</h2>
-      <p class="lead">Одна подписка — и открыты все сказки во всех землях, а ещё каждая новая, как только появится.</p>
+      <p class="lead">Одна подписка — и открыты все сказки во всех городах планеты, а ещё каждая новая, как только появится.</p>
       <div class="plans" id="plans"></div>
       <button class="buy big" id="subBuy"></button>
       <p class="fine">Без автосписаний: оплачиваешь срок один раз. За 3 дня до конца бот напомнит, и продлить можно в одно касание.</p>
@@ -258,11 +281,11 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 <audio id="aud" preload="none"></audio>
 <script>
 {
-let T=[],LANDS=[];
+let T=[],LANDS=[],COUNTRIES=[];
 /* каталог земель и сказок — один файл для Телеграма, Макса и сайта */
 const catalogReady=fetch("catalog.json",{cache:"no-cache"}).then(r=>r.json()).then(c=>{
-  LANDS=c.lands||[];
-  T=(c.tales||[]).map(x=>({t:x.title,land:x.land,a:x.preview||"",tag:x.tag,who:x.who,d:x.duration||"",when:x.when,c:x.color,x:x.ink,h:x.height||.9,w:x.width||58}));
+  COUNTRIES=c.countries||[];LANDS=c.cities||c.lands||[];
+  T=(c.tales||[]).map(x=>({t:x.title,land:x.city||x.land,a:x.preview||"",tag:x.tag,who:x.who,d:x.duration||"",when:x.when,c:x.color,x:x.ink,h:x.height||.9,w:x.width||58}));
 }).catch(e=>{console.log("Каталог не загрузился",e)});
 const $=s=>document.querySelector(s);
 const tg=window.Telegram&&window.Telegram.WebApp;
@@ -328,13 +351,62 @@ $("#again").addEventListener("click",again);
 /* полки: 8 книг в ряд на широком экране, по 4 на узком */
 const shelves=$("#shelves"),landsEl=$("#lands");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let curLand=null;
+let curLand=null,curCountry=null;
+const countriesEl=$("#countries"),planetEl=$("#planet");
+const GLYPH={moon:"M15 4a8 8 0 1 0 5 13A6.5 6.5 0 0 1 15 4z",leaf:"M5 19C5 11 11 5 20 4c-1 9-7 15-15 15zM5 19l7-7",wave:"M3 14c3-3 6 3 9 0s6 3 9 0M3 9c3-3 6 3 9 0s6 3 9 0",flame:"M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 3 2 6 5 6 9a3 3 0 0 0 2-3c1 1 2 3 2 4 0 3-3 6-8 6z",feather:"M20 4C11 4 6 10 6 18l-2 2M6 18c6 0 11-4 12-10M9 15h5",sun:"M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5",heart:"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z",shield:"M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z",rings:"M4 14a5 5 0 1 0 10 0 5 5 0 1 0-10 0M10 10a5 5 0 1 0 10 0 5 5 0 1 0-10 0",star:"M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z",anchor:"M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4M12 7v13M5 13c0 4 3 7 7 7s7-3 7-7M8 10h8",house:"M4 11l8-7 8 7M6 10v10h12V10M10 20v-5h4v5",kite:"M12 3l6 7-6 9-6-9zM12 19c0 2 1 3 3 3",crown:"M4 18l1-10 4 4 3-6 3 6 4-4 1 10z",tree:"M12 21v-6M12 15c-4 0-7-2-7-6a7 7 0 0 1 14 0c0 4-3 6-7 6z",hands:"M8 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4M16 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4M4 20c0-4 2-7 4-7s4 3 4 7M12 20c0-4 2-7 4-7s4 3 4 7",compass:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9l-2 5-4 1 2-5z",rocket:"M12 3c4 2 6 6 5 11l-3 3h-4l-3-3C6 9 8 5 12 3zM10 17l-2 4M14 17l2 4M12 8a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3",coin:"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 7v10M14.5 9.6c0-1-1-1.6-2.5-1.6s-2.5.6-2.5 1.6 1 1.4 2.5 1.4 2.5.5 2.5 1.5-1 1.5-2.5 1.5-2.5-.5-2.5-1.5",bird:"M3 12c4 0 6-3 9-3 2 0 3 1 4 2l5-1-3 3c0 4-3 7-8 7-3 0-5-1-7-3 3 0 5-1 6-3",sparkle:"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z",flower:"M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 9V4M12 15v5M9 12H4M15 12h5M9.5 9.5 6 6M14.5 14.5 18 18M9.5 14.5 6 18M14.5 9.5 18 6"};
+const glyph=g=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${GLYPH[g]||GLYPH.star}"/></svg>`;
+function blob(cx,cy,r,seed){const n=36,p=[];for(let k=0;k<n;k++){const a=k/n*Math.PI*2,rr=r*(0.84+0.11*Math.sin(a*2+seed*1.9)+0.07*Math.sin(a*3+seed*4.1)+0.04*Math.sin(a*5+seed));p.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*0.8])}let d="M"+((p[0][0]+p[n-1][0])/2).toFixed(1)+" "+((p[0][1]+p[n-1][1])/2).toFixed(1);for(let k=0;k<n;k++){const q=p[k],r2=p[(k+1)%n];d+="Q"+q[0].toFixed(1)+" "+q[1].toFixed(1)+" "+((q[0]+r2[0])/2).toFixed(1)+" "+((q[1]+r2[1])/2).toFixed(1)}return d+"Z"}
+function talesIn(country){const ids=LANDS.filter(l=>l.country===country).map(l=>l.id);return T.filter(b=>ids.includes(b.land))}
+function renderPlanet(){
+  /* материки едут по кругу — планета вращается */
+  const cols=COUNTRIES.map(c=>c.color);
+  const spots=[[60,150,46],[150,110,36],[120,250,52],[230,190,40],[300,120,30],[320,270,50],[210,320,34],[400,200,38],[40,320,30],[380,330,28],[250,70,24]];
+  const land=off=>spots.map((p,k)=>`<path d="${blob(p[0]+off,p[1],p[2],k+2)}" fill="${cols[k%cols.length]||"#e8bf8e"}" opacity=".92"/>`).join("");
+  const clouds=off=>[[80,170,40],[260,140,34],[200,280,46],[360,240,30],[30,260,26]].map(([x,y,r])=>`<ellipse cx="${x+off}" cy="${y}" rx="${r}" ry="${r*.28}" fill="#fff" opacity=".42"/>`).join("");
+  const stars=Array.from({length:26},(_,k)=>{const a=k*2.399,rr=230+(k*37%40);const x=220+Math.cos(a)*rr,y=220+Math.sin(a)*rr*.95;return `<path class="tw" style="animation-delay:${(k*.37%3).toFixed(2)}s" d="M${x} ${y-5}L${x+1.4} ${y-1.4}L${x+5} ${y}L${x+1.4} ${y+1.4}L${x} ${y+5}L${x-1.4} ${y+1.4}L${x-5} ${y}L${x-1.4} ${y-1.4}Z" fill="#fff4d6"/>`}).join("");
+  planetEl.innerHTML=`<svg viewBox="-40 -40 520 520" role="img" aria-label="Планета Замарочье">
+   <defs>
+    <radialGradient id="pg" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#bff3e6"/><stop offset=".32" stop-color="#6cc6c2"/><stop offset=".66" stop-color="#4a7fb8"/><stop offset="1" stop-color="#3b3a7a"/></radialGradient>
+    <radialGradient id="atm" cx="50%" cy="50%" r="50%"><stop offset=".74" stop-color="rgba(255,190,220,0)"/><stop offset=".83" stop-color="rgba(255,190,220,.55)"/><stop offset=".9" stop-color="rgba(255,226,170,.25)"/><stop offset="1" stop-color="rgba(255,226,170,0)"/></radialGradient>
+    <radialGradient id="shade" cx="72%" cy="74%" r="72%"><stop offset=".4" stop-color="rgba(30,20,70,0)"/><stop offset="1" stop-color="rgba(30,20,70,.55)"/></radialGradient>
+    <radialGradient id="shine" cx="30%" cy="24%" r="40%"><stop offset="0" stop-color="rgba(255,255,255,.55)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></radialGradient>
+    <linearGradient id="ringg" x1="0" x2="1"><stop offset="0" stop-color="#f6dcb0" stop-opacity=".1"/><stop offset=".5" stop-color="#ffd9a0" stop-opacity=".95"/><stop offset="1" stop-color="#d4a3c0" stop-opacity=".2"/></linearGradient>
+    <clipPath id="pclip"><circle cx="220" cy="220" r="176"/></clipPath>
+   </defs>
+   ${stars}
+   <circle cx="220" cy="220" r="226" fill="url(#atm)"/>
+   <g transform="rotate(-16 220 220)"><path d="M14 220a206 52 0 0 1 412 0" fill="none" stroke="url(#ringg)" stroke-width="7" opacity=".55"/></g>
+   <circle cx="220" cy="220" r="176" fill="url(#pg)"/>
+   <g clip-path="url(#pclip)"><g class="band">${land(0)}${land(440)}</g><g class="clouds">${clouds(0)}${clouds(440)}</g>
+    <circle cx="220" cy="220" r="176" fill="url(#shade)"/><circle cx="220" cy="220" r="176" fill="url(#shine)"/></g>
+   <g transform="rotate(-16 220 220)"><path d="M426 220a206 52 0 0 1-412 0" fill="none" stroke="url(#ringg)" stroke-width="7"/>
+    <g class="ring"><circle cx="426" cy="220" r="5" fill="#fff4d6"/><circle cx="14" cy="220" r="3.5" fill="#ffd9a0"/></g></g>
+   <g class="floaty"><circle cx="402" cy="66" r="20" fill="#f6dcb0"/><circle cx="395" cy="60" r="6" fill="#e8c890"/><circle cx="410" cy="74" r="4" fill="#e8c890"/></g>
+   <text class="ptitle" x="220" y="470" text-anchor="middle">Замарочье</text>
+  </svg>`;
+  countriesEl.innerHTML=COUNTRIES.map((C,k)=>{
+    const cities=LANDS.filter(l=>l.country===C.id),bs=talesIn(C.id);
+    return `<button class="land" data-c="${esc(C.id)}" style="--k:${k};--lc:${esc(C.color)}"><span class="ico">${glyph(C.glyph)}</span><b>${esc(C.name)}</b><small>${esc(C.sub)}</small><span class="cities">${cities.map(l=>esc(l.name)).join(" · ")}</span>${bs.length?`<span class="cnt">${bs.length} ${plural(bs.length)}</span>`:`<span class="cnt">скоро</span>`}</button>`;
+  }).join("");
+}
+function pickCountry(e){const t=e.target.closest("[data-c]");if(t)showCountry(t.dataset.c)}
+planetEl.addEventListener("click",()=>countriesEl.scrollIntoView({behavior:"smooth",block:"start"}));countriesEl.addEventListener("click",pickCountry);
+function setView(id){for(const v of ["vPlanet","vCountry","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
+function showCountry(id){
+  const C=COUNTRIES.find(x=>x.id===id);if(!C)return;curCountry=id;curLand=null;
+  $("#cName").textContent=C.name;$("#cSub").textContent=C.sub[0].toUpperCase()+C.sub.slice(1)+". Выбери город — в каждом своя полка сказок.";
+  renderLands();setView("vCountry");
+  try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
+}
+function showPlanet(){curCountry=null;curLand=null;setView("vPlanet");try{if(tg&&tg.BackButton&&open.classList.contains("hidden"))tg.BackButton.hide()}catch(_){}}
+$("#toPlanet").addEventListener("click",showPlanet);
 const plural=n=>n%10===1&&n%100!==11?"сказка":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"сказки":"сказок";
 function renderLands(){
-  landsEl.innerHTML=LANDS.map((L,k)=>{
+  landsEl.innerHTML=LANDS.filter(L=>L.country===curCountry).map((L,k)=>{
     const bs=T.filter(b=>b.land===L.id);
     const mini=bs.length?bs.map(b=>`<i style="--c:${esc(b.c)};height:${Math.round(30+b.h*14)}px"></i>`).join(""):`<em>скоро здесь появятся сказки</em>`;
-    return `<button class="land" data-l="${esc(L.id)}" style="--k:${k};--lc:${esc(L.color)}"><b>${esc(L.name)}</b><small>${esc(L.sub)}</small><span class="mini">${mini}</span>${bs.length?`<span class="cnt">${bs.length} ${plural(bs.length)}</span>`:""}</button>`;
+    const CC=COUNTRIES.find(x=>x.id===L.country)||{};
+    return `<button class="land" data-l="${esc(L.id)}" style="--k:${k};--lc:${esc(L.color||CC.color)}"><b>${esc(L.name)}</b><small>${esc(L.sub)}</small><span class="mini">${mini}</span>${bs.length?`<span class="cnt">${bs.length} ${plural(bs.length)}</span>`:""}</button>`;
   }).join("");
 }
 landsEl.addEventListener("click",e=>{const b=e.target.closest(".land");if(b)showLand(b.dataset.l)});
@@ -343,22 +415,17 @@ function showLand(id,instant){
   curLand=id;
   $("#lName").textContent=L.name;$("#lSub").textContent=L.sub[0].toUpperCase()+L.sub.slice(1)+".";
   $("#lAbout").textContent="Здесь живут: "+L.about+".";
-  $("#vLands").classList.add("hidden");$("#vLand").classList.remove("hidden");
-  renderShelves();
-  if(!instant)lib.scrollTo({top:0,behavior:"smooth"});
+  curCountry=L.country;const C=COUNTRIES.find(x=>x.id===L.country);
+  $("#toLands").textContent="← "+(C?C.name:"Все города");
+  renderShelves();setView("vLand");
   try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
 }
-function showLands(){
-  curLand=null;
-  $("#vLand").classList.add("hidden");$("#vLands").classList.remove("hidden");
-  lib.scrollTo({top:0,behavior:"smooth"});
-  try{if(tg&&tg.BackButton&&open.classList.contains("hidden"))tg.BackButton.hide()}catch(_){}
-}
+function showLands(){curLand=null;if(curCountry)showCountry(curCountry);else showPlanet()}
 $("#toLands").addEventListener("click",showLands);
 function renderShelves(){
   const per=innerWidth<620?4:8, H=innerWidth<620?200:260;
   const idx=T.map((b,n)=>n).filter(n=>T[n].land===curLand);
-  if(!idx.length){shelves.innerHTML=`<div class="empty"><b>Полка ещё пустует</b>Сказки для этой земли уже пишутся. Загляни сюда чуть позже — или напиши боту, что тебя беспокоит, и он подберёт сказку из других земель.</div>`;return}
+  if(!idx.length){shelves.innerHTML=`<div class="empty"><b>Полка ещё пустует</b>Сказки для этого города уже пишутся. Загляни сюда чуть позже — или напиши боту, что тебя беспокоит, и он подберёт сказку из других городов.</div>`;return}
   let out="";
   for(let i=0;i<idx.length;i+=per){
     out+=`<div class="row">`+idx.slice(i,i+per).map((n,k)=>{
@@ -368,7 +435,7 @@ function renderShelves(){
   }
   shelves.innerHTML=out;
 }
-catalogReady.then(()=>{renderLands();if(curLand)renderShelves()});
+catalogReady.then(()=>{renderPlanet();if(curCountry)renderLands();if(curLand)renderShelves()});
 let lastPer=innerWidth<620;
 addEventListener("resize",()=>{const p=innerWidth<620;if(p!==lastPer){lastPer=p;if(curLand)renderShelves()}});
 
@@ -404,7 +471,7 @@ function closeBook(instant){
   if(open.classList.contains("hidden")&&!opener)return;
   stopAudio();
   open.classList.remove("on");open.classList.add("hidden");open.setAttribute("aria-hidden","true");
-  try{if(tg&&tg.BackButton&&!curLand)tg.BackButton.hide()}catch(_){}
+  try{if(tg&&tg.BackButton&&!curLand&&!curCountry)tg.BackButton.hide()}catch(_){}
   const b=opener;opener=null;
   const done=()=>{shelves.classList.remove("dim");if(b){b.classList.remove("out");b.focus({preventScroll:true})}};
   if(!b||instant===true||reduce||!Element.prototype.animate){done();return}
@@ -413,7 +480,7 @@ function closeBook(instant){
    .finished.then(()=>{done();f.remove()});
 }
 $("#close").addEventListener("click",()=>closeBook());
-try{tg&&tg.BackButton&&tg.BackButton.onClick(()=>{if(!open.classList.contains("hidden"))closeBook();else if(curLand)showLands()})}catch(_){}
+try{tg&&tg.BackButton&&tg.BackButton.onClick(()=>{if(!open.classList.contains("hidden"))closeBook();else if(curLand)showLands();else if(curCountry)showPlanet()})}catch(_){}
 open.addEventListener("click",e=>{if(e.target===open)closeBook()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!open.classList.contains("hidden"))closeBook()});
 
