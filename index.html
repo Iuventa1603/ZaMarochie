@@ -781,6 +781,18 @@ $("#sCorners").addEventListener("click",e=>{const b=e.target.closest(".land");if
 $("#scBack").addEventListener("click",()=>{if(scC&&scView!=="main")showScene(scC,"main");else showPlanet()});
 addEventListener("resize",()=>{if(scC&&!$("#vScene").classList.contains("hidden")){const V=scV();if(!simg.src.includes(V.img)&&!simg.src.includes(V.hi))showScene(scC,scView)}});
 
+
+/* музыка мест: тональность, лад, темп, инструмент */
+const MAJ=[0,2,4,7,9,12,14,16,19,21,24],LYD=[0,2,4,6,7,9,11,12,14,16,18,19,21,23,24],MIXO=[0,2,4,5,7,9,10,12,14,16,17,19],MINP=[0,3,5,7,10,12,15,17,19,22,24];
+const MUSIC={
+  valley:{root:349.2,scale:MAJ,chords:[[0,4,7,11],[-3,0,4,7],[5,9,12,16],[2,5,9,12]],bar:4.2,beat:.75,inst:"harp",mel:.05,pad:.03,rest:.3},   // фа мажор, арфа — мягкий отдых
+  garden:{root:392,scale:MAJ,chords:[[0,4,7],[5,9,12],[-3,0,4],[7,11,14]],bar:4,beat:.6,inst:"box",mel:.035,pad:.025,rest:.35},             // соль мажор, музыкальная шкатулка — колыбельная
+  hearth:{root:293.7,scale:MAJ,chords:[[0,4,7],[-3,0,4],[5,9,12],[7,11,14]],bar:5,beat:.9,inst:"box",mel:.03,pad:.025,rest:.45,vol:.8},      // ре мажор, тихая арфа у очага
+  mill:{root:293.7,scale:MIXO,chords:[[0,4,7],[-2,2,5],[5,9,12],[0,4,7]],bar:4.5,beat:.7,inst:"flute",mel:.035,pad:.03,rest:.35},           // ре миксолидийский, пастушья флейта
+  millin:{root:220,scale:MINP,chords:[[0,3,7],[5,8,12],[-2,2,5],[3,7,10]],bar:5,beat:.85,inst:"harp",mel:.04,pad:.03,rest:.4},              // ля, тёплая и задумчивая арфа
+  sunny:{root:523.3,scale:MAJ,chords:[[0,4,7,11],[5,9,12,16],[-3,0,4,7],[7,11,14,17]],bar:3.6,beat:.5,inst:"bell",mel:.03,pad:.025,rest:.3,start:4}, // до мажор, светлые колокольчики
+  rose:{root:440,scale:LYD,chords:[[0,4,7,11],[2,6,9,14],[-1,2,7,11],[0,4,7,14]],bar:5,beat:.8,inst:"harp",mel:.045,pad:.032,rest:.3},        // ля лидийский, мечтательная арфа — сад
+};
 /* звуки долины: ветер в траве, птицы, тихие тёплые аккорды (синтез, без файлов) */
 let amb=null,ambOn=true;
 function ambStop(){if(!amb)return;const a=amb;amb=null;try{const t=actx.currentTime;a.out.gain.cancelScheduledValues(t);a.out.gain.setValueAtTime(a.out.gain.value,t);a.out.gain.linearRampToValueAtTime(0,t+1.2);(a.ivs||[]).forEach(clearTimeout);setTimeout(()=>{try{a.nodes.forEach(n=>n.stop&&n.stop())}catch(_){}a.out.disconnect()},1400)}catch(_){}}
@@ -791,28 +803,48 @@ function ambStart(kind){ambStop();sndBtn();if(!ambOn||!kind)return;audioUnlock()
   const white=sec=>{const b=actx.createBuffer(1,sr*sec,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
   const later=(fn,ms)=>{const id=setTimeout(()=>{if(amb===A)fn()},ms);ivs.push(id)};
   // ветер / воздух
-  if(kind==="valley"||kind==="garden"||kind==="mill"||kind==="sunny"){const n=brown(4,3.5),lp=actx.createBiquadFilter(),wg=actx.createGain();lp.type="lowpass";lp.frequency.value=kind==="garden"?500:700;wg.gain.value=kind==="garden"?.12:.2;
+  if(kind==="valley"||kind==="garden"||kind==="mill"||kind==="sunny"||kind==="rose"){const n=brown(4,3.5),lp=actx.createBiquadFilter(),wg=actx.createGain();lp.type="lowpass";lp.frequency.value=kind==="garden"?500:700;wg.gain.value=kind==="garden"?.12:.2;
     const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.07;lg.gain.value=.1;lfo.connect(lg).connect(wg.gain);n.connect(lp).connect(wg).connect(out);n.start();lfo.start();nodes.push(lfo)}
   // море: мягкие накаты волн
   if(kind==="valley"){const wb=white(3),wave=()=>{const t=actx.currentTime,n=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();n.buffer=wb;n.loop=true;f.type="lowpass";f.frequency.setValueAtTime(300,t);f.frequency.linearRampToValueAtTime(1100,t+2.2);f.frequency.linearRampToValueAtTime(250,t+5.5);
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+2.2);g.gain.linearRampToValueAtTime(0,t+5.8);n.connect(f).connect(g).connect(out);n.start(t);n.stop(t+6);later(wave,5200+Math.random()*2500)};later(wave,600)}
-  // тёплые аккорды
-  if(kind==="valley"||kind==="garden"||kind==="mill"||kind==="millin"||kind==="sunny"){const plp=actx.createBiquadFilter();plp.type="lowpass";plp.frequency.value=900;plp.connect(out);
-    const CH=[[261.6,329.6,392,493.9],[220,277.2,329.6,440],[174.6,220,261.6,329.6],[196,246.9,293.7,392]];let ci=0;
-    const chord=()=>{const t=actx.currentTime;CH[ci++%CH.length].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=i?"sine":"triangle";o.frequency.value=f*(i?1:.5);o.detune.value=(Math.random()-.5)*8;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==="valley"?.065:kind==="millin"?.035:.05,t+2.5);g.gain.linearRampToValueAtTime(.045,t+6);g.gain.linearRampToValueAtTime(0,t+9);o.connect(g).connect(plp);o.start(t);o.stop(t+9.2)});later(chord,8000)};chord()}
+  // своя музыка у каждого места: мягкая подложка-аккорды + неспешная мелодия своим «инструментом»
+  {const M=MUSIC[kind];if(M){const bus=actx.createGain();bus.gain.value=M.vol||1;const rv=actx.createConvolver();
+    {const len=sr*2.8,ir=actx.createBuffer(2,len,sr);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}rv.buffer=ir}
+    const wet=actx.createGain();wet.gain.value=.45;bus.connect(out);bus.connect(rv).connect(wet).connect(out);
+    const hz=n=>M.root*Math.pow(2,n/12);
+    // подложка
+    const plp=actx.createBiquadFilter();plp.type="lowpass";plp.frequency.value=M.padCut||850;plp.connect(bus);let ci=0;
+    const pad=()=>{const t=actx.currentTime,ch=M.chords[ci++%M.chords.length],len=M.bar*2;
+      ch.forEach((n,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=i?"sine":"triangle";o.frequency.value=hz(n-12);o.detune.value=(Math.random()-.5)*7;
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(M.pad||.035,t+len*.35);g.gain.linearRampToValueAtTime(0,t+len*1.05);o.connect(g).connect(plp);o.start(t);o.stop(t+len*1.1)});
+      later(pad,len*1000)};pad();
+    // мелодия
+    const voice=(f,t,d,v)=>{const g=actx.createGain();g.connect(bus);
+      if(M.inst==="flute"){const o=actx.createOscillator(),vib=actx.createOscillator(),vg=actx.createGain();o.type="sine";o.frequency.value=f;vib.frequency.value=5;vg.gain.value=f*.006;vib.connect(vg).connect(o.frequency);
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.8,t+.18);g.gain.linearRampToValueAtTime(v*.6,t+d*.8);g.gain.linearRampToValueAtTime(0,t+d*1.1);o.connect(g);o.start(t);vib.start(t);o.stop(t+d*1.2);vib.stop(t+d*1.2)}
+      else{const parts=M.inst==="bell"?[[1,1],[2.76,.35],[5.4,.12]]:M.inst==="box"?[[2,1],[4.01,.3]]:[[1,1],[2,.4],[3,.15]];
+        const dec=M.inst==="bell"?2.6:M.inst==="box"?1.6:1.9;
+        parts.forEach(([m,a])=>{const o=actx.createOscillator(),gg=actx.createGain();o.type=M.inst==="harp"?"triangle":"sine";o.frequency.value=f*m;gg.gain.setValueAtTime(.0001,t);gg.gain.linearRampToValueAtTime(v*a,t+.008);gg.gain.exponentialRampToValueAtTime(.0005,t+dec);o.connect(gg).connect(g);o.start(t);o.stop(t+dec+.05)});g.gain.value=1}};
+    let step=0,pos=M.start||7;
+    const melody=()=>{const t=actx.currentTime+.03,sc=M.scale;
+      if(Math.random()<(M.rest||.25)){later(melody,M.beat*1000);step++;return}
+      pos=Math.max(0,Math.min(sc.length-1,pos+[-2,-1,-1,0,1,1,2][Math.floor(Math.random()*7)]));
+      const long=Math.random()<.3,d=M.beat*(long?2:1);voice(hz(sc[pos]),t,d*1.6,M.mel||.05);
+      if(M.inst==="harp"&&Math.random()<.35)voice(hz(sc[Math.max(0,pos-2)]),t+M.beat*.5,d,(M.mel||.05)*.6);
+      step++;later(melody,d*1000)};
+    later(melody,1800)}}
   // птицы
-  if(kind==="valley"||kind==="garden"||kind==="mill"||kind==="sunny"){const bird=()=>{const t=actx.currentTime+.05,o=actx.createOscillator(),g=actx.createGain(),f0=2200+Math.random()*1800,k=2+Math.floor(Math.random()*4);
-    o.type="sine";g.gain.setValueAtTime(0,t);for(let j=0;j<k;j++){const tt=t+j*(.09+Math.random()*.06);o.frequency.setValueAtTime(f0,tt);o.frequency.exponentialRampToValueAtTime(f0*(1.3+Math.random()*.4),tt+.06);g.gain.linearRampToValueAtTime(.035,tt+.01);g.gain.linearRampToValueAtTime(0,tt+.07)}
+  if(kind==="valley"||kind==="garden"||kind==="mill"||kind==="sunny"||kind==="rose"){const bird=()=>{const t=actx.currentTime+.05,o=actx.createOscillator(),g=actx.createGain(),f0=2200+Math.random()*1800,k=2+Math.floor(Math.random()*4);
+    o.type="sine";g.gain.setValueAtTime(0,t);for(let j=0;j<k;j++){const tt=t+j*(.09+Math.random()*.06);o.frequency.setValueAtTime(f0,tt);o.frequency.exponentialRampToValueAtTime(f0*(1.3+Math.random()*.4),tt+.06);g.gain.linearRampToValueAtTime(.022,tt+.01);g.gain.linearRampToValueAtTime(0,tt+.07)}
     const pan=actx.createStereoPanner?actx.createStereoPanner():null;if(pan){pan.pan.value=Math.random()*1.6-.8;o.connect(g).connect(pan).connect(out)}else o.connect(g).connect(out);o.start(t);o.stop(t+k*.16+.1);
     later(bird,(kind==="garden"?2600:1800)+Math.random()*4200)};later(bird,1200)}
 
 
-  // пчёлы: то подлетают, то улетают
-  if(kind==="sunny"){const bee=()=>{const t=actx.currentTime,o=actx.createOscillator(),am=actx.createOscillator(),ag=actx.createGain(),lp=actx.createBiquadFilter(),g=actx.createGain(),d=2.5+Math.random()*2;
-      o.type="sawtooth";o.frequency.setValueAtTime(190+Math.random()*50,t);o.frequency.linearRampToValueAtTime(210+Math.random()*50,t+d);am.frequency.value=22+Math.random()*8;ag.gain.value=.5;lp.type="lowpass";lp.frequency.value=700;
-      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.018,t+d*.45);g.gain.linearRampToValueAtTime(0,t+d);am.connect(ag).connect(g.gain);
-      const pan=actx.createStereoPanner?actx.createStereoPanner():null;if(pan){pan.pan.setValueAtTime(Math.random()*2-1,t);pan.pan.linearRampToValueAtTime(Math.random()*2-1,t+d);o.connect(lp).connect(g).connect(pan).connect(out)}else o.connect(lp).connect(g).connect(out);
-      o.start(t);am.start(t);o.stop(t+d+.1);am.stop(t+d+.1);later(bee,2500+Math.random()*5000)};later(bee,900)}
+
+  // сад: тихое журчание воды в пруду
+  if(kind==="rose"){const n=actx.createBufferSource();n.buffer=white(3);n.loop=true;const bp=actx.createBiquadFilter(),g=actx.createGain();bp.type="bandpass";bp.frequency.value=2400;bp.Q.value=.9;g.gain.value=.012;n.connect(bp).connect(g).connect(out);n.start();nodes.push(n);
+    const fl=()=>{bp.frequency.setTargetAtTime(1800+Math.random()*1600,actx.currentTime,.08);g.gain.setTargetAtTime(.008+Math.random()*.012,actx.currentTime,.1);later(fl,140)};fl()}
   // скрип крыльев мельницы и деревянных балок
   if(kind==="mill"||kind==="millin"){const creak=()=>{const t=actx.currentTime,o=actx.createOscillator(),f=actx.createBiquadFilter(),g=actx.createGain();o.type="sawtooth";const f0=kind==="mill"?95:120;o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f0*1.45,t+.35);o.frequency.linearRampToValueAtTime(f0*1.1,t+.6);
       f.type="bandpass";f.frequency.value=900;f.Q.value=3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==="mill"?.028:.02,t+.08);g.gain.linearRampToValueAtTime(0,t+.62);o.connect(f).connect(g).connect(out);o.start(t);o.stop(t+.7);
@@ -825,7 +857,7 @@ function ambStart(kind){ambStop();sndBtn();if(!ambOn||!kind)return;audioUnlock()
   if(kind==="hearth"){const n=brown(3,2.2),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=380;g.gain.value=.16;n.connect(lp).connect(g).connect(out);n.start();
     const cb=white(.05);const crack=()=>{const t=actx.currentTime,s=actx.createBufferSource(),f=actx.createBiquadFilter(),gg=actx.createGain();s.buffer=cb;f.type="bandpass";f.frequency.value=1500+Math.random()*2500;f.Q.value=1.2;gg.gain.setValueAtTime(.12+Math.random()*.25,t);gg.gain.exponentialRampToValueAtTime(.001,t+.04+Math.random()*.05);s.connect(f).connect(gg).connect(out);s.start(t);later(crack,60+Math.random()*(Math.random()<.2?900:260))};later(crack,300);
     let tk=0;const tick=()=>{const t=actx.currentTime,o=actx.createOscillator(),gg=actx.createGain();o.type="square";o.frequency.value=tk++%2?2900:2500;gg.gain.setValueAtTime(.012,t);gg.gain.exponentialRampToValueAtTime(.0005,t+.03);o.connect(gg).connect(out);o.start(t);o.stop(t+.04);later(tick,1000)};later(tick,500);
-    const MEL=[659,784,880,784,659,587,523,587,659,659,587,523];let mi=0;const box=()=>{const t=actx.currentTime,f=MEL[mi++%MEL.length],o=actx.createOscillator(),o2=actx.createOscillator(),gg=actx.createGain();o.type="sine";o2.type="sine";o.frequency.value=f*2;o2.frequency.value=f*4.01;gg.gain.setValueAtTime(.0001,t);gg.gain.linearRampToValueAtTime(.035,t+.01);gg.gain.exponentialRampToValueAtTime(.0005,t+1.8);o.connect(gg);o2.connect(gg);gg.connect(out);o.start(t);o2.start(t);o.stop(t+1.9);o2.stop(t+1.9);later(box,mi%MEL.length===0?4200:700)};later(box,1500)}
+    const MEL=[659,784,880,784,659,587,523,587,659,659,587,523];let mi=0;const box=()=>{const t=actx.currentTime,f=MEL[mi++%MEL.length],o=actx.createOscillator(),o2=actx.createOscillator(),gg=actx.createGain();o.type="sine";o2.type="sine";o.frequency.value=f*2;o2.frequency.value=f*4.01;gg.gain.setValueAtTime(.0001,t);gg.gain.linearRampToValueAtTime(.035,t+.01);gg.gain.exponentialRampToValueAtTime(.0005,t+1.8);o.connect(gg);o2.connect(gg);gg.connect(out);o.start(t);o2.start(t);o.stop(t+1.9);o2.stop(t+1.9);later(box,mi%MEL.length===0?4200:700)};}
   }catch(_){}}
 function sndBtn(){const b=$("#ssnd");b.textContent=ambOn?"🔊 Звуки":"🔈 Включить звуки";b.setAttribute("aria-pressed",ambOn)}
 $("#ssnd").addEventListener("click",()=>{ambOn=!ambOn;if(ambOn&&scC)ambStart(scC.scene.views[scView].sound);else{ambStop();sndBtn()}});
