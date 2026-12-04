@@ -84,9 +84,9 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .empty{text-align:center;padding:clamp(28px,6vh,56px) 20px;border:1px dashed var(--line);border-radius:16px;color:var(--fg2)}
 .empty b{display:block;font-family:Bonche,Georgia,serif;font-weight:400;font-size:22px;color:var(--fg);margin-bottom:6px}
 .view.hidden{display:none}
-.planet{position:relative;width:min(90vw,500px);aspect-ratio:1;margin:0 auto clamp(20px,4vh,36px);cursor:pointer}
+.planet{position:relative;width:min(98vw,660px);aspect-ratio:1;margin:0 auto 4px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.planet.drag{cursor:grabbing}
 .planet svg{width:100%;height:100%;overflow:visible;display:block}
-.planet .band{animation:drift 60s linear infinite}
 .planet .clouds{animation:drift 34s linear infinite}
 @keyframes drift{to{transform:translateX(-440px)}}
 .planet .ring{animation:spin 90s linear infinite;transform-origin:220px 220px}
@@ -94,6 +94,15 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .planet .tw{animation:tw 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .planet .floaty{animation:floaty 7s ease-in-out infinite}
 @keyframes floaty{50%{transform:translateY(-8px)}}
+.planet .cont{cursor:pointer}
+.planet .cont .shape{transition:filter .25s}
+.planet .cont:hover .shape{filter:brightness(1.18) drop-shadow(0 0 6px rgba(255,245,220,.9))}
+.planet .lbl{font-family:Bonche,Georgia,serif;font-size:15px;font-weight:700;letter-spacing:.2px;fill:#fffaf0;paint-order:stroke;stroke:rgba(30,22,55,.92);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.welcome+.psub{margin-top:-2px}
+@media (max-width:560px){.planet{width:106vw;margin-left:calc(50% - 53vw);margin-right:calc(50% - 53vw)}.planet .lbl{font-size:18px;stroke-width:4.5px}}
+.zname{font-family:Kalissa,Georgia,serif;color:var(--gold,#e9c48a);white-space:nowrap}
+.psub{font-family:Bonche,Georgia,serif;font-size:clamp(20px,2.6vw,26px);color:var(--fg2);margin:0 0 14px}
+.phint{text-align:center;font-size:14px;color:var(--fg3);margin:0 0 clamp(22px,4vh,36px)}
 .ptitle{font-family:Kalissa,cursive;font-size:clamp(30px,8vw,46px);fill:#fff6e6;paint-order:stroke;stroke:rgba(60,30,70,.35);stroke-width:4px}
 #library.enter .planet{animation:fadeup 1.2s ease backwards .5s}
 .ico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--lc);margin-bottom:8px;box-shadow:0 0 0 3px rgba(255,255,255,.08),0 6px 16px -6px var(--lc)}
@@ -231,9 +240,11 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
       <button class="ghost" id="again">Пролететь ещё раз</button>
     </div>
     <div class="view" id="vPlanet">
-      <h1>Добро пожаловать на планету</h1>
-      <p class="lead">Планета, где распутываются заморочки. Выбери страну, где живёт то, что тебя сейчас беспокоит, — в каждой свои города, а в каждом городе своя полка сказок.</p>
+      <h1 class="welcome">Добро пожаловать на&nbsp;планету <span class="zname">Замарочье</span></h1>
+      <p class="psub">планета, где распутываются все твои заморочки</p>
+      <p class="lead">Здесь у&nbsp;каждой заморочки есть своя страна. Одна — для бессонных ночей, другая — для старых обид, третья — для тех, кто устал быть сильной. Найди страну, где живёт то, что тревожит тебя сейчас, и&nbsp;загляни в&nbsp;её города: в&nbsp;каждом на&nbsp;полке ждёт сказка, которая распутает этот узелок, пока ты слушаешь.</p>
       <div class="planet" id="planet"></div>
+      <p class="phint">Покрути планету пальцем и коснись страны — или выбери её из списка ниже.</p>
       <div class="lands" id="countries"></div>
     </div>
     <div class="view hidden" id="vCountry">
@@ -357,40 +368,80 @@ const GLYPH={moon:"M15 4a8 8 0 1 0 5 13A6.5 6.5 0 0 1 15 4z",leaf:"M5 19C5 11 11
 const glyph=g=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${GLYPH[g]||GLYPH.star}"/></svg>`;
 function blob(cx,cy,r,seed){const n=36,p=[];for(let k=0;k<n;k++){const a=k/n*Math.PI*2,rr=r*(0.84+0.11*Math.sin(a*2+seed*1.9)+0.07*Math.sin(a*3+seed*4.1)+0.04*Math.sin(a*5+seed));p.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*0.8])}let d="M"+((p[0][0]+p[n-1][0])/2).toFixed(1)+" "+((p[0][1]+p[n-1][1])/2).toFixed(1);for(let k=0;k<n;k++){const q=p[k],r2=p[(k+1)%n];d+="Q"+q[0].toFixed(1)+" "+q[1].toFixed(1)+" "+((q[0]+r2[0])/2).toFixed(1)+" "+((q[1]+r2[1])/2).toFixed(1)}return d+"Z"}
 function talesIn(country){const ids=LANDS.filter(l=>l.country===country).map(l=>l.id);return T.filter(b=>ids.includes(b.land))}
+/* карта планеты: 22 материка на ленте, которая крутится по кругу; её можно крутить пальцем */
+const BAND=960;
+let rot=0,bandEl=null,dragging=false,hover=false,startX=0,startRot=0,moved=0,lastT=performance.now();
+function nameLines(n){if(n.length<=12)return[n];const w=n.split(" ");let best=[n],diff=1e9;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(" "),b=w.slice(i).join(" ");const d=Math.abs(a.length-b.length);if(d<diff){diff=d;best=[a,b]}}return best}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r*f);g=Math.round(g*f);b=Math.round(b*f);return`rgb(${Math.min(255,r)},${Math.min(255,g)},${Math.min(255,b)})`}
+function continent(C,k,x,y,r){
+  const id=esc(C.id),col=C.color;
+  const isl=[[r*1.05,-r*.55,r*.16],[-r*1.08,r*.35,r*.12],[r*.7,r*.78,r*.1]].map(([dx,dy,rr],i)=>`<path d="${blob(x+dx,y+dy,rr,k*3+i)}" fill="${col}" stroke="${shade(col,.62)}" stroke-width="1"/>`).join("");
+  const mount=[[-r*.35,-r*.18],[-r*.12,-r*.3],[r*.3,r*.05]].map(([dx,dy])=>{const mx=x+dx,my=y+dy;return`<path d="M${mx-7} ${my+5}L${mx} ${my-6}L${mx+7} ${my+5}Z" fill="${shade(col,.72)}" opacity=".75"/>`}).join("");
+  const trees=[[r*.42,-r*.38],[r*.55,-r*.25],[-r*.5,r*.3]].map(([dx,dy])=>`<circle cx="${x+dx}" cy="${y+dy}" r="3.2" fill="${shade(col,.6)}" opacity=".7"/>`).join("");
+  const ls=nameLines(C.name),ly=y+r*.42-(ls.length-1)*8;
+  return `<g class="cont" data-c="${id}" role="button" aria-label="${esc(C.name)}">
+   ${isl}<path class="shape" d="${blob(x,y,r,k+2)}" fill="${col}" stroke="${shade(col,.6)}" stroke-width="1.6"/>
+   <path d="${blob(x-r*.08,y-r*.1,r*.62,k+9)}" fill="#fff" opacity=".13"/>${mount}${trees}
+   <g transform="translate(${x-9} ${y-r*.62}) scale(.75)" fill="none" stroke="#fffaf0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${GLYPH[C.glyph]||GLYPH.star}"/></g>
+   ${ls.map((t,i)=>`<text class="lbl" x="${x}" y="${ly+i*16}" text-anchor="middle">${esc(t)}</text>`).join("")}
+  </g>`;
+}
 function renderPlanet(){
-  /* материки едут по кругу — планета вращается */
-  const cols=COUNTRIES.map(c=>c.color);
-  const spots=[[60,150,46],[150,110,36],[120,250,52],[230,190,40],[300,120,30],[320,270,50],[210,320,34],[400,200,38],[40,320,30],[380,330,28],[250,70,24]];
-  const land=off=>spots.map((p,k)=>`<path d="${blob(p[0]+off,p[1],p[2],k+2)}" fill="${cols[k%cols.length]||"#e8bf8e"}" opacity=".92"/>`).join("");
-  const clouds=off=>[[80,170,40],[260,140,34],[200,280,46],[360,240,30],[30,260,26]].map(([x,y,r])=>`<ellipse cx="${x+off}" cy="${y}" rx="${r}" ry="${r*.28}" fill="#fff" opacity=".42"/>`).join("");
-  const stars=Array.from({length:26},(_,k)=>{const a=k*2.399,rr=230+(k*37%40);const x=220+Math.cos(a)*rr,y=220+Math.sin(a)*rr*.95;return `<path class="tw" style="animation-delay:${(k*.37%3).toFixed(2)}s" d="M${x} ${y-5}L${x+1.4} ${y-1.4}L${x+5} ${y}L${x+1.4} ${y+1.4}L${x} ${y+5}L${x-1.4} ${y+1.4}L${x-5} ${y}L${x-1.4} ${y-1.4}Z" fill="#fff4d6"/>`}).join("");
-  planetEl.innerHTML=`<svg viewBox="-40 -40 520 520" role="img" aria-label="Планета Замарочье">
+  const rowsY=[132,222,312],cols=8,dx=BAND/cols;
+  const conts=off=>COUNTRIES.map((C,k)=>{const row=k%3,col=Math.floor(k/3);const x=off+col*dx+(row===1?dx/2:0)+30,y=rowsY[row]+((k*13)%9-4);const r=row===1?50:44;return continent(C,k,x,y,r)}).join("");
+  const clouds=off=>[[80,175,40],[260,142,34],[200,270,46],[360,245,30],[30,262,26],[150,95,22],[330,330,28]].map(([x,y,r])=>`<ellipse cx="${x+off}" cy="${y}" rx="${r}" ry="${r*.26}" fill="#fff" opacity=".28"/>`).join("");
+  const stars=Array.from({length:26},(_,k)=>{const a=k*2.399,rr=232+(k*37%40);const x=220+Math.cos(a)*rr,y=220+Math.sin(a)*rr*.95;return `<path class="tw" style="animation-delay:${(k*.37%3).toFixed(2)}s" d="M${x} ${y-5}L${x+1.4} ${y-1.4}L${x+5} ${y}L${x+1.4} ${y+1.4}L${x} ${y+5}L${x-1.4} ${y+1.4}L${x-5} ${y}L${x-1.4} ${y-1.4}Z" fill="#fff4d6"/>`}).join("");
+  planetEl.innerHTML=`<svg viewBox="-18 -18 476 476" aria-label="Карта планеты Замарочье: крути и выбирай страну">
    <defs>
-    <radialGradient id="pg" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#bff3e6"/><stop offset=".32" stop-color="#6cc6c2"/><stop offset=".66" stop-color="#4a7fb8"/><stop offset="1" stop-color="#3b3a7a"/></radialGradient>
+    <radialGradient id="pg" cx="40%" cy="34%" r="78%"><stop offset="0" stop-color="#9fe3dc"/><stop offset=".45" stop-color="#5fb4c4"/><stop offset=".8" stop-color="#3f6fae"/><stop offset="1" stop-color="#34306e"/></radialGradient>
     <radialGradient id="atm" cx="50%" cy="50%" r="50%"><stop offset=".74" stop-color="rgba(255,190,220,0)"/><stop offset=".83" stop-color="rgba(255,190,220,.55)"/><stop offset=".9" stop-color="rgba(255,226,170,.25)"/><stop offset="1" stop-color="rgba(255,226,170,0)"/></radialGradient>
-    <radialGradient id="shade" cx="72%" cy="74%" r="72%"><stop offset=".4" stop-color="rgba(30,20,70,0)"/><stop offset="1" stop-color="rgba(30,20,70,.55)"/></radialGradient>
-    <radialGradient id="shine" cx="30%" cy="24%" r="40%"><stop offset="0" stop-color="rgba(255,255,255,.55)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></radialGradient>
+    <radialGradient id="shade" cx="50%" cy="50%" r="50%"><stop offset=".62" stop-color="rgba(25,20,70,0)"/><stop offset=".93" stop-color="rgba(25,20,70,.38)"/><stop offset="1" stop-color="rgba(25,20,70,.6)"/></radialGradient>
+    <radialGradient id="shine" cx="32%" cy="24%" r="42%"><stop offset="0" stop-color="rgba(255,255,255,.42)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></radialGradient>
     <linearGradient id="ringg" x1="0" x2="1"><stop offset="0" stop-color="#f6dcb0" stop-opacity=".1"/><stop offset=".5" stop-color="#ffd9a0" stop-opacity=".95"/><stop offset="1" stop-color="#d4a3c0" stop-opacity=".2"/></linearGradient>
-    <clipPath id="pclip"><circle cx="220" cy="220" r="176"/></clipPath>
+    <pattern id="waves" width="26" height="14" patternUnits="userSpaceOnUse"><path d="M0 7q6.5-5 13 0t13 0" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/></pattern>
+    <clipPath id="pclip"><circle cx="220" cy="220" r="190"/></clipPath>
    </defs>
    ${stars}
-   <circle cx="220" cy="220" r="226" fill="url(#atm)"/>
-   <g transform="rotate(-16 220 220)"><path d="M14 220a206 52 0 0 1 412 0" fill="none" stroke="url(#ringg)" stroke-width="7" opacity=".55"/></g>
-   <circle cx="220" cy="220" r="176" fill="url(#pg)"/>
-   <g clip-path="url(#pclip)"><g class="band">${land(0)}${land(440)}</g><g class="clouds">${clouds(0)}${clouds(440)}</g>
-    <circle cx="220" cy="220" r="176" fill="url(#shade)"/><circle cx="220" cy="220" r="176" fill="url(#shine)"/></g>
-   <g transform="rotate(-16 220 220)"><path d="M426 220a206 52 0 0 1-412 0" fill="none" stroke="url(#ringg)" stroke-width="7"/>
-    <g class="ring"><circle cx="426" cy="220" r="5" fill="#fff4d6"/><circle cx="14" cy="220" r="3.5" fill="#ffd9a0"/></g></g>
-   <g class="floaty"><circle cx="402" cy="66" r="20" fill="#f6dcb0"/><circle cx="395" cy="60" r="6" fill="#e8c890"/><circle cx="410" cy="74" r="4" fill="#e8c890"/></g>
-   <text class="ptitle" x="220" y="470" text-anchor="middle">Замарочье</text>
+   <circle cx="220" cy="220" r="240" fill="url(#atm)"/>
+   <g transform="rotate(-14 220 220)"><path d="M-2 220a222 56 0 0 1 444 0" fill="none" stroke="url(#ringg)" stroke-width="7" opacity=".55"/></g>
+   <circle cx="220" cy="220" r="190" fill="url(#pg)"/>
+   <g clip-path="url(#pclip)">
+    <rect x="0" y="0" width="440" height="440" fill="url(#waves)"/>
+    <g id="band">${conts(0)}${conts(BAND)}</g>
+    <g class="clouds" pointer-events="none">${clouds(0)}${clouds(440)}</g>
+    <circle cx="220" cy="220" r="190" fill="url(#shade)" pointer-events="none"/><circle cx="220" cy="220" r="190" fill="url(#shine)" pointer-events="none"/>
+   </g>
+   <g transform="rotate(-14 220 220)" pointer-events="none"><path d="M442 220a222 56 0 0 1-444 0" fill="none" stroke="url(#ringg)" stroke-width="7"/>
+    <g class="ring"><circle cx="442" cy="220" r="5" fill="#fff4d6"/><circle cx="-2" cy="220" r="3.5" fill="#ffd9a0"/></g></g>
+   <g class="floaty" pointer-events="none"><circle cx="412" cy="52" r="20" fill="#f6dcb0"/><circle cx="405" cy="46" r="6" fill="#e8c890"/><circle cx="420" cy="60" r="4" fill="#e8c890"/></g>
   </svg>`;
+  bandEl=planetEl.querySelector("#band");
   countriesEl.innerHTML=COUNTRIES.map((C,k)=>{
     const cities=LANDS.filter(l=>l.country===C.id),bs=talesIn(C.id);
     return `<button class="land" data-c="${esc(C.id)}" style="--k:${k};--lc:${esc(C.color)}"><span class="ico">${glyph(C.glyph)}</span><b>${esc(C.name)}</b><small>${esc(C.sub)}</small><span class="cities">${cities.map(l=>esc(l.name)).join(" · ")}</span>${bs.length?`<span class="cnt">${bs.length} ${plural(bs.length)}</span>`:`<span class="cnt">скоро</span>`}</button>`;
   }).join("");
 }
-function pickCountry(e){const t=e.target.closest("[data-c]");if(t)showCountry(t.dataset.c)}
-planetEl.addEventListener("click",()=>countriesEl.scrollIntoView({behavior:"smooth",block:"start"}));countriesEl.addEventListener("click",pickCountry);
+function spin(t){
+  const dt=Math.min(64,t-lastT);lastT=t;
+  if(bandEl){
+    if(!dragging&&!hover&&!reduce&&!$("#vPlanet").classList.contains("hidden"))rot+=dt*0.018;
+    rot=((rot%BAND)+BAND)%BAND;bandEl.setAttribute("transform",`translate(${(-rot).toFixed(1)} 0)`);
+  }
+  requestAnimationFrame(spin);
+}
+requestAnimationFrame(spin);
+planetEl.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover=true});
+planetEl.addEventListener("pointerleave",()=>{hover=false});
+planetEl.addEventListener("pointerdown",e=>{dragging=true;moved=0;startX=e.clientX;startRot=rot;planetEl.classList.add("drag");try{planetEl.setPointerCapture(e.pointerId)}catch(_){}});
+planetEl.addEventListener("pointermove",e=>{if(!dragging)return;const sc=476/planetEl.clientWidth,d=e.clientX-startX;moved=Math.max(moved,Math.abs(d));rot=startRot-d*sc});
+function endDrag(e){
+  if(!dragging)return;dragging=false;planetEl.classList.remove("drag");
+  try{planetEl.releasePointerCapture(e.pointerId)}catch(_){}
+  if(moved<7){const el=document.elementFromPoint(e.clientX,e.clientY),c=el&&el.closest&&el.closest(".cont");if(c)showCountry(c.dataset.c)}
+}
+planetEl.addEventListener("pointerup",endDrag);planetEl.addEventListener("pointercancel",e=>{dragging=false;planetEl.classList.remove("drag")});
+function pickCountry(e){const b=e.target.closest(".land");if(b)showCountry(b.dataset.c)}
+countriesEl.addEventListener("click",pickCountry);
 function setView(id){for(const v of ["vPlanet","vCountry","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
 function showCountry(id){
   const C=COUNTRIES.find(x=>x.id===id);if(!C)return;curCountry=id;curLand=null;
