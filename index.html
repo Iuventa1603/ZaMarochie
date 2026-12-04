@@ -800,6 +800,9 @@ const MUSIC={
   bridgemid:{root:233.1,scale:MAJ,chords:[[0,4,7,11],[-3,0,4,7],[-7,-3,0,4],[-5,-1,2,5]],bar:4.8,beat:.8,inst:"flute",mel:.035,pad:.035,rest:.3}, // си-бемоль мажор — нежная флейта, «встреча посередине»
   bridgelamp:{root:220,scale:MAJ,chords:[[-3,0,4],[5,9,12],[0,4,7],[7,11,14]],bar:5.5,beat:.75,inst:"box",mel:.035,pad:.03,rest:.35},            // из минора в мажор — шкатулка, примирение
   bridgewillow:{root:293.7,scale:MAJ,chords:[[0,4,7,11],[5,9,12,16],[2,5,9,12],[7,11,14,17]],bar:6.5,beat:1.05,inst:"harp",mel:.035,pad:.035,rest:.45}, // ре мажор — медленная, доверительная арфа под ивой
+  fountain:{root:392,scale:LYD,chords:[[0,4,7,11],[2,6,9,14],[-3,0,4,7],[5,9,12,16]],bar:4.5,beat:.7,inst:"bell",mel:.028,pad:.03,rest:.3},     // соль лидийский — закат у фонтана, колокольчики
+  fountainbowl:{root:329.6,scale:MAJ,chords:[[0,4,7,11],[5,9,12,16],[-3,0,4,7],[7,11,14,17]],bar:5.5,beat:.9,inst:"harp",mel:.04,pad:.032,rest:.35}, // ми мажор — арфа, загадать желание
+  fountainarch:{root:261.6,scale:MAJ,chords:[[0,4,7,11],[-3,0,4,9],[5,9,12,16],[2,5,9,12]],bar:5,beat:.8,inst:"box",mel:.032,pad:.03,rest:.35},     // до мажор — шкатулка, свидание под аркой
   rose:{root:440,scale:LYD,chords:[[0,4,7,11],[2,6,9,14],[-1,2,7,11],[0,4,7,14]],bar:5,beat:.8,inst:"harp",mel:.045,pad:.032,rest:.3},        // ля лидийский, мечтательная арфа — сад
 };
 /* звуки долины: ветер в траве, птицы, тихие тёплые аккорды (синтез, без файлов) */
@@ -844,7 +847,7 @@ function ambStart(kind){ambStop();sndBtn();if(!ambOn||!kind)return;audioUnlock()
       step++;later(melody,d*1000)};
     later(melody,1800)}}
   // птицы
-  if(kind==="valley"||kind==="garden"||kind==="mill"||kind==="sunny"||kind==="rose"||kind==="lake"||kind==="lakestone"||kind==="bridge"||kind==="bridgewillow"){const bird=()=>{const t=actx.currentTime+.05,o=actx.createOscillator(),g=actx.createGain(),f0=2200+Math.random()*1800,k=2+Math.floor(Math.random()*4);
+  if(kind==="valley"||kind==="garden"||kind==="mill"||kind==="sunny"||kind==="rose"||kind==="lake"||kind==="lakestone"||kind==="bridge"||kind==="bridgewillow"||kind==="fountain"){const bird=()=>{const t=actx.currentTime+.05,o=actx.createOscillator(),g=actx.createGain(),f0=2200+Math.random()*1800,k=2+Math.floor(Math.random()*4);
     o.type="sine";g.gain.setValueAtTime(0,t);for(let j=0;j<k;j++){const tt=t+j*(.09+Math.random()*.06);o.frequency.setValueAtTime(f0,tt);o.frequency.exponentialRampToValueAtTime(f0*(1.3+Math.random()*.4),tt+.06);g.gain.linearRampToValueAtTime(.022,tt+.01);g.gain.linearRampToValueAtTime(0,tt+.07)}
     const pan=actx.createStereoPanner?actx.createStereoPanner():null;if(pan){pan.pan.value=Math.random()*1.6-.8;o.connect(g).connect(pan).connect(out)}else o.connect(g).connect(out);o.start(t);o.stop(t+k*.16+.1);
     later(bird,(kind==="garden"?2600:1800)+Math.random()*4200)};later(bird,1200)}
@@ -861,8 +864,8 @@ function ambStart(kind){ambStop();sndBtn();if(!ambOn||!kind)return;audioUnlock()
   // ночь в башне: тихий ветер за окном
   if(kind==="night"){const n=brown(4,2.5),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=300;g.gain.value=.1;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.05;lg.gain.value=.06;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
   // сад: тихое журчание воды в пруду
-  if(kind==="rose"){const n=actx.createBufferSource();n.buffer=white(3);n.loop=true;const bp=actx.createBiquadFilter(),g=actx.createGain();bp.type="bandpass";bp.frequency.value=2400;bp.Q.value=.9;g.gain.value=.012;n.connect(bp).connect(g).connect(out);n.start();nodes.push(n);
-    const fl=()=>{bp.frequency.setTargetAtTime(1800+Math.random()*1600,actx.currentTime,.08);g.gain.setTargetAtTime(.008+Math.random()*.012,actx.currentTime,.1);later(fl,140)};fl()}
+  if(kind==="rose"||kind.startsWith("fountain")){const n=actx.createBufferSource();n.buffer=white(3);n.loop=true;const bp=actx.createBiquadFilter(),g=actx.createGain();bp.type="bandpass";bp.frequency.value=2400;bp.Q.value=.9;const fv=kind.startsWith("fountain")?2.2:1;g.gain.value=.012*fv;n.connect(bp).connect(g).connect(out);n.start();nodes.push(n);
+    const fl=()=>{bp.frequency.setTargetAtTime(1800+Math.random()*1600,actx.currentTime,.08);g.gain.setTargetAtTime((.008+Math.random()*.012)*fv,actx.currentTime,.1);later(fl,140)};fl()}
   // скрип крыльев мельницы и деревянных балок
   if(kind==="mill"||kind==="millin"){const creak=()=>{const t=actx.currentTime,o=actx.createOscillator(),f=actx.createBiquadFilter(),g=actx.createGain();o.type="sawtooth";const f0=kind==="mill"?95:120;o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f0*1.45,t+.35);o.frequency.linearRampToValueAtTime(f0*1.1,t+.6);
       f.type="bandpass";f.frequency.value=900;f.Q.value=3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==="mill"?.028:.02,t+.08);g.gain.linearRampToValueAtTime(0,t+.62);o.connect(f).connect(g).connect(out);o.start(t);o.stop(t+.7);
