@@ -1007,7 +1007,7 @@ function showLand(id,instant){
   {const ts=T.filter(b=>b.land===L.id).map(b=>"«"+b.t+"»");$("#lAbout").textContent=(L.does?L.does+" ":"")+(ts.length?"Здесь лежат: "+ts.join(", ")+".":"Сказки для этого уголка уже пишутся.")}
   curCountry=L.country;const C=COUNTRIES.find(x=>x.id===L.country);
   $("#toLands").textContent="← "+(C?C.name:"Все города");
-  {const H=L.hero,hb=$("#lhero");if(H){const wide=innerWidth>=900;$("#lheroImg").src=wide?H.w:H.t;hb.style.setProperty("--ar",wide?(H.w_ratio||1.7778):.75);$("#lheroFx").innerHTML=fxHTML(wide?H.fx_w:H.fx_t);hb.classList.remove("hidden","in");void hb.offsetWidth;hb.classList.add("in");if(H.sound)setTimeout(()=>ambStart(H.sound),250)}else hb.classList.add("hidden")}
+  {const H=L.hero,hb=$("#lhero");if(H){const wide=innerWidth>=900;$("#lheroImg").src=wide?H.w:H.t;$("#lheroImg").style.objectPosition=(wide?H.pos_w:H.pos_t)||"";hb.style.setProperty("--ar",wide?(H.w_ratio||1.7778):.75);$("#lheroFx").innerHTML=fxHTML(wide?H.fx_w:H.fx_t);hb.classList.remove("hidden","in");void hb.offsetWidth;hb.classList.add("in");if(H.sound)setTimeout(()=>ambStart(H.sound),250)}else hb.classList.add("hidden")}
   renderShelves();setView("vLand");
   try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
 }
