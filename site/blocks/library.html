@@ -31,6 +31,19 @@
 .zb .c.best .rib{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;background:var(--gold);color:#2a1d0c;border-radius:999px;padding:3px 12px}
 .zb .c.best .btn{background:linear-gradient(180deg,#f3d68a,#d9a95c);color:#2a1d0c;border-color:transparent}
 .zb .note{text-align:center;color:var(--fg2);font-size:15px;margin:30px auto 0;max-width:620px}
+.zb .tales{max-width:860px;margin:0 auto 50px;display:grid;gap:12px}
+.zb .tl{display:flex;align-items:center;gap:16px;padding:12px 16px 12px 12px;border-radius:18px;background:rgba(255,240,215,.05);border:1px solid rgba(233,196,106,.2)}
+.zb .tl .sp{flex:none;width:14px;align-self:stretch;min-height:58px;border-radius:6px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));box-shadow:inset -2px 0 0 var(--k)}
+.zb .tl .tx{flex:1;min-width:0}
+.zb .tl .tx b{display:block;font-weight:400;color:var(--cr);font-size:20px;line-height:1.25}
+.zb .tl .tx span{display:block;color:var(--fg2);font-size:15px}
+.zb .tl .tx i{font-style:normal;font-size:13px;color:var(--gold)}
+.zb .tl .bt{display:flex;gap:8px;flex:none}
+.zb .tl .bt>*{font:inherit;font-size:14px;cursor:pointer;text-decoration:none;padding:7px 14px;border-radius:999px;border:1px solid rgba(233,196,106,.5);background:none;color:var(--cr)}
+.zb .tl .bt .op{background:linear-gradient(180deg,#f3d68a,#d9a95c);color:#2a1d0c;border-color:transparent}
+.zb .tl .pv.on{background:rgba(233,196,106,.18)}
+.zb .soon{text-align:center;color:var(--fg2);font-size:15px;margin:-34px 0 50px}
+@media(max-width:600px){.zb .tl{flex-wrap:wrap}.zb .tl .bt{width:100%;padding-left:30px}.zb .tl .bt>*{flex:1;text-align:center}}
 @media(max-width:860px){.zb .grid{grid-template-columns:1fr 1fr;gap:20px 14px}}
 @media(max-width:520px){.zb{padding:64px 16px 70px}.zb .one{flex-wrap:wrap;gap:10px 16px;padding:18px}.zb .one .btn{width:100%;text-align:center}.zb .c .pr{font-size:27px}}
 </style>
@@ -42,8 +55,47 @@
     <div class="one">
       <div class="t"><b>Одна сказка</b><span>остаётся с тобой навсегда</span></div>
       <div class="p">299 ₽</div>
-      <a class="btn" href="#rec6562302801">Выбрать сказку</a>
+      <a class="btn" href="#skazki">Выбрать сказку</a>
     </div>
+    <p class="sub" id="skazki">Сказки, которые уже ждут тебя</p>
+    <div class="tales">
+      <div class="tl" style="--c:#d4a3c0;--k:#3a2433">
+        <div class="sp"></div>
+        <div class="tx"><b>Бюро потерянных выдохов</b><span>Когда трудно расслабиться</span><i>34 минуты</i></div>
+        <div class="bt"><button class="pv" data-a="https://iuventa1603.github.io/ZaMarochie/preview3.mp3">▶ отрывок</button><a class="op" href="https://iuventa1603.github.io/ZaMarochie/?tale=Бюро потерянных выдохов" data-t="Бюро потерянных выдохов">открыть</a></div>
+      </div>
+      <div class="tl" style="--c:#775c78;--k:#f6dcb0">
+        <div class="sp"></div>
+        <div class="tx"><b>Небо держится само</b><span>Когда тревожно</span><i></i></div>
+        <div class="bt"><a class="op" href="https://iuventa1603.github.io/ZaMarochie/?tale=Небо держится само" data-t="Небо держится само">открыть</a></div>
+      </div>
+      <div class="tl" style="--c:#e8bf8e;--k:#3a2c26">
+        <div class="sp"></div>
+        <div class="tx"><b>Маяк, который зажгла ты</b><span>Мамам после родов</span><i>27 минут</i></div>
+        <div class="bt"><button class="pv" data-a="https://iuventa1603.github.io/ZaMarochie/preview2.mp3">▶ отрывок</button><a class="op" href="https://iuventa1603.github.io/ZaMarochie/?tale=Маяк, который зажгла ты" data-t="Маяк, который зажгла ты">открыть</a></div>
+      </div>
+      <div class="tl" style="--c:#cfc9ce;--k:#262848">
+        <div class="sp"></div>
+        <div class="tx"><b>Мастерская Первого Года</b><span>Мамам первого года</span><i></i></div>
+        <div class="bt"><a class="op" href="https://iuventa1603.github.io/ZaMarochie/?tale=Мастерская Первого Года" data-t="Мастерская Первого Года">открыть</a></div>
+      </div>
+      <div class="tl" style="--c:#2c4649;--k:#f6dcb0">
+        <div class="sp"></div>
+        <div class="tx"><b>Двое на одном мосту</b><span>Паре после рождения малыша</span><i>23 минуты</i></div>
+        <div class="bt"><button class="pv" data-a="https://iuventa1603.github.io/ZaMarochie/preview1.mp3">▶ отрывок</button><a class="op" href="https://iuventa1603.github.io/ZaMarochie/?tale=Двое на одном мосту" data-t="Двое на одном мосту">открыть</a></div>
+      </div>
+      <div class="tl" style="--c:#f6dcb0;--k:#4a2f1c">
+        <div class="sp"></div>
+        <div class="tx"><b>Сад, который знает меру</b><span>Когда хочется есть больше, чем нужно</span><i>35 минут</i></div>
+        <div class="bt"><button class="pv" data-a="https://iuventa1603.github.io/ZaMarochie/preview4.mp3">▶ отрывок</button><a class="op" href="https://iuventa1603.github.io/ZaMarochie/?tale=Сад, который знает меру" data-t="Сад, который знает меру">открыть</a></div>
+      </div>
+      <div class="tl" style="--c:#4b3550;--k:#e8bf8e">
+        <div class="sp"></div>
+        <div class="tx"><b>День Взвешивания</b><span>Когда мучает чувство вины</span><i>39 минут</i></div>
+        <div class="bt"><button class="pv" data-a="https://iuventa1603.github.io/ZaMarochie/preview5.mp3">▶ отрывок</button><a class="op" href="https://iuventa1603.github.io/ZaMarochie/?tale=День Взвешивания" data-t="День Взвешивания">открыть</a></div>
+      </div>
+    </div>
+    <p class="soon">Новые сказки появляются в королевстве постоянно.</p>
     <p class="sub">Ключ ко всем сказкам</p>
     <div class="grid">
       <div class="c"><div class="nm">месяц</div><div class="pr">999 ₽</div><div class="pm">&nbsp;</div><span class="bd no">—</span><a class="btn" href="#rec6562302801">Взять ключ</a></div>
@@ -54,3 +106,16 @@
     <p class="note">Оплата один раз, без автосписаний. За 3 дня до конца срока мы напомним.</p>
   </div>
 </div>
+<script>
+(function(){var a=new Audio(),cur=null;
+document.querySelectorAll('.zb .pv').forEach(function(b){b.addEventListener('click',function(){
+ if(cur===b){a.pause();b.classList.remove('on');b.textContent='▶ отрывок';cur=null;return}
+ if(cur){cur.classList.remove('on');cur.textContent='▶ отрывок'}
+ a.src=b.dataset.a;a.play();b.classList.add('on');b.textContent='❚❚ пауза';cur=b});});
+a.addEventListener('ended',function(){if(cur){cur.classList.remove('on');cur.textContent='▶ отрывок';cur=null}});
+document.querySelectorAll('.zb .op').forEach(function(l){l.addEventListener('click',function(e){
+ var f=[].slice.call(document.querySelectorAll('iframe')).filter(function(x){return /ZaMarochie/i.test(x.src)})[0];
+ if(!f)return; e.preventDefault(); a.pause();
+ f.src=l.href; f.scrollIntoView({behavior:'smooth',block:'start'});});});
+})();
+</script>
