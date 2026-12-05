@@ -906,7 +906,7 @@ Object.assign(MUSIC,{
 /* звуки долины: ветер в траве, птицы, тихие тёплые аккорды (синтез, без файлов) */
 let amb=null,ambOn=true;try{if(localStorage.getItem("zm_mute")==="1")ambOn=false}catch(_){}
 function ambStop(){if(!amb)return;const a=amb;amb=null;try{const t=actx.currentTime;a.out.gain.cancelScheduledValues(t);a.out.gain.setValueAtTime(a.out.gain.value,t);a.out.gain.linearRampToValueAtTime(0,t+1.2);(a.ivs||[]).forEach(clearTimeout);setTimeout(()=>{try{a.nodes.forEach(n=>n.stop&&n.stop())}catch(_){}a.out.disconnect()},1400)}catch(_){}}
-let ambKind=null,bookAmb=null;
+let ambKind=null,bookAmb=null,bookOpen=false;
 function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;audioUnlock();if(!actx)return;
   try{const t0=actx.currentTime,sr=actx.sampleRate,out=actx.createGain();out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(.5,t0+2.5);out.connect(actx._m||actx.destination);
   const nodes=[],ivs=[],A={out,nodes,ivs,bt:null};amb=A;
@@ -1003,7 +1003,7 @@ function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;
   if(kind==="hearth"||kind==="momhearth"||kind==="tavernin"||kind==="c_kotel"){const n=brown(3,2.2),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=220;g.gain.value=kind==="momhearth"?.09:.07;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.13;lg.gain.value=.03;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
   }catch(_){}}
 function sndBtn(){const b=$("#ssnd");if(b){b.textContent=ambOn?"🔊 Звуки":"🔇 Звук выключен";b.setAttribute("aria-pressed",ambOn)}const g=$("#gsnd");if(g){g.textContent=ambOn?"🔊":"🔇";g.classList.toggle("off",!ambOn);g.setAttribute("aria-pressed",!ambOn);g.setAttribute("aria-label",ambOn?"Выключить звук":"Включить звук")}}
-function ambResume(){if(!scC)return;const inLand=!$("#vLand").classList.contains("hidden"),inScene=!$("#vScene").classList.contains("hidden");if(!inLand&&!inScene)return;const L=LANDS.find(x=>x.id===curLand);ambStart(inLand&&L&&L.hero&&L.hero.sound?L.hero.sound:scC.scene.views[scView].sound)}
+function ambResume(){if(!scC||bookOpen)return;const inLand=!$("#vLand").classList.contains("hidden"),inScene=!$("#vScene").classList.contains("hidden");if(!inLand&&!inScene)return;const L=LANDS.find(x=>x.id===curLand);ambStart(inLand&&L&&L.hero&&L.hero.sound?L.hero.sound:scC.scene.views[scView].sound)}
 function setMute(off){ambOn=!off;try{localStorage.setItem("zm_mute",off?"1":"0")}catch(_){}
   try{if(actx&&actx._m){const t=actx.currentTime;actx._m.gain.cancelScheduledValues(t);actx._m.gain.setValueAtTime(actx._m.gain.value,t);actx._m.gain.linearRampToValueAtTime(off?0:1,t+.35)}}catch(_){}
   try{vid.muted=off}catch(_){}
@@ -1083,7 +1083,7 @@ shelves.addEventListener("click",e=>{
   $("#bt").textContent=t.t;$("#btag").textContent=t.tag;$("#bwho").textContent=t.who;
   $("#bmeta").textContent=(t.d?"Длительность: "+t.d+" · ":"")+"Когда слушать: "+t.when;
   stopAudio();cur=t;
-  bookAmb=amb?ambKind:null;ambStop();
+  bookAmb=amb?ambKind:null;bookOpen=true;ambStop();
   $("#buyzone").innerHTML=t.a?`<div class="player"><button class="play" id="pp" aria-label="Слушать отрывок"><svg viewBox="0 0 24 24" id="pi">${PLAY}</svg></button><div class="bar"><i id="pb"></i></div><span class="ptxt" id="pt">отрывок 1:00</span></div><button class="buy" id="buy">Купить эту сказку · 199 ₽</button><button class="alt" id="toSubs">или вся библиотека — от 499 ₽ в месяц</button>`:`<button class="soon" disabled>Слушать — скоро</button>`;
   if(t.a){aud.src=t.a;$("#pp").addEventListener("click",togglePlay);$("#toSubs").addEventListener("click",()=>{closeBook(true);$("#subs").scrollIntoView({behavior:"smooth"})});$("#buy").addEventListener("click",()=>toast("Оплата 199 ₽ — подключим на следующем шаге"))}
   open.style.setProperty("--bk",t.c);
@@ -1101,7 +1101,7 @@ shelves.addEventListener("click",e=>{
 function closeBook(instant){
   if(open.classList.contains("hidden")&&!opener)return;
   stopAudio();
-  if(bookAmb&&ambOn&&!($("#vLand").classList.contains("hidden")&&$("#vScene").classList.contains("hidden")))ambStart(bookAmb);bookAmb=null;
+  if(bookAmb&&ambOn&&!($("#vLand").classList.contains("hidden")&&$("#vScene").classList.contains("hidden")))ambStart(bookAmb);bookAmb=null;bookOpen=false;
   open.classList.remove("on");open.classList.add("hidden");open.setAttribute("aria-hidden","true");
   try{if(tg&&tg.BackButton&&!curLand&&!curCountry)tg.BackButton.hide()}catch(_){}
   const b=opener;opener=null;
