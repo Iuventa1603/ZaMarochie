@@ -881,6 +881,9 @@ Object.assign(MUSIC,{
   c_ryukzak:{root:261.6,scale:MAJ,chords:[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],bar:4.4,beat:.48,inst:"harp",mel:.04,pad:.024,rest:.25,padCut:750},
   c_ukazatel:{root:329.6,scale:LYD,chords:[[0,4,7,11],[2,6,9],[-5,0,4,7],[0,4,7,11]],bar:5,beat:.6,inst:"bell",mel:.026,pad:.028,rest:.3,padCut:750},
   c_gorn:{root:261.6,scale:MAJ,chords:[[0,7,12]],bar:5,beat:.55,inst:"flute",mel:.04,pad:.024,padCut:700,seq:HORNCALL},
+  rynok:{root:349.2,scale:MAJ,chords:[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],bar:3.4,beat:.38,inst:"box",mel:.032,pad:.022,rest:.22,padCut:800,start:4},
+  c_lavka:{root:293.7,scale:MIXO,chords:[[0,4,7],[-2,2,5],[5,9,12],[0,4,7]],bar:4,beat:.46,inst:"harp",mel:.04,pad:.024,rest:.25,padCut:750},
+  c_shlyapy:{root:329.6,scale:LYD,chords:[[0,4,7,11],[2,6,9,14],[5,9,12,16],[0,4,7,11]],bar:5.5,beat:.62,inst:"harp",mel:.034,pad:.03,rest:.3,padCut:800},
   // Кукольный Театр — игрушечный вальс на шкатулке, мягко и по-детски
   teatr:{root:392,scale:MAJ,chords:[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],bar:2.6,beat:.43,inst:"box",mel:.035,pad:.02,rest:.2,start:4},
   teatrin:{root:349.2,scale:MAJ,chords:[[0,4,7],[-3,0,4],[5,9,12],[7,11,14]],bar:3,beat:.5,inst:"box",mel:.035,pad:.026,rest:.22,padCut:700},
@@ -1005,9 +1008,11 @@ function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;
     const gb=actx.createBufferSource();gb.buffer=white(2);gb.loop=true;const bp=actx.createBiquadFilter(),gg=actx.createGain();bp.type="bandpass";bp.frequency.value=4200;bp.Q.value=.7;gg.gain.value=.004;gb.connect(bp).connect(gg).connect(out);gb.start();nodes.push(gb);
     }
   // парк: тихий ветерок и редкое чириканье воробьёв; в кабинке колеса — ветер повыше
-  if(kind==="park"||kind==="c_karusel"||kind==="c_koleso"){const hi=kind==="c_koleso",n=brown(5,3),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=hi?700:450;g.gain.value=hi?.035:.02;
+  if(kind==="rynok"||kind==="c_lavka"||kind==="park"||kind==="c_karusel"||kind==="c_koleso"){const hi=kind==="c_koleso",n=brown(5,3),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=hi?700:450;g.gain.value=hi?.035:.02;
     const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.06;lg.gain.value=hi?.02:.012;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo);
     if(!hi){const chirp=()=>{const t=actx.currentTime+.05,k=2+Math.floor(Math.random()*3);for(let j=0;j<k;j++){const o=actx.createOscillator(),gg=actx.createGain(),tt=t+j*.13,f=2600+Math.random()*700;o.type="sine";o.frequency.setValueAtTime(f,tt);o.frequency.exponentialRampToValueAtTime(f*1.25,tt+.05);gg.gain.setValueAtTime(0,tt);gg.gain.linearRampToValueAtTime(.006,tt+.01);gg.gain.linearRampToValueAtTime(0,tt+.06);o.connect(gg).connect(out);o.start(tt);o.stop(tt+.08)}later(chirp,7000+Math.random()*9000)};later(chirp,3000)}}
+  // шляпная лавка: редкий нежный колокольчик над дверью
+  if(kind==="c_shlyapy"){const ding=()=>{const t=actx.currentTime+.05;[0,.16,.3].forEach((d,k)=>{const o=actx.createOscillator(),gg=actx.createGain();o.type="sine";o.frequency.value=[1568,1975,1760][k];gg.gain.setValueAtTime(.0001,t+d);gg.gain.linearRampToValueAtTime(.005,t+d+.01);gg.gain.exponentialRampToValueAtTime(.0001,t+d+1.4);o.connect(gg).connect(out);o.start(t+d);o.stop(t+d+1.5)});later(ding,22000+Math.random()*18000)};later(ding,6000)}
   // гавань и корабль: волны, плеск у борта, скрип дерева, далёкий корабельный колокол
   if(kind==="gavan"||kind==="paluba"||kind==="c_shturval"||kind==="c_kayuta"){const inC=kind==="c_kayuta",n=brown(6,3),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=inC?240:480;g.gain.value=inC?.035:.04;
     const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.07;lg.gain.value=inC?.02:.028;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo);
@@ -1031,7 +1036,7 @@ function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;
   if(kind==="c_kolodets"){const dly=actx.createDelay(1),fb=actx.createGain(),dg=actx.createGain();dly.delayTime.value=.33;fb.gain.value=.35;dg.gain.value=.5;dly.connect(fb).connect(dly);dly.connect(dg).connect(out);
     const drop=()=>{const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(),f=320+Math.random()*180;o.type="sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+.1);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.014,t+.02);g.gain.exponentialRampToValueAtTime(.0005,t+.35);o.connect(g);g.connect(out);g.connect(dly);o.start(t);o.stop(t+.4);later(drop,4000+Math.random()*4000)};later(drop,2000)}
   // таверна: далёкий тихий гул голосов, без резких звуков
-  if(kind==="tavern"||kind==="tavernin"||kind==="c_bochka"){[[320,.9],[560,1.3]].forEach(([fq,q],j)=>{const n=brown(5,3),bp=actx.createBiquadFilter(),g=actx.createGain();bp.type="bandpass";bp.frequency.value=fq;bp.Q.value=q;
+  if(kind==="rynok"||kind==="tavern"||kind==="tavernin"||kind==="c_bochka"){[[320,.9],[560,1.3]].forEach(([fq,q],j)=>{const n=brown(5,3),bp=actx.createBiquadFilter(),g=actx.createGain();bp.type="bandpass";bp.frequency.value=fq;bp.Q.value=q;
       const base=kind==="tavernin"?.022:kind==="tavern"?.014:.012;g.gain.value=base;n.connect(bp).connect(g).connect(out);n.start();
       const sway=()=>{g.gain.setTargetAtTime(base*(.55+Math.random()*.9),actx.currentTime,.9);later(sway,1400+Math.random()*1800)};later(sway,500+j*700)})}
   // котёл: мягкое ленивое бульканье похлёбки
