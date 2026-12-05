@@ -27,7 +27,7 @@ const WELCOME =
   "Ты закрываешь глаза, попадаешь в мир, где никогда не была, сама выбираешь, как поступить, — " +
   "и что-то внутри тихонько встаёт на место.\n\n" +
   "За дверью уже ждёт полка с книгами. Одна из них — про тебя.\n\n" +
-  "Толкни дверь 👇 или просто расскажи мне, что тебя сейчас заморачивает, — и я найду твою сказку.";
+  "Толкни дверь 👇 и погуляй по королевству — или просто напиши мне, что тебя сейчас заморачивает. Я подберу твою сказку и открою её сразу, искать ничего не придётся.";
 
 // Каталог берётся из того же файла, что и библиотека (catalog.json на GitHub),
 // поэтому новые сказки появляются и в боте, и в мини-приложении одновременно.
@@ -162,6 +162,16 @@ const openButton = (text = "Открыть дверь") => ({
   inline_keyboard: [[{ text, web_app: { url: APP_URL } }]],
 });
 
+// кнопки под предложенной сказкой: открыть сразу книгу, послушать отрывок прямо здесь, погулять по королевству
+const taleUrl = (tale) => APP_URL + "?tale=" + encodeURIComponent(tale.title);
+function taleButtons(cat, tale) {
+  const i = cat.tales.indexOf(tale);
+  const rows = [[{ text: `📖 Открыть «${tale.title}»`, web_app: { url: taleUrl(tale) } }]];
+  if (tale.preview && i >= 0) rows.push([{ text: "🎧 Послушать отрывок здесь", callback_data: "p:" + i }]);
+  rows.push([{ text: "🏰 Погулять по королевству", web_app: { url: APP_URL } }]);
+  return { inline_keyboard: rows };
+}
+
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 async function tg(env, method, body) {
@@ -262,10 +272,10 @@ async function handle(update, env) {
     history.push({ role: "assistant", content: raw });
     await saveHistory(env, chat, history);
     const w = tale && where(cat, tale);
-    const body = esc(answer) + (tale ? `\n\n📖 <b>«${esc(tale.title)}»</b> — ${w ? `ждёт тебя: ${esc(w)}. Загляни туда и` : "найди её на полке и"} послушай отрывок.` : "");
+    const body = esc(answer) + (tale ? `\n\n📖 <b>«${esc(tale.title)}»</b>${w ? ` — живёт здесь: ${esc(w)}` : ""}.\nНажми кнопку ниже — книга откроется сразу, искать ничего не нужно. Или послушай отрывок прямо тут.` : "");
     await tg(env, "sendMessage", {
       chat_id: chat, text: body, parse_mode: "HTML",
-      ...(tale ? { reply_markup: openButton("Открыть библиотеку") } : {}),
+      ...(tale ? { reply_markup: taleButtons(cat, tale) } : {}),
     });
     return;
   }
@@ -273,9 +283,27 @@ async function handle(update, env) {
   // Запасной вариант без ИИ
   const tale = byKeywords(text, cat);
   const reply = tale
-    ? `Кажется, тебе может подойти сказка <b>«${esc(tale.title)}»</b> — ${esc(tale.about)}.\n\nОткрой библиотеку, найди её на полке и послушай отрывок — почувствуешь, твоя ли она.`
+    ? `Кажется, тебе может подойти сказка <b>«${esc(tale.title)}»</b> — ${esc(tale.about)}.\n\nНажми кнопку ниже — книга откроется сразу. Или послушай отрывок прямо тут — почувствуешь, твоя ли она.`
     : "Спасибо, что поделилась. Расскажи чуть подробнее, что именно тебя сейчас заморачивает, — и мы вместе распутаем, какая сказка твоя. А ещё можно заглянуть на полку: на каждой книге написано, с какой заморочкой она помогает.";
-  await tg(env, "sendMessage", { chat_id: chat, text: reply, parse_mode: "HTML", reply_markup: openButton("Открыть библиотеку") });
+  await tg(env, "sendMessage", { chat_id: chat, text: reply, parse_mode: "HTML", reply_markup: tale ? taleButtons(cat, tale) : openButton("Открыть королевство") });
+}
+
+// нажатие «Послушать отрывок здесь» — присылаем отрывок аудио прямо в чат
+async function handleCallback(q, env) {
+  const chat = q.message && q.message.chat && q.message.chat.id;
+  await tg(env, "answerCallbackQuery", { callback_query_id: q.id });
+  const m = /^p:(\d+)$/.exec(q.data || "");
+  if (!chat || !m) return;
+  const cat = await getCatalog();
+  const tale = cat.tales[+m[1]];
+  if (!tale || !tale.preview) return;
+  await tg(env, "sendChatAction", { chat_id: chat, action: "upload_voice" });
+  const sent = await tg(env, "sendAudio", {
+    chat_id: chat, audio: APP_URL + tale.preview, title: tale.title, performer: "Нина Марченко · Замарочье",
+    caption: `🎧 Отрывок сказки «${esc(tale.title)}». Целиком она ждёт тебя в королевстве.`, parse_mode: "HTML",
+    reply_markup: { inline_keyboard: [[{ text: `📖 Открыть «${tale.title}» целиком`, web_app: { url: taleUrl(tale) } }]] },
+  });
+  if (!sent.ok) await tg(env, "sendMessage", { chat_id: chat, text: "Не получилось прислать отрывок — открой сказку кнопкой выше, там он тоже есть." });
 }
 
 export default {
@@ -286,7 +314,7 @@ export default {
     if (url.pathname === "/setup") {
       if (!env.WEBHOOK_SECRET || url.searchParams.get("key") !== env.WEBHOOK_SECRET) return new Response("Неверный ключ", { status: 403 });
       const res = await tg(env, "setWebhook", {
-        url: `${url.origin}/hook`, secret_token: env.WEBHOOK_SECRET, allowed_updates: ["message"],
+        url: `${url.origin}/hook`, secret_token: env.WEBHOOK_SECRET, allowed_updates: ["message", "callback_query"],
       });
       const ai = env.AI ? "ИИ подключён." : "ИИ НЕ подключён.";
       const mem = env.MEM ? "Память подключена." : "Память НЕ подключена.";
@@ -306,7 +334,8 @@ export default {
       if (request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.WEBHOOK_SECRET) return new Response("forbidden", { status: 403 });
       const update = await request.json().catch(() => ({}));
       // отвечаем Телеграму сразу, а разговор ведём в фоне
-      ctx.waitUntil(handle(update, env).catch((e) => console.log(e)));
+      const job = update.callback_query ? handleCallback(update.callback_query, env) : handle(update, env);
+      ctx.waitUntil(job.catch((e) => console.log(e)));
       return new Response("ok");
     }
 

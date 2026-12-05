@@ -1256,6 +1256,16 @@ function startDust(){
       x.globalAlpha=.35+.35*Math.sin(t/900+d.p);x.fillStyle=dustCol;x.beginPath();x.arc(d.x,d.y,d.r,0,7);x.fill()}
     requestAnimationFrame(f)})(0);
 }
+/* быстрый вход из бота: ?tale=Название — сразу раскрытая книга; ?land=id — сразу полка уголка */
+{const QP=new URLSearchParams(location.search),qTale=QP.get("tale"),qLand=QP.get("land");
+ if(qTale||qLand){const wait=n=>{if(!(LANDS&&LANDS.length)&&n<60)return setTimeout(()=>wait(n+1),150);go()};const go=(()=>{
+   const i=qTale?T.findIndex(b=>b.t.toLowerCase()===qTale.toLowerCase()):-1,land=i>=0?T[i].land:qLand;
+   if(!land||!LANDS.find(x=>x.id===land))return;
+   try{toShelf(true)}catch(_){}
+   setTimeout(()=>{try{kintroSkip()}catch(_){}showLand(land,true);lib.scrollTop=0;
+     const v=$("#vLand");v&&v.scrollIntoView({block:"start"});
+     if(i>=0)setTimeout(()=>{const b=document.querySelector(`#shelves .book[data-i="${i}"]`);if(b)b.click()},900)},700)});wait(0)}}
+
 }
 </script>
 </body>
