@@ -114,7 +114,7 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 @keyframes kglow{50%{box-shadow:0 0 0 2px rgba(255,230,170,.8),0 0 80px 18px rgba(90,230,160,.5),0 0 150px 40px rgba(255,210,120,.35)}}
 @keyframes kflash{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
 #keyM h2{font-family:Bonche,Georgia,serif;font-weight:400;font-size:28px;line-height:1.15;margin:0 0 12px;color:#ffe6b0}
-#keyM p{font-size:16px;line-height:1.5;margin:0 0 20px;color:#f1e2c8}
+#keyM p{font-size:16px;line-height:1.5;margin:0 0 12px;color:#f1e2c8}#keyM p.kcall{margin:6px 0 18px;color:#ffe6b0;font-style:italic}
 #keyM .buy{width:100%}
 #keyM .kstay{margin-top:12px;background:none;border:0;color:#d8c6a6;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#keyM .kimg,#keyM .kimg i{animation:none}}
@@ -530,9 +530,11 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 <div id="keyM" class="hidden" role="dialog" aria-modal="true" aria-labelledby="keyH">
   <div class="kbox">
     <div class="kimg"><img src="scenes/castle-key.webp" alt=""><i></i></div>
-    <h2 id="keyH">Ключ от всех дверей королевства</h2>
-    <p>Ты прошла через весь замок — и сокровищница открылась тебе. Этот ключ отпирает каждый уголок Замарочья: Башню Сладкого Сна и Озеро Спокойствия, Мамин Дом и Сад Любви к Себе, Маяк, Мельницу, Гавань — все полки и все сказки. И каждую новую, как только она появится.</p>
-    <button class="buy big" id="keyTake">Взять ключ ✦</button>
+    <h2 id="keyH">Ключ от твоих внутренних богатств</h2>
+    <p>Спокойствие, крепкий сон, любовь к себе, смелость, радость — всё это уже есть в тебе. Сказки королевства помогают это найти и вернуть.</p>
+    <p>Этот ключ — подписка на Королевскую библиотеку. Он открывает вход во все сказки Замарочья: во все уголки, на все полки — сразу. И каждую новую сказку, как только она появится.</p>
+    <p class="kcall">Выбери срок — и ключ твой.</p>
+    <button class="buy big" id="keyTake">Взять ключ ✦ выбрать срок</button>
     <button class="kstay" id="keyStay">Ещё побуду в библиотеке</button>
   </div>
 </div>
