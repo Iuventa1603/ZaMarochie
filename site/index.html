@@ -28,16 +28,14 @@
   R("kwide=innerWidth>=900;", "kwide=wideOK();");
   R("if((innerWidth>=900)!==kwide", "if(wideOK()!==kwide");
   s = s.split('media="(max-width: 899px)"').join('media="(max-width: 599px)"').split('media="(min-width: 900px)"').join('media="(min-width: 600px)"');
-  // карта целиком помещается в экран компьютера
-  R(".kwrap.wide{--mw:min(100vw,calc(92vh * 16 / 9));aspect-ratio:16/9}", ".kwrap.wide{--mw:min(96vw,calc(84vh * 16 / 9));aspect-ratio:16/9}");
+  // размер карты под экран теперь задаёт сама основная страница
 
   // плавный переход: видео затихает и растворяется, карта проявляется
   R("#intro{overflow:hidden;background:#120f0c}", "#intro{overflow:hidden;background:#120f0c;transition:opacity 2.2s ease}");
   R("vid.duration-1.6", "vid.duration-3");
   const m = s.match(/tids\.push\(setTimeout\(\(\)=>\{lib\.classList\.add\("enter"\)/);
   if (m) {
-    const add = '{const v0=vid.volume,t0=performance.now(),D=q?1200:3200;(function vf(){const k=Math.min(1,(performance.now()-t0)/D);try{vid.volume=v0*(1-k)*(1-k)}catch(_){}if(k<1&&gone)requestAnimationFrame(vf)})()}\n  '
-      + 'if(innerWidth>=600||innerWidth>innerHeight)tids.push(setTimeout(()=>{const w=document.getElementById("kwrap");if(!w||!lib)return;const r=w.getBoundingClientRect();lib.scrollTo({top:lib.scrollTop+r.top-Math.max(8,(innerHeight-r.height)/2),behavior:"smooth"})},q?1300:3200));\n  ';
+    const add = '{const v0=vid.volume,t0=performance.now(),D=q?1200:3200;(function vf(){const k=Math.min(1,(performance.now()-t0)/D);try{vid.volume=v0*(1-k)*(1-k)}catch(_){}if(k<1&&gone)requestAnimationFrame(vf)})()}\n  ';
     s = s.slice(0, m.index) + add + s.slice(m.index);
   }
   R("},q?450:1150));", "},q?450:1700));");
