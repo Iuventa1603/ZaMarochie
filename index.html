@@ -1224,7 +1224,7 @@ aud.addEventListener("ended",()=>{const pi=$("#pi");if(pi)pi.innerHTML=PLAY;toas
 let tt;function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2600)}
 
 /* подписка */
-const PL=[{n:"Месяц",m:1,p:999},{n:"3 месяца",m:3,p:1999,bd:"−33%"},{n:"6 месяцев",m:6,p:3999,bd:"−33%"},{n:"Год",m:12,p:5999,bd:"выгоднее всего · −50%"}];
+const PL=[{n:"Месяц",m:1,p:999},{n:"3 месяца",m:3,p:1999,bd:"−33%"},{n:"6 месяцев",m:6,p:3399,bd:"−43%"},{n:"Год",m:12,p:5999,bd:"выгоднее всего · −50%"}];
 let pick=3;const rub=n=>n.toLocaleString("ru-RU")+" ₽";
 function renderPlans(){
   $("#plans").innerHTML=PL.map((x,i)=>`<button class="plan" data-k="${i}" aria-pressed="${i===pick}">${x.bd?`<span class="bd">${x.bd}</span>`:""}<b>${x.n}</b><span class="pr">${rub(x.p)}</span><span class="pm">${x.m>1?rub(Math.round(x.p/x.m))+" в месяц":"в месяц"}</span></button>`).join("");
