@@ -333,6 +333,14 @@ export default {
     if (url.pathname === "/hook" && request.method === "POST") {
       if (request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.WEBHOOK_SECRET) return new Response("forbidden", { status: 403 });
       const update = await request.json().catch(() => ({}));
+      // один раз сам разрешаем Телеграму присылать нажатия кнопок («Послушать отрывок здесь») — без ручной настройки
+      ctx.waitUntil((async () => {
+        try {
+          if (env.MEM && (await env.MEM.get("wh:cb"))) return;
+          const r = await tg(env, "setWebhook", { url: `${url.origin}/hook`, secret_token: env.WEBHOOK_SECRET, allowed_updates: ["message", "callback_query"] });
+          if (r.ok && env.MEM) await env.MEM.put("wh:cb", "1");
+        } catch (e) { console.log("webhook", e); }
+      })());
       // отвечаем Телеграму сразу, а разговор ведём в фоне
       const job = update.callback_query ? handleCallback(update.callback_query, env) : handle(update, env);
       ctx.waitUntil(job.catch((e) => console.log(e)));
