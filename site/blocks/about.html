@@ -56,6 +56,13 @@
 .zm .care{max-width:820px;margin:0 auto;padding:26px 28px;border-radius:22px;background:rgba(119,92,120,.25);border:1px solid rgba(212,163,192,.4);font-size:17px;color:var(--fg)}
 .zm .care b{color:var(--cr);font-weight:400;font-size:20px;display:block;margin-bottom:6px}
 .zm .care a{color:var(--cr)}
+.zm .dh{margin:16px 0 8px;color:var(--cr);font-size:16px}.zm .dh small{color:var(--fg2);font-size:13px}
+.zm .docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.zm .docs a{display:block;text-decoration:none;color:var(--fg2);font-size:12px;line-height:1.3}
+.zm .docs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid rgba(233,196,106,.35);margin-bottom:4px;transition:transform .2s}
+.zm .docs a:hover img{transform:scale(1.04)}
+#zmlb{position:fixed;inset:0;z-index:99999;background:rgba(10,14,15,.92);display:none;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:10px;cursor:zoom-out}
+#zmlb.on{display:flex}#zmlb img{max-width:100%;max-height:86vh;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.6)}#zmlb p{color:#f6dcb0;font-family:ZBonche,Georgia,serif;margin:0;text-align:center}
 @media (max-width:760px){.zm{padding:56px 16px 64px;font-size:17px}.zm .steps,.zm .why,.zm .authors{grid-template-columns:1fr}.zm section+section{margin-top:72px}.zm .ph{width:150px;height:150px}}
 </style>
 
@@ -98,16 +105,19 @@
         <div class="part"><b>В сказках:</b> придумываю, как именно сказка будет помогать, вплетаю в неё приёмы психотерапии и гипноза и сама её озвучиваю.</div>
         <details class="edu"><summary>Образование и опыт</summary><div class="eb">
           <ul>
-            <li>В профессии с 2010 года</li>
-            <li>Самарский государственный медицинский университет (2003–2009)</li>
-            <li>Интернатура по психиатрии, Ульяновский государственный университет (2010–2011)</li>
+            <li>Врач-психотерапевт и психиатр, в профессии с 2010 года</li>
+            <li>Самарский государственный медицинский университет, «Лечебное дело» (2003–2009)</li>
+            <li>Интернатура по психиатрии, Ульяновский государственный университет (2011–2012)</li>
             <li>«Гипнотерапия», Институт клинического гипноза, Москва (2011–2012)</li>
-            <li>«Психотерапия», Институт им. Бехтерева, Санкт-Петербург (2012–2013)</li>
+            <li>Профессиональная переподготовка «Психотерапия», НИПНИ им. В.М. Бехтерева, Санкт-Петербург (2012–2013)</li>
             <li>Université Paris VI, диплом AFHYP (2012–2014)</li>
-            <li>Психиатрия, НИИ им. Сербского (2016)</li>
-            <li>Психотерапия, Институт им. Карвасарского (2018)</li>
+            <li>Член Российской психотерапевтической ассоциации с 2013 года</li>
+            <li>Организация здравоохранения и общественное здоровье, Курский государственный медицинский университет (2015)</li>
+            <li>Психиатрия, Центр психиатрии и наркологии им. В.П. Сербского, Москва (2016)</li>
+            <li>Психотерапия, Институт психотерапии и медицинской психологии РПА им. Б.Д. Карвасарского (2018)</li>
           </ul>
-          <p style="margin-top:10px;font-size:14px">Полный список дипломов и сертификатов скоро появится здесь.</p>
+          <p class="dh">Документы <small>(нажми, чтобы увеличить)</small></p>
+          <div class="docs"><a href="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2009-diplom-vracha.webp" data-zmdoc title="Диплом врача, «Лечебное дело», 2009"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2009-diplom-vracha-s.webp" alt="Диплом врача, «Лечебное дело», 2009" loading="lazy"><span>Диплом врача, «Лечебное дело», 2009</span></a><a href="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2012-internatura-psihiatriya.webp" data-zmdoc title="Интернатура по психиатрии, 2012"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2012-internatura-psihiatriya-s.webp" alt="Интернатура по психиатрии, 2012" loading="lazy"><span>Интернатура по психиатрии, 2012</span></a><a href="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2013-bekhterev-diplom.webp" data-zmdoc title="Диплом по психотерапии, Институт им. Бехтерева, 2013"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2013-bekhterev-diplom-s.webp" alt="Диплом по психотерапии, Институт им. Бехтерева, 2013" loading="lazy"><span>Диплом по психотерапии, Институт им. Бехтерева, 2013</span></a><a href="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2013-bekhterev-sertifikat.webp" data-zmdoc title="Сертификат психотерапевта, 2013"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2013-bekhterev-sertifikat-s.webp" alt="Сертификат психотерапевта, 2013" loading="lazy"><span>Сертификат психотерапевта, 2013</span></a><a href="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2013-rpa.webp" data-zmdoc title="Членский билет РПА, 2013"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2013-rpa-s.webp" alt="Членский билет РПА, 2013" loading="lazy"><span>Членский билет РПА, 2013</span></a><a href="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2015-kgmu-diplom.webp" data-zmdoc title="Диплом, организация здравоохранения, 2015"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2015-kgmu-diplom-s.webp" alt="Диплом, организация здравоохранения, 2015" loading="lazy"><span>Диплом, организация здравоохранения, 2015</span></a><a href="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2015-kgmu-sertifikat.webp" data-zmdoc title="Сертификат, организация здравоохранения, 2015"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2015-kgmu-sertifikat-s.webp" alt="Сертификат, организация здравоохранения, 2015" loading="lazy"><span>Сертификат, организация здравоохранения, 2015</span></a><a href="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2016-serbskiy-sertifikat.webp" data-zmdoc title="Сертификат психиатра, Центр им. Сербского, 2016"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2016-serbskiy-sertifikat-s.webp" alt="Сертификат психиатра, Центр им. Сербского, 2016" loading="lazy"><span>Сертификат психиатра, Центр им. Сербского, 2016</span></a><a href="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2016-serbskiy-udostoverenie.webp" data-zmdoc title="Повышение квалификации, Центр им. Сербского, 2016"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2016-serbskiy-udostoverenie-s.webp" alt="Повышение квалификации, Центр им. Сербского, 2016" loading="lazy"><span>Повышение квалификации, Центр им. Сербского, 2016</span></a><a href="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2018-karvasarskiy.webp" data-zmdoc title="Сертификат психотерапевта, Институт им. Карвасарского, 2018"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/docs/2018-karvasarskiy-s.webp" alt="Сертификат психотерапевта, Институт им. Карвасарского, 2018" loading="lazy"><span>Сертификат психотерапевта, Институт им. Карвасарского, 2018</span></a></div>
         </div></details>
       </div>
 
@@ -150,3 +160,5 @@
   </section>
 
 </div></div>
+<div id="zmlb"><img alt=""><p></p></div>
+<script>(function(){var lb=document.getElementById("zmlb");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-zmdoc]");if(a){e.preventDefault();lb.querySelector("img").src=a.href;lb.querySelector("p").textContent=a.title;lb.classList.add("on");return}if(e.target.closest&&e.target.closest("#zmlb"))lb.classList.remove("on")});document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("on")})})();</script>
