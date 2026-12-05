@@ -859,7 +859,8 @@ Object.assign(MUSIC,{
 /* звуки долины: ветер в траве, птицы, тихие тёплые аккорды (синтез, без файлов) */
 let amb=null,ambOn=true;
 function ambStop(){if(!amb)return;const a=amb;amb=null;try{const t=actx.currentTime;a.out.gain.cancelScheduledValues(t);a.out.gain.setValueAtTime(a.out.gain.value,t);a.out.gain.linearRampToValueAtTime(0,t+1.2);(a.ivs||[]).forEach(clearTimeout);setTimeout(()=>{try{a.nodes.forEach(n=>n.stop&&n.stop())}catch(_){}a.out.disconnect()},1400)}catch(_){}}
-function ambStart(kind){ambStop();sndBtn();if(!ambOn||!kind)return;audioUnlock();if(!actx)return;
+let ambKind=null,bookAmb=null;
+function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;audioUnlock();if(!actx)return;
   try{const t0=actx.currentTime,sr=actx.sampleRate,out=actx.createGain();out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(.5,t0+2.5);out.connect(actx.destination);
   const nodes=[],ivs=[],A={out,nodes,ivs,bt:null};amb=A;
   const brown=(sec,amp)=>{const b=actx.createBuffer(1,sr*sec,sr),d=b.getChannelData(0);let last=0;for(let i=0;i<d.length;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*amp}const n=actx.createBufferSource();n.buffer=b;n.loop=true;nodes.push(n);return n};
@@ -1004,6 +1005,7 @@ shelves.addEventListener("click",e=>{
   $("#bt").textContent=t.t;$("#btag").textContent=t.tag;$("#bwho").textContent=t.who;
   $("#bmeta").textContent=(t.d?"Длительность: "+t.d+" · ":"")+"Когда слушать: "+t.when;
   stopAudio();cur=t;
+  bookAmb=amb?ambKind:null;ambStop();
   $("#buyzone").innerHTML=t.a?`<div class="player"><button class="play" id="pp" aria-label="Слушать отрывок"><svg viewBox="0 0 24 24" id="pi">${PLAY}</svg></button><div class="bar"><i id="pb"></i></div><span class="ptxt" id="pt">отрывок 1:00</span></div><button class="buy" id="buy">Купить эту сказку · 199 ₽</button><button class="alt" id="toSubs">или вся библиотека — от 499 ₽ в месяц</button>`:`<button class="soon" disabled>Слушать — скоро</button>`;
   if(t.a){aud.src=t.a;$("#pp").addEventListener("click",togglePlay);$("#toSubs").addEventListener("click",()=>{closeBook(true);$("#subs").scrollIntoView({behavior:"smooth"})});$("#buy").addEventListener("click",()=>toast("Оплата 199 ₽ — подключим на следующем шаге"))}
   open.style.setProperty("--bk",t.c);
@@ -1021,6 +1023,7 @@ shelves.addEventListener("click",e=>{
 function closeBook(instant){
   if(open.classList.contains("hidden")&&!opener)return;
   stopAudio();
+  if(bookAmb&&ambOn&&!($("#vLand").classList.contains("hidden")&&$("#vScene").classList.contains("hidden")))ambStart(bookAmb);bookAmb=null;
   open.classList.remove("on");open.classList.add("hidden");open.setAttribute("aria-hidden","true");
   try{if(tg&&tg.BackButton&&!curLand&&!curCountry)tg.BackButton.hide()}catch(_){}
   const b=opener;opener=null;
