@@ -309,6 +309,10 @@ footer{margin-top:auto;padding-top:46px;font-size:13px;line-height:1.6;color:var
 .ptxt{font-size:14px;color:#6d5a52;white-space:nowrap}
 .buy{width:100%;min-height:50px;border:0;border-radius:30px;background:var(--navy);color:var(--cream);font-size:17px}
 .soon{margin-top:8px;min-height:46px;padding:10px 24px;border:0;border-radius:30px;background:var(--plum);color:var(--cream);font-size:17px;opacity:.6;cursor:not-allowed}
+.book.later{opacity:.66;filter:saturate(.6)}
+.book.later:hover{opacity:.85}
+.book .sn{position:absolute;left:50%;top:2.5%;transform:translateX(-50%);font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);border-radius:8px;padding:2px 5px;white-space:nowrap}
+.book.later span{inset:14% 4px 16%;font-size:clamp(12px,1.25vw,15px);line-height:1.05}
 .book .dot{position:absolute;top:3%;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--t);opacity:.85}
 .alt{display:block;width:100%;margin-top:8px;min-height:44px;border:0;background:none;color:var(--plum);font-size:15px;text-decoration:underline}
 .subs{margin-top:70px;padding:clamp(22px,4vw,36px);border-radius:18px;background:var(--panel);border:1px solid var(--line);transition:background 1.2s}
@@ -1009,7 +1013,7 @@ function showLand(id,instant){
   const L=LANDS.find(x=>x.id===id);if(!L)return;
   curLand=id;
   $("#lName").textContent=L.name;$("#lSub").textContent="Для кого: "+L.sub+".";
-  {const ts=T.filter(b=>b.land===L.id).map(b=>"«"+b.t+"»");$("#lAbout").textContent=(L.does?L.does+" ":"")+(ts.length?"Здесь лежат: "+ts.join(", ")+".":"Сказки для этого уголка уже пишутся.")}
+  {const ts=T.filter(b=>b.land===L.id).map(b=>"«"+b.t+"»");$("#lAbout").textContent=(L.does?L.does+" ":"")+(ts.length?"Здесь лежат: "+ts.join(", ")+".":(L.soon&&L.soon.length?"Сказки этого уголка уже пишутся — они стоят на полке с пометкой «скоро».":"Сказки для этого уголка уже пишутся."))}
   curCountry=L.country;const C=COUNTRIES.find(x=>x.id===L.country);
   $("#toLands").textContent="← "+(C?C.name:"Все города");
   {const H=L.hero,hb=$("#lhero");if(H){const wide=innerWidth>=900;$("#lheroImg").src=wide?H.w:H.t;$("#lheroImg").style.objectPosition=(wide?H.pos_w:H.pos_t)||"";hb.style.setProperty("--ar",wide?(H.w_ratio||1.7778):.75);$("#lheroFx").innerHTML=fxHTML(wide?H.fx_w:H.fx_t);hb.classList.remove("hidden","in");void hb.offsetWidth;hb.classList.add("in");if(H.sound)setTimeout(()=>ambStart(H.sound),250)}else hb.classList.add("hidden")}
@@ -1021,10 +1025,14 @@ $("#toLands").addEventListener("click",showLands);
 function renderShelves(){
   const per=innerWidth<620?4:8, H=innerWidth<620?200:260;
   const idx=T.map((b,n)=>n).filter(n=>T[n].land===curLand);
+  const SL=(LANDS.find(x=>x.id===curLand)||{}).soon||[],PAL=[["#38585d","#f6dcb0"],["#775c78","#f6dcb0"],["#e8bf8e","#3a2c26"],["#d4a3c0","#3a2c26"],["#262848","#f6dcb0"],["#6b4a33","#f6dcb0"],["#cfc9ce","#3a2c26"]];
+  idx.push(...SL.map((t,j)=>"s"+j));
   if(!idx.length){shelves.innerHTML=`<div class="empty"><b>Полка ещё пустует</b>Сказки для этого уголка уже пишутся. Загляни сюда чуть позже — или напиши боту, что тебя беспокоит, и он подберёт сказку из других городов.</div>`;return}
   let out="";
   for(let i=0;i<idx.length;i+=per){
     out+=`<div class="row">`+idx.slice(i,i+per).map((n,k)=>{
+      if(typeof n==="string"){const j=+n.slice(1),t=SL[j],p=PAL[(j+curLand.length)%PAL.length],hh=[.86,.95,.9,.82,.92][j%5],w=Math.round(Math.min(96,Math.max(54,30+t.length*1.25))*(innerWidth<620?.95:1.15));
+        return `<button class="book later" data-soon="${j}" style="--k:${k};--c:${p[0]};--t:${p[1]};height:${Math.round(H*hh)}px;width:${w}px" aria-label="Сказка «${t}» — скоро"><span>${t}</span><i class="sn">скоро</i></button>`}
       const b=T[n],w=Math.round(b.w*(innerWidth<620?.95:1.15));
       return `<button class="book" data-i="${n}" style="--k:${n};--c:${b.c};--t:${b.x};height:${Math.round(H*b.h)}px;width:${w}px" aria-label="Открыть сказку «${b.t}»">${b.a?'<i class="dot"></i>':''}<span>${b.t}</span></button>`
     }).join("")+`</div>`;
@@ -1043,7 +1051,9 @@ function makeFly(t,e){const f=document.createElement("div");f.className="fly";f.
 function fromRect(r,e,lift){return `perspective(1400px) translate(${r.left}px,${r.top-(lift||0)}px) scale(${r.width/e.w},${r.height/e.h}) rotateY(-62deg)`}
 function toCenter(e){return `perspective(1400px) translate(${e.x}px,${e.y}px) scale(1) rotateY(0deg)`}
 shelves.addEventListener("click",e=>{
-  const b=e.target.closest(".book");if(!b||busy)return;busy=true;opener=b;
+  const b=e.target.closest(".book");if(!b||busy)return;
+  if(b.classList.contains("later")){const t=((LANDS.find(x=>x.id===curLand)||{}).soon||[])[+b.dataset.soon];toast("«"+t+"» — скоро на полке. Эта сказка уже пишется");return}
+  busy=true;opener=b;
   const t=T[+b.dataset.i],sp=$("#spread");
   sp.style.setProperty("--c",t.c);sp.style.setProperty("--t",t.x);
   $("#cover").textContent=t.t;$("#artL").textContent=t.t[0];
