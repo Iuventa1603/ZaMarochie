@@ -284,7 +284,8 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .klbl.castle{font-size:16px;color:#5a2a10;background:linear-gradient(180deg,#fff1c9,#f0cf8a)}
 .klbl.hid{opacity:0!important;pointer-events:none}
 .klbl{transform:translate(calc(-50% + var(--dx,0px)),var(--dy,0px)) scale(var(--inv,1))!important;transition:opacity .3s}
-.klbl.castle{font-size:17px;background:rgba(90,50,30,.7)}
+.klbl.castle{font-size:17px;padding:5px 14px 6px;letter-spacing:.02em;background:linear-gradient(180deg,#6b3f1f,#4a2810 55%,#3a1f0b);border:1px solid #c9a050;box-shadow:0 3px 12px rgba(20,8,0,.55),inset 0 1px 0 rgba(255,215,140,.35),inset 0 -1px 0 rgba(0,0,0,.4);color:#ffd77a;text-shadow:0 1px 0 #2a1405,0 0 6px rgba(255,200,90,.45)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.klbl.castle span{background:linear-gradient(180deg,#fffbe6 0%,#ffe28a 40%,#f3bf4a 70%,#fff0b8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;-webkit-text-stroke:.35px rgba(255,226,140,.7);filter:drop-shadow(0 1px 0 #1e0e03) drop-shadow(0 0 4px rgba(255,200,90,.35))}}
 .kctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 .kctl button{width:40px;height:40px;border-radius:12px;border:0;background:rgba(30,22,50,.7);color:#fff6e6;font-size:22px;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}
 .ztitle{margin-top:34px}
@@ -660,7 +661,7 @@ function renderMap(){
   const X=p=>p.x*KW/100,Y=p=>p.y*KH/100,Rr=p=>p.r*KW/100;
   khot.innerHTML=`<circle class="hot" data-c="__castle" cx="${X(C0)}" cy="${Y(C0)}" r="${Rr(C0)}"/>`+COUNTRIES.filter(kpos).map(C=>{const p=kpos(C);return `<circle class="hot" data-c="${esc(C.id)}" cx="${X(p)}" cy="${Y(p)}" r="${Rr(p)}"><title>${esc(C.name)}</title></circle>`}).join("");
   const top=(p,k)=>(Y(p)+Rr(p)*k)/KH*100;
-  klbls.innerHTML=`<div class="klbl castle" style="left:${C0.x}%;top:${top(C0,.75)}%">Замок · Королевская библиотека</div>`+COUNTRIES.filter(kpos).map(C=>{const p=kpos(C);return `<div class="klbl" data-p="${talesIn(C.id).length*100+p.r}" style="left:${p.x}%;top:${top(p,.62)}%">${esc(C.name)}</div>`}).join("");
+  klbls.innerHTML=`<div class="klbl castle" style="left:${C0.x}%;top:${top(C0,.75)}%"><span>Замок · Королевская библиотека</span></div>`+COUNTRIES.filter(kpos).map(C=>{const p=kpos(C);return `<div class="klbl" data-p="${talesIn(C.id).length*100+p.r}" style="left:${p.x}%;top:${top(p,.62)}%">${esc(C.name)}</div>`}).join("");
   requestAnimationFrame(kfit);
 }
 function kopen(id){
