@@ -1183,7 +1183,7 @@ shelves.addEventListener("click",e=>{
   $("#bmeta").textContent=(t.d?"Длительность: "+t.d+" · ":"")+"Когда слушать: "+t.when;
   stopAudio();cur=t;
   bookAmb=amb?ambKind:null;bookOpen=true;ambStop();
-  $("#buyzone").innerHTML=t.a?`<div class="player"><button class="play" id="pp" aria-label="Слушать отрывок"><svg viewBox="0 0 24 24" id="pi">${PLAY}</svg></button><div class="bar"><i id="pb"></i></div><span class="ptxt" id="pt">отрывок 3:00</span></div><button class="buy" id="buy">Купить эту сказку · 299 ₽</button><button class="alt" id="toSubs">или вся библиотека — от 499 ₽ в месяц</button>`:`<button class="soon" disabled>Слушать — скоро</button>`;
+  $("#buyzone").innerHTML=t.a?`<div class="player"><button class="play" id="pp" aria-label="Слушать отрывок"><svg viewBox="0 0 24 24" id="pi">${PLAY}</svg></button><div class="bar"><i id="pb"></i></div><span class="ptxt" id="pt">отрывок 3:00</span></div><button class="buy" id="buy">Купить эту сказку · 299 ₽</button><button class="alt" id="toSubs">или вся библиотека — от 500 ₽ в месяц</button>`:`<button class="soon" disabled>Слушать — скоро</button>`;
   if(t.a){aud.src=t.a;$("#pp").addEventListener("click",togglePlay);$("#toSubs").addEventListener("click",()=>{closeBook(true);$("#subs").scrollIntoView({behavior:"smooth"})});$("#buy").addEventListener("click",()=>toast("Оплата 299 ₽ — подключим на следующем шаге"))}
   open.style.setProperty("--bk",t.c);
   try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred("light")}catch(_){}
@@ -1224,7 +1224,7 @@ aud.addEventListener("ended",()=>{const pi=$("#pi");if(pi)pi.innerHTML=PLAY;toas
 let tt;function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2600)}
 
 /* подписка */
-const PL=[{n:"Месяц",m:1,p:999},{n:"3 месяца",m:3,p:1999,bd:"−33%"},{n:"6 месяцев",m:6,p:3490,bd:"−42%"},{n:"Год",m:12,p:5990,bd:"выгоднее всего · −50%"}];
+const PL=[{n:"Месяц",m:1,p:999},{n:"3 месяца",m:3,p:1999,bd:"−33%"},{n:"6 месяцев",m:6,p:3999,bd:"−33%"},{n:"Год",m:12,p:5999,bd:"выгоднее всего · −50%"}];
 let pick=3;const rub=n=>n.toLocaleString("ru-RU")+" ₽";
 function renderPlans(){
   $("#plans").innerHTML=PL.map((x,i)=>`<button class="plan" data-k="${i}" aria-pressed="${i===pick}">${x.bd?`<span class="bd">${x.bd}</span>`:""}<b>${x.n}</b><span class="pr">${rub(x.p)}</span><span class="pm">${x.m>1?rub(Math.round(x.p/x.m))+" в месяц":"в месяц"}</span></button>`).join("");
