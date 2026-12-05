@@ -434,7 +434,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
     <button class="handle" id="handle" aria-label="Нажать на ручку и открыть дверь"></button>
   </div>
   <div class="hint">нажми на ручку двери</div>
-  <button class="corner" id="skip">Сразу к сказкам</button>
+  <button class="corner" id="skip">Пропустить заставку</button>
 </section>
 
 <button class="gsnd" id="gsnd" type="button" aria-label="Выключить звук" aria-pressed="false">🔊</button>
@@ -708,7 +708,20 @@ $("#ksearch").addEventListener("submit",e=>{e.preventDefault();const q=$("#kq").
     let sc=0;for(const w of words)if(blob.includes(w))sc+=(C.keys||"").toLowerCase().includes(w)?2:1;if(sc>bs){bs=sc;best=C}}
   const f=$("#kfound");f.classList.remove("hidden");
   if(!best){f.innerHTML="Не нашла такое место. Попробуй сказать по-другому — или напиши боту, он поможет подобрать сказку.";return}
-  f.innerHTML=`Похоже, тебе сюда: <b>${esc(best.name)}</b><button id="kgo">Зайти</button>`;$("#kgo").onclick=()=>showCountry(best.id);
+  /* сначала — готовая сказка, если она прямо отвечает на запрос; иначе место и честный статус */
+  let alt=null,as=0;T.forEach((b,i)=>{if(!b.a)return;const bl=((b.tag||"")+" "+(b.who||"")+" "+b.t).toLowerCase().replace(/ё/g,"е");let sc=0;for(const w of words)if(bl.includes(w))sc++;if(sc>as){as=sc;alt=i}});
+  if(as<words.length)alt=null;
+  const relax=T.findIndex(b=>b.a&&/расслаб/i.test((b.tag||"")+(b.who||"")));
+  const ready=T.map((b,i)=>({b,i})).filter(o=>o.b.a&&(LANDS.find(l=>l.id===o.b.land)||{}).country===best.id);
+  const tl=i=>`«${esc(T[i].t)}» — ${esc((T[i].tag||"").toLowerCase())}<button id="kt">Открыть</button>`;
+  let ti=null;
+  if(alt!==null){ti=alt;f.innerHTML=`Для тебя есть готовая сказка: ${tl(alt)}<br>Она живёт здесь: <b>${esc(((COUNTRIES.find(c=>c.id===(LANDS.find(l=>l.id===T[alt].land)||{}).country))||best).name)}</b><button id="kgo">Посмотреть</button>`;
+    best=COUNTRIES.find(c=>c.id===(LANDS.find(l=>l.id===T[alt].land)||{}).country)||best}
+  else if(ready.length){ti=ready[0].i;f.innerHTML=`Похоже, тебе сюда: <b>${esc(best.name)}</b><button id="kgo">Зайти</button><br>Здесь уже ждёт ${tl(ti)}`}
+  else{ti=alt!==null?alt:(relax>=0?relax:null);
+    f.innerHTML=`Нашла: <b>${esc(best.name)}</b><button id="kgo">Посмотреть</button><br>Сказки для этого места ещё пишутся.`+(ti!==null?(alt!==null?` А пока может откликнуться `:` А пока помочь выдохнуть может `)+tl(ti):` Загляни в Королевскую библиотеку — там всё, что уже готово.`)}
+  if(ti!==null)$("#kt").onclick=()=>kOpenTale(ti);
+  $("#kgo").onclick=()=>showCountry(best.id);
   kwrap.scrollIntoView({behavior:"smooth",block:"center"});kintroSkip();
   setTimeout(()=>{const p=kpos(best);kfly(kfitS*(kwide?3.5:2.6),p.x*KW/100,p.y*KH/100,900,()=>{const h=khot.querySelector(`[data-c="${best.id}"]`);if(h){h.classList.remove("lit");void h.getBBox();h.classList.add("lit");setTimeout(()=>h.classList.remove("lit"),4500)}})},350)});
 
@@ -1260,6 +1273,10 @@ function startDust(){
       x.globalAlpha=.35+.35*Math.sin(t/900+d.p);x.fillStyle=dustCol;x.beginPath();x.arc(d.x,d.y,d.r,0,7);x.fill()}
     requestAnimationFrame(f)})(0);
 }
+/* открыть книгу сказки по номеру (из поиска) */
+function kOpenTale(i){const land=T[i]&&T[i].land;if(!land)return;try{toShelf(true)}catch(_){}
+  setTimeout(()=>{try{kintroSkip()}catch(_){}showLand(land,true);lib.scrollTop=0;const v=$("#vLand");v&&v.scrollIntoView({block:"start"});
+    setTimeout(()=>{const b=document.querySelector(`#shelves .book[data-i="${i}"]`);if(b)b.click()},900)},400)}
 /* быстрый вход из бота: ?tale=Название — сразу раскрытая книга; ?land=id — сразу полка уголка */
 {const QP=new URLSearchParams(location.search),qTale=QP.get("tale"),qLand=QP.get("land");
  if(qTale||qLand){const wait=n=>{if(!(LANDS&&LANDS.length)&&n<60)return setTimeout(()=>wait(n+1),150);go()};const go=(()=>{
