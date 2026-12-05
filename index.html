@@ -888,6 +888,10 @@ Object.assign(MUSIC,{
   c_kletka:{root:293.7,scale:LYD,chords:[[0,4,7,11],[2,6,9,14],[7,11,14],[0,4,7,11]],bar:5,beat:.55,inst:"harp",mel:.04,pad:.026,rest:.28,padCut:850},
   c_zmey:{root:440,scale:LYD,chords:[[0,4,7,11],[-5,0,4,7],[2,6,9],[0,4,7,11]],bar:5.5,beat:.6,inst:"flute",mel:.028,pad:.028,rest:.35,padCut:950},
   c_gnezdo:{root:392,scale:MAJ,chords:[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],bar:4,beat:.44,inst:"bell",mel:.024,pad:.022,rest:.25,padCut:800},
+  istochniki:{root:261.6,scale:MAJ,chords:[[0,4,7,11],[5,9,12,16],[-3,0,4,7],[7,11,14]],bar:6.5,beat:.85,inst:"harp",mel:.034,pad:.03,rest:.38,padCut:750},
+  c_mera:{root:293.7,scale:MAJ,chords:[[0,4,7],[5,9,12],[0,4,7],[7,11,14]],bar:6,beat:.8,inst:"harp",mel:.036,pad:.028,rest:.35,padCut:700},
+  c_venok:{root:349.2,scale:LYD,chords:[[0,4,7,11],[2,6,9,14],[-5,0,4,7],[0,4,7,11]],bar:6,beat:.75,inst:"bell",mel:.024,pad:.03,rest:.35,padCut:800},
+  c_par:{root:220,scale:MAJ,chords:[[0,4,7,11],[5,9,12,16],[-3,0,4,7],[2,5,9]],bar:8.5,beat:1.25,inst:"soft",mel:.026,pad:.038,rest:.5,padCut:600},
   // Кукольный Театр — игрушечный вальс на шкатулке, мягко и по-детски
   teatr:{root:392,scale:MAJ,chords:[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],bar:2.6,beat:.43,inst:"box",mel:.035,pad:.02,rest:.2,start:4},
   teatrin:{root:349.2,scale:MAJ,chords:[[0,4,7],[-3,0,4],[5,9,12],[7,11,14]],bar:3,beat:.5,inst:"box",mel:.035,pad:.026,rest:.22,padCut:700},
@@ -998,7 +1002,7 @@ function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;
   if(kind==="night"){const n=brown(4,2.5),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=300;g.gain.value=.03;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.05;lg.gain.value=.06;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
 
   // фонтан: мягкий ровный шум падающей воды + редкие нежные капли
-  if(kind==="fountain"){const n=brown(5,3),lp=actx.createBiquadFilter(),hp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=900;hp.type="highpass";hp.frequency.value=120;g.gain.value=.025;n.connect(hp).connect(lp).connect(g).connect(out);n.start();
+  if(kind==="fountain"||kind==="istochniki"||kind==="c_mera"||kind==="c_venok"||kind==="c_par"){const n=brown(5,3),lp=actx.createBiquadFilter(),hp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=900;hp.type="highpass";hp.frequency.value=120;g.gain.value=.025;n.connect(hp).connect(lp).connect(g).connect(out);n.start();
     const drop=()=>{const t=actx.currentTime,o=actx.createOscillator(),gg=actx.createGain(),f=900+Math.random()*700;o.type="sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.6,t+.08);gg.gain.setValueAtTime(.0001,t);gg.gain.linearRampToValueAtTime(.012,t+.01);gg.gain.exponentialRampToValueAtTime(.0005,t+.18);o.connect(gg).connect(out);o.start(t);o.stop(t+.2);later(drop,1800+Math.random()*3500)};later(drop,1500)}
   // сад: тихое журчание воды в пруду
   if(kind==="rose"){const n=actx.createBufferSource();n.buffer=white(3);n.loop=true;const bp=actx.createBiquadFilter(),g=actx.createGain();bp.type="bandpass";bp.frequency.value=2400;bp.Q.value=.9;const fv=kind.startsWith("fountain")?2.2:1;g.gain.value=.012*fv;n.connect(bp).connect(g).connect(out);n.start();nodes.push(n);
