@@ -810,6 +810,8 @@ const TWINKLE=[[0,1],[0,1],[7,1],[7,1],[9,1],[9,1],[7,2],[5,1],[5,1],[4,1],[4,1]
 // «Ярмарка в Скарборо» — старинная английская баллада (народная, общественное достояние)
 // Skye Boat Song (народная шотландская, XIX век): тихая лодочная песня в ритме качки
 const SKYE=[[-5,1.5],[-3,.5],[-5,1],[0,2],[0,1],[2,2],[2,1],[7,3],[4,1.5],[2,.5],[4,1],[-3,2],[-3,1],[-5,5],[null,1],[-5,1.5],[-3,.5],[-5,1],[0,2],[0,1],[2,2],[2,1],[7,3],[4,1.5],[2,.5],[4,1],[-3,2],[-5,1],[0,5],[null,1]];
+// тихий карусельный вальс (свой, на 3 счёта)
+const CAROUSEL=[[0,1],[4,1],[7,1],[12,2],[11,1],[9,2],[7,1],[5,2],[4,1],[2,3],[2,1],[5,1],[9,1],[11,2],[9,1],[7,2],[5,1],[4,2],[2,1],[0,3],[7,1],[9,1],[11,1],[12,2],[14,1],[16,2],[14,1],[12,2],[9,1],[7,3],[5,1],[4,1],[2,1],[7,2],[5,1],[4,2],[2,1],[0,3],[null,3]];
 const SCARBOROUGH=[[0,2],[0,1],[7,2],[7,1],[2,1.5],[3,.5],[2,1],[0,3],[null,1],[7,1],[10,2],[12,1],[10,2],[7,1],[9,1],[5,1],[7,1],[7,3],[null,1],
  [12,2],[12,1],[12,2],[10,1],[7,2],[7,1],[5,1],[3,1],[2,1],[0,2],[null,1],[0,1],[7,2],[5,1],[3,1.5],[2,.5],[0,1],[-2,1],[0,3],[null,2]];
 const GREENSLEEVES=[[0,1],[3,2],[5,1],[7,1.5],[8,.5],[7,1],[5,2],[2,1],[-2,1.5],[0,.5],[2,1],[3,2],[0,1],[0,1.5],[-1,.5],[0,1],[2,2],[-1,1],[-5,2],
@@ -870,6 +872,9 @@ Object.assign(MUSIC,{
   paluba:{root:293.7,scale:MAJ,chords:[[0,7,12]],bar:7,beat:.62,inst:"flute",mel:.032,pad:.02,padCut:520,seq:SKYE},
   c_shturval:{root:261.6,scale:MAJ,chords:[[0,7]],bar:8,beat:.7,inst:"harp",mel:.045,pad:.016,padCut:480,seq:SKYE,drone:true,vol:.9},
   c_kayuta:{root:392,scale:MAJ,chords:[[0,7,12]],bar:7,beat:.66,inst:"box",mel:.035,pad:.02,padCut:480,seq:SKYE},
+  park:{root:349.2,scale:MAJ,chords:[[0,4,7]],bar:5,beat:.46,inst:"box",mel:.035,pad:.018,padCut:550,seq:CAROUSEL},
+  c_karusel:{root:392,scale:MAJ,chords:[[0,4,7]],bar:5,beat:.5,inst:"box",mel:.035,pad:.02,padCut:550,seq:CAROUSEL},
+  c_koleso:{root:329.6,scale:LYD,chords:[[0,4,7,11],[2,6,9,14],[-5,0,4,7],[0,4,7,11]],bar:6.5,beat:.9,inst:"harp",mel:.035,pad:.03,rest:.35,padCut:750},
   // Кукольный Театр — игрушечный вальс на шкатулке, мягко и по-детски
   teatr:{root:392,scale:MAJ,chords:[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],bar:2.6,beat:.43,inst:"box",mel:.035,pad:.02,rest:.2,start:4},
   teatrin:{root:349.2,scale:MAJ,chords:[[0,4,7],[-3,0,4],[5,9,12],[7,11,14]],bar:3,beat:.5,inst:"box",mel:.035,pad:.026,rest:.22,padCut:700},
@@ -993,6 +998,10 @@ function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;
   if(kind==="millin"){const n=brown(4,4),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=140;g.gain.value=.07;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.2;lg.gain.value=.015;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo);
     const gb=actx.createBufferSource();gb.buffer=white(2);gb.loop=true;const bp=actx.createBiquadFilter(),gg=actx.createGain();bp.type="bandpass";bp.frequency.value=4200;bp.Q.value=.7;gg.gain.value=.004;gb.connect(bp).connect(gg).connect(out);gb.start();nodes.push(gb);
     }
+  // парк: тихий ветерок и редкое чириканье воробьёв; в кабинке колеса — ветер повыше
+  if(kind==="park"||kind==="c_karusel"||kind==="c_koleso"){const hi=kind==="c_koleso",n=brown(5,3),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=hi?700:450;g.gain.value=hi?.035:.02;
+    const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.06;lg.gain.value=hi?.02:.012;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo);
+    if(!hi){const chirp=()=>{const t=actx.currentTime+.05,k=2+Math.floor(Math.random()*3);for(let j=0;j<k;j++){const o=actx.createOscillator(),gg=actx.createGain(),tt=t+j*.13,f=2600+Math.random()*700;o.type="sine";o.frequency.setValueAtTime(f,tt);o.frequency.exponentialRampToValueAtTime(f*1.25,tt+.05);gg.gain.setValueAtTime(0,tt);gg.gain.linearRampToValueAtTime(.006,tt+.01);gg.gain.linearRampToValueAtTime(0,tt+.06);o.connect(gg).connect(out);o.start(tt);o.stop(tt+.08)}later(chirp,7000+Math.random()*9000)};later(chirp,3000)}}
   // гавань и корабль: волны, плеск у борта, скрип дерева, далёкий корабельный колокол
   if(kind==="gavan"||kind==="paluba"||kind==="c_shturval"||kind==="c_kayuta"){const inC=kind==="c_kayuta",n=brown(6,3),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=inC?240:480;g.gain.value=inC?.035:.04;
     const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.07;lg.gain.value=inC?.02:.028;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo);
