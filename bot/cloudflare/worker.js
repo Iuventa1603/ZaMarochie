@@ -170,7 +170,6 @@ const taleUrl = (tale) => APP_URL + "?tale=" + encodeURIComponent(tale.title);
 function taleButtons(cat, tale) {
   const i = cat.tales.indexOf(tale);
   const rows = [[{ text: `📖 Открыть «${tale.title}»`, web_app: { url: taleUrl(tale) } }]];
-  if (tale.preview && i >= 0) rows.push([{ text: "🎧 Послушать отрывок здесь", callback_data: "p:" + i }]);
   rows.push([{ text: "💳 Купить на сайте", url: buyUrl(tale) }]);
   rows.push([{ text: "🏰 Погулять по королевству", web_app: { url: APP_URL } }]);
   return { inline_keyboard: rows };
@@ -213,9 +212,8 @@ const CONSENT_TEXT =
   "Пожалуйста, не пиши мне паспортные данные, адреса, телефоны и диагнозы.\n\n" +
   `Нажимая «Согласна», ты даёшь <a href="${DOCS}soglasie.html">согласие на обработку персональных данных</a> и принимаешь <a href="${DOCS}soglashenie.html">пользовательское соглашение</a>. Подробнее — в <a href="${DOCS}politika.html">политике конфиденциальности</a>.\n\n` +
   "Сказки — это поддержка, а не медицинская помощь и не лечение. 16+";
-const consentButtons = {
-  inline_keyboard: [[{ text: "✅ Согласна, продолжить", callback_data: "ok" }], [{ text: "🏰 Просто погулять по королевству", web_app: { url: APP_URL } }]],
-};
+const AGREE = "✅ Согласна, продолжить";
+const consentButtons = { keyboard: [[{ text: AGREE }]], resize_keyboard: true, one_time_keyboard: true };
 
 // ---------- ИИ ----------
 async function askAI(env, history, cat) {
@@ -292,6 +290,11 @@ async function handle(update, env) {
     return;
   }
 
+  if (text === AGREE || text.toLowerCase() === "согласна" || text.toLowerCase() === "согласен") {
+    setConsent(chat);
+    await tg(env, "sendMessage", { chat_id: chat, text: "Спасибо! Теперь расскажи, что тебя сейчас заморачивает, — и я подберу твою сказку.", reply_markup: { remove_keyboard: true } });
+    return;
+  }
   // без согласия текст человека не обрабатываем
   if (!hasConsent(chat)) {
     await tg(env, "sendMessage", { chat_id: chat, text: CONSENT_TEXT, parse_mode: "HTML", disable_web_page_preview: true, reply_markup: consentButtons });
@@ -310,23 +313,36 @@ async function handle(update, env) {
     history.push({ role: "assistant", content: raw });
     await saveHistory(env, chat, history);
     const w = tale && where(cat, tale);
-    const body = esc(answer) + (tale ? `\n\n📖 <b>«${esc(tale.title)}»</b>${w ? ` — живёт здесь: ${esc(w)}` : ""}.\nНажми кнопку ниже — книга откроется сразу, искать ничего не нужно. Или послушай отрывок прямо тут.` : "");
+    const body = esc(answer) + (tale ? `\n\n📖 <b>«${esc(tale.title)}»</b>${w ? ` — живёт здесь: ${esc(w)}` : ""}.\nНиже — отрывок, его можно послушать прямо здесь. А кнопка откроет книгу в королевстве.` : "");
     await tg(env, "sendMessage", {
       chat_id: chat, text: body, parse_mode: "HTML",
       ...(tale ? { reply_markup: taleButtons(cat, tale) } : {}),
     });
+    if (tale) await sendPreview(env, chat, tale);
     return;
   }
 
   // Запасной вариант без ИИ
   const tale = byKeywords(text, cat);
   const reply = tale
-    ? `Кажется, тебе может подойти сказка <b>«${esc(tale.title)}»</b> — ${esc(tale.about)}.\n\nНажми кнопку ниже — книга откроется сразу. Или послушай отрывок прямо тут — почувствуешь, твоя ли она.`
+    ? `Кажется, тебе может подойти сказка <b>«${esc(tale.title)}»</b> — ${esc(tale.about)}.\n\nНиже — отрывок, послушай: почувствуешь, твоя ли она.`
     : "Спасибо, что поделилась. Расскажи чуть подробнее, что именно тебя сейчас заморачивает, — и мы вместе распутаем, какая сказка твоя. А ещё можно заглянуть на полку: на каждой книге написано, с какой заморочкой она помогает.";
   await tg(env, "sendMessage", { chat_id: chat, text: reply, parse_mode: "HTML", reply_markup: tale ? taleButtons(cat, tale) : openButton("Открыть королевство") });
+  if (tale) await sendPreview(env, chat, tale);
 }
 
-// нажатие «Послушать отрывок здесь» — присылаем отрывок аудио прямо в чат
+// отрывок присылаем сразу аудиосообщением — без кнопок, которые требуют отдельной настройки Телеграма
+async function sendPreview(env, chat, tale) {
+  if (!tale || !tale.preview) return;
+  await tg(env, "sendChatAction", { chat_id: chat, action: "upload_voice" });
+  await tg(env, "sendAudio", {
+    chat_id: chat, audio: APP_URL + tale.preview, title: tale.title, performer: "Нина Марченко · Замарочье",
+    caption: `🎧 Отрывок сказки «${esc(tale.title)}» — 3 минуты. Целиком её можно купить на нашем сайте, и она останется с тобой навсегда.`, parse_mode: "HTML",
+    reply_markup: { inline_keyboard: [[{ text: "💳 Купить целиком на сайте", url: buyUrl(tale) }]] },
+  });
+}
+
+// старые кнопки (если у кого-то остались в чате)
 async function handleCallback(q, env) {
   const chat = q.message && q.message.chat && q.message.chat.id;
   await tg(env, "answerCallbackQuery", { callback_query_id: q.id });
