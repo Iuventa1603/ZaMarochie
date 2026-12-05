@@ -884,6 +884,10 @@ Object.assign(MUSIC,{
   rynok:{root:349.2,scale:MAJ,chords:[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],bar:3.4,beat:.38,inst:"box",mel:.032,pad:.022,rest:.22,padCut:800,start:4},
   c_lavka:{root:293.7,scale:MIXO,chords:[[0,4,7],[-2,2,5],[5,9,12],[0,4,7]],bar:4,beat:.46,inst:"harp",mel:.04,pad:.024,rest:.25,padCut:750},
   c_shlyapy:{root:329.6,scale:LYD,chords:[[0,4,7,11],[2,6,9,14],[5,9,12,16],[0,4,7,11]],bar:5.5,beat:.62,inst:"harp",mel:.034,pad:.03,rest:.3,padCut:800},
+  lug:{root:392,scale:MAJ,chords:[[0,4,7],[5,9,12],[-3,0,4],[7,11,14]],bar:4.6,beat:.5,inst:"flute",mel:.03,pad:.026,rest:.3,padCut:900,start:4},
+  c_kletka:{root:293.7,scale:LYD,chords:[[0,4,7,11],[2,6,9,14],[7,11,14],[0,4,7,11]],bar:5,beat:.55,inst:"harp",mel:.04,pad:.026,rest:.28,padCut:850},
+  c_zmey:{root:440,scale:LYD,chords:[[0,4,7,11],[-5,0,4,7],[2,6,9],[0,4,7,11]],bar:5.5,beat:.6,inst:"flute",mel:.028,pad:.028,rest:.35,padCut:950},
+  c_gnezdo:{root:392,scale:MAJ,chords:[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],bar:4,beat:.44,inst:"bell",mel:.024,pad:.022,rest:.25,padCut:800},
   // Кукольный Театр — игрушечный вальс на шкатулке, мягко и по-детски
   teatr:{root:392,scale:MAJ,chords:[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],bar:2.6,beat:.43,inst:"box",mel:.035,pad:.02,rest:.2,start:4},
   teatrin:{root:349.2,scale:MAJ,chords:[[0,4,7],[-3,0,4],[5,9,12],[7,11,14]],bar:3,beat:.5,inst:"box",mel:.035,pad:.026,rest:.22,padCut:700},
@@ -939,7 +943,7 @@ function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;
   const white=sec=>{const b=actx.createBuffer(1,sr*sec,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
   const later=(fn,ms)=>{const id=setTimeout(()=>{if(amb===A)fn()},ms);ivs.push(id)};
   // ветер / воздух
-  if(kind==="tropa"||kind==="c_ryukzak"||kind==="c_ukazatel"||kind==="c_gorn"||kind==="valley"||kind==="garden"||kind==="mill"||kind==="sunny"||kind==="rose"){const n=brown(4,3.5),lp=actx.createBiquadFilter(),wg=actx.createGain();lp.type="lowpass";lp.frequency.value=kind==="garden"?500:700;wg.gain.value=kind==="valley"?.04:kind==="garden"?.05:.06;
+  if(kind==="lug"||kind==="c_kletka"||kind==="c_zmey"||kind==="c_gnezdo"||kind==="tropa"||kind==="c_ryukzak"||kind==="c_ukazatel"||kind==="c_gorn"||kind==="valley"||kind==="garden"||kind==="mill"||kind==="sunny"||kind==="rose"){const n=brown(4,3.5),lp=actx.createBiquadFilter(),wg=actx.createGain();lp.type="lowpass";lp.frequency.value=kind==="garden"?500:700;wg.gain.value=kind==="valley"?.04:kind==="garden"?.05:.06;
     const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.07;lg.gain.value=.02;lfo.connect(lg).connect(wg.gain);n.connect(lp).connect(wg).connect(out);n.start();lfo.start();nodes.push(lfo)}
   // море: мягкие накаты волн
   if(kind==="valley"){const wb=white(3),wave=()=>{const t=actx.currentTime,n=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();n.buffer=wb;n.loop=true;f.type="lowpass";f.frequency.setValueAtTime(300,t);f.frequency.linearRampToValueAtTime(1100,t+2.2);f.frequency.linearRampToValueAtTime(250,t+5.5);
@@ -1027,7 +1031,7 @@ function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;
   if(kind==="grotin"||kind==="c_nisha"){const dly=actx.createDelay(1),fb=actx.createGain(),dg=actx.createGain();dly.delayTime.value=.27;fb.gain.value=.3;dg.gain.value=.45;dly.connect(fb).connect(dly);dly.connect(dg).connect(out);
     const drop=()=>{const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(),f=700+Math.random()*400;o.type="sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.35,t+.08);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.008,t+.015);g.gain.exponentialRampToValueAtTime(.0004,t+.3);o.connect(g);g.connect(out);g.connect(dly);o.start(t);o.stop(t+.35);later(drop,6000+Math.random()*6000)};later(drop,3000)}
   // площадь, дерево и воздушный шар: тихий ветерок
-  if(kind==="tropa"||kind==="c_gorn"||kind==="proshchenie"||kind==="c_derevo"||kind==="balloon"||kind==="balloonin"||kind==="c_flyuger"||kind==="c_karta"){const n=brown(5,3),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=kind==="c_derevo"?900:600;g.gain.value=kind==="c_derevo"?.04:.03;
+  if(kind==="lug"||kind==="c_zmey"||kind==="c_kletka"||kind==="tropa"||kind==="c_gorn"||kind==="proshchenie"||kind==="c_derevo"||kind==="balloon"||kind==="balloonin"||kind==="c_flyuger"||kind==="c_karta"){const n=brown(5,3),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=kind==="c_derevo"?900:600;g.gain.value=kind==="c_derevo"?.04:.03;
     const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.06;lg.gain.value=.018;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
   // голуби: редкое мягкое воркование
   if(kind==="proshchenie"){const coo=()=>{const t=actx.currentTime+.05;[[0,.32],[.42,.55]].forEach(([d,len])=>{const o=actx.createOscillator(),g=actx.createGain(),v=actx.createOscillator(),vg=actx.createGain(),f=380+Math.random()*40;o.type="sine";o.frequency.setValueAtTime(f,t+d);o.frequency.linearRampToValueAtTime(f*.86,t+d+len);v.frequency.value=7;vg.gain.value=9;v.connect(vg).connect(o.frequency);
