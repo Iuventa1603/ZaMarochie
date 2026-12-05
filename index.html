@@ -1184,7 +1184,7 @@ shelves.addEventListener("click",e=>{
   stopAudio();cur=t;
   bookAmb=amb?ambKind:null;bookOpen=true;ambStop();
   $("#buyzone").innerHTML=t.a?`<div class="player"><button class="play" id="pp" aria-label="Слушать отрывок"><svg viewBox="0 0 24 24" id="pi">${PLAY}</svg></button><div class="bar"><i id="pb"></i></div><span class="ptxt" id="pt">отрывок 3:00</span></div><button class="buy" id="buy">Купить эту сказку · 299 ₽</button><button class="alt" id="toSubs">или вся библиотека — от 499 ₽ в месяц</button>`:`<button class="soon" disabled>Слушать — скоро</button>`;
-  if(t.a){aud.src=t.a;$("#pp").addEventListener("click",togglePlay);$("#toSubs").addEventListener("click",()=>{closeBook(true);$("#subs").scrollIntoView({behavior:"smooth"})});$("#buy").addEventListener("click",()=>toast("Оплата 199 ₽ — подключим на следующем шаге"))}
+  if(t.a){aud.src=t.a;$("#pp").addEventListener("click",togglePlay);$("#toSubs").addEventListener("click",()=>{closeBook(true);$("#subs").scrollIntoView({behavior:"smooth"})});$("#buy").addEventListener("click",()=>toast("Оплата 299 ₽ — подключим на следующем шаге"))}
   open.style.setProperty("--bk",t.c);
   try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred("light")}catch(_){}
   const show=()=>{open.classList.remove("hidden");open.setAttribute("aria-hidden","false");
