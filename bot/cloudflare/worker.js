@@ -8,7 +8,7 @@
 //   WEBHOOK_SECRET — секретное слово латиницей и цифрами, не короче 16 символов
 // Привязки (Settings → Bindings):
 //   AI  — Workers AI
-//   MEM — KV namespace (память разговора; без неё бот помнит только последнее сообщение)
+//   MEM — KV namespace (только служебная отметка настройки; переписку бот НЕ сохраняет — держит в оперативной памяти до 30 минут)
 //
 // Подключение: после публикации один раз открыть в браузере
 //   https://<адрес-воркера>/setup?key=<WEBHOOK_SECRET>
@@ -18,7 +18,7 @@ const PICTURE = APP_URL + "poster-v.jpg";
 // Сначала большая модель (лучше понимает русский), при сбое — модель поменьше
 const AI_MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"];
 const HISTORY_LEN = 10;                 // сколько последних реплик помнить
-const HISTORY_TTL = 60 * 60 * 24 * 7;   // память живёт неделю
+const HISTORY_TTL = 30 * 60 * 1000;     // разговор помним 30 минут — только в оперативной памяти, на диск ничего не пишем
 
 const WELCOME =
   "<b>Знакомо, когда голова крутит одно и то же, а распутать никак?</b>\n\n" +
@@ -184,17 +184,34 @@ async function tg(env, method, body) {
 }
 
 // ---------- память разговора ----------
-async function loadHistory(env, chat) {
-  if (!env.MEM) return [];
-  try { return JSON.parse((await env.MEM.get(`h:${chat}`)) || "[]"); } catch { return []; }
+// Режим «ничего не хранит»: переписка живёт только в оперативной памяти воркера,
+// пока идёт разговор, и стирается через 30 минут тишины (или раньше, при перезапуске).
+// В базы, файлы и хранилища ничего не записывается.
+const RAM = new Map(); // chat -> { h: [...], t: время, ok: дал согласие }
+function ramGet(chat) {
+  const now = Date.now();
+  for (const [k, v] of RAM) if (now - v.t > HISTORY_TTL) RAM.delete(k);
+  return RAM.get(chat);
 }
+async function loadHistory(env, chat) { const r = ramGet(chat); return r ? r.h.slice() : []; }
 async function saveHistory(env, chat, history) {
-  if (!env.MEM) return;
-  try { await env.MEM.put(`h:${chat}`, JSON.stringify(history.slice(-HISTORY_LEN)), { expirationTtl: HISTORY_TTL }); } catch (e) { console.log("Память:", e); }
+  const r = ramGet(chat) || { ok: true };
+  RAM.set(chat, { h: history.slice(-HISTORY_LEN), t: Date.now(), ok: r.ok });
 }
-async function clearHistory(env, chat) {
-  if (env.MEM) { try { await env.MEM.delete(`h:${chat}`); } catch {} }
-}
+async function clearHistory(env, chat) { RAM.delete(chat); if (env.MEM) { try { await env.MEM.delete(`h:${chat}`); } catch {} } }
+const hasConsent = (chat) => { const r = ramGet(chat); return !!(r && r.ok); };
+const setConsent = (chat) => { const r = ramGet(chat); RAM.set(chat, { h: r ? r.h : [], t: Date.now(), ok: true }); };
+
+const DOCS = APP_URL + "site/docs/";
+const CONSENT_TEXT =
+  "Прежде чем мы поговорим — одна важная формальность.\n\n" +
+  "Чтобы подобрать сказку, мне нужно прочитать то, что ты напишешь. Я ничего не сохраняю: разговор помню, только пока он идёт, а потом сразу забываю. " +
+  "Пожалуйста, не пиши мне паспортные данные, адреса, телефоны и диагнозы.\n\n" +
+  `Нажимая «Согласна», ты даёшь <a href="${DOCS}soglasie.html">согласие на обработку персональных данных</a> и принимаешь <a href="${DOCS}soglashenie.html">пользовательское соглашение</a>. Подробнее — в <a href="${DOCS}politika.html">политике конфиденциальности</a>.\n\n` +
+  "Сказки — это поддержка, а не медицинская помощь и не лечение. 16+";
+const consentButtons = {
+  inline_keyboard: [[{ text: "✅ Согласна, продолжить", callback_data: "ok" }], [{ text: "🏰 Просто погулять по королевству", web_app: { url: APP_URL } }]],
+};
 
 // ---------- ИИ ----------
 async function askAI(env, history, cat) {
@@ -248,6 +265,17 @@ async function handle(update, env) {
     if (!sent.ok) {
       await tg(env, "sendMessage", { chat_id: chat, text: WELCOME, parse_mode: "HTML", reply_markup: openButton() });
     }
+    await tg(env, "sendMessage", { chat_id: chat, text: CONSENT_TEXT, parse_mode: "HTML", disable_web_page_preview: true, reply_markup: consentButtons });
+    return;
+  }
+  if (text === "/docs" || text === "/privacy") {
+    await tg(env, "sendMessage", { chat_id: chat, parse_mode: "HTML", disable_web_page_preview: true,
+      text: `Документы Замарочья:\n• <a href="${DOCS}politika.html">Политика конфиденциальности</a>\n• <a href="${DOCS}soglasie.html">Согласие на обработку данных</a>\n• <a href="${DOCS}oferta.html">Публичная оферта</a>\n• <a href="${DOCS}soglashenie.html">Пользовательское соглашение</a>` });
+    return;
+  }
+  if (text === "/forget") {
+    await clearHistory(env, chat);
+    await tg(env, "sendMessage", { chat_id: chat, text: "Готово — я всё забыла. Можно начать заново." });
     return;
   }
   if (!text) {
@@ -257,6 +285,12 @@ async function handle(update, env) {
 
   if (CRISIS.some((w) => low.includes(w))) {
     await tg(env, "sendMessage", { chat_id: chat, text: CRISIS_TEXT, parse_mode: "HTML" });
+    return;
+  }
+
+  // без согласия текст человека не обрабатываем
+  if (!hasConsent(chat)) {
+    await tg(env, "sendMessage", { chat_id: chat, text: CONSENT_TEXT, parse_mode: "HTML", disable_web_page_preview: true, reply_markup: consentButtons });
     return;
   }
 
@@ -292,6 +326,11 @@ async function handle(update, env) {
 async function handleCallback(q, env) {
   const chat = q.message && q.message.chat && q.message.chat.id;
   await tg(env, "answerCallbackQuery", { callback_query_id: q.id });
+  if (q.data === "ok" && chat) {
+    setConsent(chat);
+    await tg(env, "sendMessage", { chat_id: chat, text: "Спасибо! Теперь расскажи, что тебя сейчас заморачивает, — и я подберу твою сказку." });
+    return;
+  }
   const m = /^p:(\d+)$/.exec(q.data || "");
   if (!chat || !m) return;
   const cat = await getCatalog();
@@ -317,7 +356,7 @@ export default {
         url: `${url.origin}/hook`, secret_token: env.WEBHOOK_SECRET, allowed_updates: ["message", "callback_query"],
       });
       const ai = env.AI ? "ИИ подключён." : "ИИ НЕ подключён.";
-      const mem = env.MEM ? "Память подключена." : "Память НЕ подключена.";
+      const mem = "Переписка не сохраняется (режим «ничего не хранит»).";
       return new Response(res.ok ? `Готово! Бот подключён. ${ai} ${mem} Открой его в Телеграме и нажми Start.` : "Ошибка: " + JSON.stringify(res),
         { headers: { "content-type": "text/plain; charset=utf-8" } });
     }
