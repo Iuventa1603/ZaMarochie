@@ -787,6 +787,9 @@ addEventListener("resize",()=>{if(scC&&!$("#vScene").classList.contains("hidden"
 const BRAHMS=[[4,.5],[4,.5],[7,2],[4,.5],[4,.5],[7,2],[4,.5],[7,.5],[12,1],[11,1.5],[9,.5],[9,1],[7,1],[2,.5],[4,.5],[5,1],[2,1],[2,.5],[4,.5],[5,2],[2,.5],[5,.5],[11,.5],[9,.5],[7,1],[11,1],[12,2],
  [0,.5],[0,.5],[12,2],[9,.5],[5,.5],[7,2],[4,.5],[0,.5],[5,1],[7,1],[9,1],[7,2],[0,.5],[0,.5],[12,2],[9,.5],[5,.5],[7,2],[4,.5],[0,.5],[5,1],[4,1],[2,1],[0,3]];
 const TWINKLE=[[0,1],[0,1],[7,1],[7,1],[9,1],[9,1],[7,2],[5,1],[5,1],[4,1],[4,1],[2,1],[2,1],[0,2],[7,1],[7,1],[5,1],[5,1],[4,1],[4,1],[2,2],[7,1],[7,1],[5,1],[5,1],[4,1],[4,1],[2,2],[0,1],[0,1],[7,1],[7,1],[9,1],[9,1],[7,2],[5,1],[5,1],[4,1],[4,1],[2,1],[2,1],[0,3]];
+// «Ярмарка в Скарборо» — старинная английская баллада (народная, общественное достояние)
+const SCARBOROUGH=[[0,2],[0,1],[7,2],[7,1],[2,1.5],[3,.5],[2,1],[0,3],[null,1],[7,1],[10,2],[12,1],[10,2],[7,1],[9,1],[5,1],[7,1],[7,3],[null,1],
+ [12,2],[12,1],[12,2],[10,1],[7,2],[7,1],[5,1],[3,1],[2,1],[0,2],[null,1],[0,1],[7,2],[5,1],[3,1.5],[2,.5],[0,1],[-2,1],[0,3],[null,2]];
 const GREENSLEEVES=[[0,1],[3,2],[5,1],[7,1.5],[8,.5],[7,1],[5,2],[2,1],[-2,1.5],[0,.5],[2,1],[3,2],[0,1],[0,1.5],[-1,.5],[0,1],[2,2],[-1,1],[-5,2],
  [0,1],[3,2],[5,1],[7,1.5],[8,.5],[7,1],[5,2],[2,1],[-2,1.5],[0,.5],[2,1],[3,1.5],[2,.5],[0,1],[-1,1.5],[-3,.5],[-1,1],[0,3]];
 const ROMANCE=[[4,1],[5,1],[7,1],[12,3],[11,1],[9,1],[7,1],[5,3],[2,1],[4,1],[5,1],[11,2],[9,1],[7,3],[null,1],
@@ -836,6 +839,12 @@ const MUSIC={
 };
 
 Object.assign(MUSIC,{
+  // Таверна «Добрая Компания» — тёплая народная музыка, как будто в углу тихо играет лютня
+  tavern:{root:293.7,scale:MIXO,chords:[[0,4,7],[-2,2,5],[5,9,12],[0,4,7]],bar:3.6,beat:.36,inst:"harp",mel:.045,pad:.025,rest:.18,start:5},
+  tavernin:{root:293.7,scale:MINP,chords:[[0,7]],bar:7,beat:.55,inst:"harp",mel:.05,pad:.014,padCut:550,seq:SCARBOROUGH,drone:true,vol:.85},
+  c_kotel:{root:261.6,scale:MAJ,chords:[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],bar:5,beat:.6,inst:"box",mel:.035,pad:.028,rest:.3,padCut:600},
+  c_scena:{root:293.7,scale:MINP,chords:[[0,7],[-2,5]],bar:7,beat:.62,inst:"harp",mel:.055,pad:.016,padCut:500,seq:SCARBOROUGH},
+  c_bochka:{root:329.6,scale:MAJ,chords:[[0,4,7],[7,11,14],[5,9,12],[0,4,7]],bar:3.3,beat:.4,inst:"flute",mel:.035,pad:.025,rest:.2,start:4},
   // Мамин Дом — колыбельные
   garden:{root:261.6,scale:MAJ,chords:[[0,7,12]],bar:6,beat:.6,inst:"box",mel:.04,pad:.02,padCut:500,seq:BRAHMS},
   hearth:{root:261.6,scale:MAJ,chords:[[0,7,12]],bar:6,beat:.66,inst:"box",mel:.035,pad:.02,padCut:500,seq:BRAHMS,vol:.9},
@@ -935,8 +944,16 @@ function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;
   if(kind==="millin"){const n=brown(4,4),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=140;g.gain.value=.07;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.2;lg.gain.value=.015;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo);
     const gb=actx.createBufferSource();gb.buffer=white(2);gb.loop=true;const bp=actx.createBiquadFilter(),gg=actx.createGain();bp.type="bandpass";bp.frequency.value=4200;bp.Q.value=.7;gg.gain.value=.004;gb.connect(bp).connect(gg).connect(out);gb.start();nodes.push(gb);
     }
+  // таверна: далёкий тихий гул голосов, без резких звуков
+  if(kind==="tavern"||kind==="tavernin"||kind==="c_bochka"){[[320,.9],[560,1.3]].forEach(([fq,q],j)=>{const n=brown(5,3),bp=actx.createBiquadFilter(),g=actx.createGain();bp.type="bandpass";bp.frequency.value=fq;bp.Q.value=q;
+      const base=kind==="tavernin"?.022:kind==="tavern"?.014:.012;g.gain.value=base;n.connect(bp).connect(g).connect(out);n.start();
+      const sway=()=>{g.gain.setTargetAtTime(base*(.55+Math.random()*.9),actx.currentTime,.9);later(sway,1400+Math.random()*1800)};later(sway,500+j*700)})}
+  // котёл: мягкое ленивое бульканье похлёбки
+  if(kind==="c_kotel"||kind==="tavernin"){const blub=()=>{const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(),f=140+Math.random()*90;o.type="sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.7,t+.12);
+      g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(kind==="c_kotel"?.02:.008,t+.04);g.gain.exponentialRampToValueAtTime(.0005,t+.22);o.connect(g).connect(out);o.start(t);o.stop(t+.25);
+      later(blub,(kind==="c_kotel"?900:2200)+Math.random()*2200)};later(blub,1200)}
   // очаг: потрескивание огня, тиканье часов, тихая музыкальная шкатулка
-  if(kind==="hearth"||kind==="momhearth"){const n=brown(3,2.2),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=220;g.gain.value=kind==="momhearth"?.09:.07;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.13;lg.gain.value=.03;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
+  if(kind==="hearth"||kind==="momhearth"||kind==="tavernin"||kind==="c_kotel"){const n=brown(3,2.2),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=220;g.gain.value=kind==="momhearth"?.09:.07;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.13;lg.gain.value=.03;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
   }catch(_){}}
 function sndBtn(){const b=$("#ssnd");b.textContent=ambOn?"🔊 Звуки":"🔈 Включить звуки";b.setAttribute("aria-pressed",ambOn)}
 $("#ssnd").addEventListener("click",()=>{ambOn=!ambOn;if(ambOn&&scC){const L=LANDS.find(x=>x.id===curLand);ambStart(!$("#vLand").classList.contains("hidden")&&L&&L.hero&&L.hero.sound?L.hero.sound:scC.scene.views[scView].sound)}else{ambStop();sndBtn()}});
