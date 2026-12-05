@@ -778,7 +778,7 @@ function sceneDive(id,goto){const V=scV(),p=goto?(V.links||{})[goto]:V.spots[id]
   if(p&&!reduce){sstage.style.transformOrigin=`${p[0]}% ${p[1]}%`;sstage.style.transform="scale(2.6)";sstage.classList.add("dive");setTimeout(next,900)}else next()}
 sspots.addEventListener("click",e=>{const b=e.target.closest(".sspot");if(!b)return;if(b.dataset.go)sceneDive(null,b.dataset.go);else sceneDive(b.dataset.l)});
 $("#sCorners").addEventListener("click",e=>{const b=e.target.closest(".land");if(!b)return;const V=scV();if(V.spots&&V.spots[b.dataset.l]){swrap.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>sceneDive(b.dataset.l),450)}else showLand(b.dataset.l)});
-$("#scBack").addEventListener("click",()=>{if(scC&&scView!=="main")showScene(scC,"main");else showPlanet()});
+$("#scBack").addEventListener("click",()=>{if(scC&&scView!=="main")showScene(scC,scC.scene.views[scView].backTo||"main");else showPlanet()});
 addEventListener("resize",()=>{if(scC&&!$("#vScene").classList.contains("hidden")){const V=scV();if(!simg.src.includes(V.img)&&!simg.src.includes(V.hi))showScene(scC,scView)}});
 
 
@@ -839,6 +839,12 @@ const MUSIC={
 };
 
 Object.assign(MUSIC,{
+  // Воздушный Шар Перемен — лёгкость, простор, ветер в лентах
+  balloon:{root:329.6,scale:LYD,chords:[[0,4,7,11],[2,6,9,14],[-5,0,4,7],[0,4,7,11]],bar:4.2,beat:.42,inst:"harp",mel:.04,pad:.026,rest:.25,start:4},
+  balloonin:{root:329.6,scale:LYD,chords:[[0,4,7,11],[2,6,9],[5,9,12],[0,4,7]],bar:5,beat:.55,inst:"flute",mel:.032,pad:.03,rest:.3,padCut:800},
+  c_karta:{root:293.7,scale:MIXO,chords:[[0,4,7],[-2,2,5],[5,9,12],[0,4,7]],bar:3.4,beat:.5,inst:"box",mel:.032,pad:.024,rest:.25},
+  c_chemodan:{root:261.6,scale:MAJ,chords:[[0,4,7],[-3,0,4],[5,9,12],[7,11,14]],bar:5,beat:.62,inst:"harp",mel:.038,pad:.028,rest:.3,padCut:650},
+  c_flyuger:{root:349.2,scale:LYD,chords:[[0,4,7,11],[2,6,9],[0,4,7]],bar:4.5,beat:.5,inst:"flute",mel:.03,pad:.024,rest:.3},
   // Мамин Дом — Росток на Полке: очень тихо, светло, с надеждой, без колыбельных
   c_rostok:{root:293.7,scale:LYD,chords:[[0,4,7,11],[2,6,9,14],[-3,0,4,7],[0,4,7,11]],bar:7,beat:1.05,inst:"soft",mel:.03,pad:.032,rest:.4,padCut:700},
   // Площадь Прощения — тихо, тепло, без суеты: арфа, мягкие аккорды, голуби и ветерок
@@ -951,8 +957,8 @@ function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;
   if(kind==="millin"){const n=brown(4,4),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=140;g.gain.value=.07;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.2;lg.gain.value=.015;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo);
     const gb=actx.createBufferSource();gb.buffer=white(2);gb.loop=true;const bp=actx.createBiquadFilter(),gg=actx.createGain();bp.type="bandpass";bp.frequency.value=4200;bp.Q.value=.7;gg.gain.value=.004;gb.connect(bp).connect(gg).connect(out);gb.start();nodes.push(gb);
     }
-  // площадь и дерево: тихий ветерок в листве
-  if(kind==="proshchenie"||kind==="c_derevo"){const n=brown(5,3),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=kind==="c_derevo"?900:600;g.gain.value=kind==="c_derevo"?.04:.03;
+  // площадь, дерево и воздушный шар: тихий ветерок
+  if(kind==="proshchenie"||kind==="c_derevo"||kind==="balloon"||kind==="balloonin"||kind==="c_flyuger"||kind==="c_karta"){const n=brown(5,3),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=kind==="c_derevo"?900:600;g.gain.value=kind==="c_derevo"?.04:.03;
     const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.06;lg.gain.value=.018;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
   // голуби: редкое мягкое воркование
   if(kind==="proshchenie"){const coo=()=>{const t=actx.currentTime+.05;[[0,.32],[.42,.55]].forEach(([d,len])=>{const o=actx.createOscillator(),g=actx.createGain(),v=actx.createOscillator(),vg=actx.createGain(),f=380+Math.random()*40;o.type="sine";o.frequency.setValueAtTime(f,t+d);o.frequency.linearRampToValueAtTime(f*.86,t+d+len);v.frequency.value=7;vg.gain.value=9;v.connect(vg).connect(o.frequency);
