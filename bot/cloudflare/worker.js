@@ -163,11 +163,15 @@ const openButton = (text = "Открыть дверь") => ({
 });
 
 // кнопки под предложенной сказкой: открыть сразу книгу, послушать отрывок прямо здесь, погулять по королевству
+// купить можно только на сайте: в Телеграме цифровые товары разрешено продавать лишь за Stars
+const SITE_URL = "https://sweetly-organic-geranium.tilda.ws/";
+const buyUrl = (tale) => SITE_URL + "?tale=" + encodeURIComponent(tale.title);
 const taleUrl = (tale) => APP_URL + "?tale=" + encodeURIComponent(tale.title);
 function taleButtons(cat, tale) {
   const i = cat.tales.indexOf(tale);
   const rows = [[{ text: `📖 Открыть «${tale.title}»`, web_app: { url: taleUrl(tale) } }]];
   if (tale.preview && i >= 0) rows.push([{ text: "🎧 Послушать отрывок здесь", callback_data: "p:" + i }]);
+  rows.push([{ text: "💳 Купить на сайте", url: buyUrl(tale) }]);
   rows.push([{ text: "🏰 Погулять по королевству", web_app: { url: APP_URL } }]);
   return { inline_keyboard: rows };
 }
@@ -339,8 +343,8 @@ async function handleCallback(q, env) {
   await tg(env, "sendChatAction", { chat_id: chat, action: "upload_voice" });
   const sent = await tg(env, "sendAudio", {
     chat_id: chat, audio: APP_URL + tale.preview, title: tale.title, performer: "Нина Марченко · Замарочье",
-    caption: `🎧 Отрывок сказки «${esc(tale.title)}». Целиком она ждёт тебя в королевстве.`, parse_mode: "HTML",
-    reply_markup: { inline_keyboard: [[{ text: `📖 Открыть «${tale.title}» целиком`, web_app: { url: taleUrl(tale) } }]] },
+    caption: `🎧 Отрывок сказки «${esc(tale.title)}» — 3 минуты. Целиком её можно купить на нашем сайте, и она останется с тобой навсегда.`, parse_mode: "HTML",
+    reply_markup: { inline_keyboard: [[{ text: `📖 Открыть «${tale.title}»`, web_app: { url: taleUrl(tale) } }], [{ text: "💳 Купить целиком на сайте", url: buyUrl(tale) }]] },
   });
   if (!sent.ok) await tg(env, "sendMessage", { chat_id: chat, text: "Не получилось прислать отрывок — открой сказку кнопкой выше, там он тоже есть." });
 }

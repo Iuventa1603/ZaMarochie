@@ -552,6 +552,10 @@ const catalogReady=fetch("catalog.json",{cache:"no-cache"}).then(r=>r.json()).th
 }).catch(e=>{console.log("Каталог не загрузился",e)});
 const $=s=>document.querySelector(s);
 const tg=window.Telegram&&window.Telegram.WebApp;
+/* в Телеграме покупка идёт на сайте (правила Телеграма: цифровые товары внутри бота — только за Stars) */
+const SITE="https://sweetly-organic-geranium.tilda.ws/";
+const inTG=!!(tg&&tg.initData);
+function goSite(q){const u=SITE+(q?"?"+q:"");try{tg.openLink(u)}catch(_){location.href=u}}
 if(tg){try{tg.ready();tg.expand()}catch(e){}}
 const intro=$("#intro"),stage=$("#stage"),vid=$("#vid"),lib=$("#library"),open=$("#open");
 
@@ -1184,7 +1188,7 @@ shelves.addEventListener("click",e=>{
   stopAudio();cur=t;
   bookAmb=amb?ambKind:null;bookOpen=true;ambStop();
   $("#buyzone").innerHTML=t.a?`<div class="player"><button class="play" id="pp" aria-label="Слушать отрывок"><svg viewBox="0 0 24 24" id="pi">${PLAY}</svg></button><div class="bar"><i id="pb"></i></div><span class="ptxt" id="pt">отрывок 3:00</span></div><button class="buy" id="buy">Купить эту сказку · 299 ₽</button><button class="alt" id="toSubs">или вся библиотека — от 500 ₽ в месяц</button>`:`<button class="soon" disabled>Слушать — скоро</button>`;
-  if(t.a){aud.src=t.a;$("#pp").addEventListener("click",togglePlay);$("#toSubs").addEventListener("click",()=>{closeBook(true);$("#subs").scrollIntoView({behavior:"smooth"})});$("#buy").addEventListener("click",()=>toast("Оплата 299 ₽ — подключим на следующем шаге"))}
+  if(t.a){aud.src=t.a;$("#pp").addEventListener("click",togglePlay);$("#toSubs").addEventListener("click",()=>{closeBook(true);$("#subs").scrollIntoView({behavior:"smooth"})});$("#buy").addEventListener("click",()=>inTG?goSite("tale="+encodeURIComponent(t.t)):toast("Оплата 299 ₽ — подключим на следующем шаге"));if(inTG)$("#buy").textContent="Купить на сайте · 299 ₽"}
   open.style.setProperty("--bk",t.c);
   try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred("light")}catch(_){}
   const show=()=>{open.classList.remove("hidden");open.setAttribute("aria-hidden","false");
@@ -1228,10 +1232,10 @@ const PL=[{n:"Месяц",m:1,p:999},{n:"3 месяца",m:3,p:1999,bd:"−33%"}
 let pick=3;const rub=n=>n.toLocaleString("ru-RU")+" ₽";
 function renderPlans(){
   $("#plans").innerHTML=PL.map((x,i)=>`<button class="plan" data-k="${i}" aria-pressed="${i===pick}">${x.bd?`<span class="bd">${x.bd}</span>`:""}<b>${x.n}</b><span class="pr">${rub(x.p)}</span><span class="pm">${x.m>1?rub(Math.round(x.p/x.m))+" в месяц":"в месяц"}</span></button>`).join("");
-  $("#subBuy").innerHTML="Открыть всё · <span style=\"white-space:nowrap\">"+rub(PL[pick].p)+"</span>";
+  $("#subBuy").innerHTML=(inTG?"Оформить на сайте · ":"Открыть всё · ")+"<span style=\"white-space:nowrap\">"+rub(PL[pick].p)+"</span>";
 }
 $("#plans").addEventListener("click",e=>{const b=e.target.closest(".plan");if(!b)return;pick=+b.dataset.k;renderPlans()});
-$("#subBuy").addEventListener("click",()=>toast("Оплата подписки «"+PL[pick].n+"» — подключим на следующем шаге"));
+$("#subBuy").addEventListener("click",()=>inTG?goSite("plan="+PL[pick].m):toast("Оплата подписки «"+PL[pick].n+"» — подключим на следующем шаге"));
 renderPlans();
 
 /* день и ночь */
