@@ -295,9 +295,9 @@ footer{margin-top:auto;padding-top:46px;font-size:13px;line-height:1.6;color:var
 .page.r{border-radius:0 8px 8px 0;background:linear-gradient(90deg,#e3d2b6,#f7ecd8 15%)}
 .art{width:100%;aspect-ratio:1;max-width:300px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.55),transparent 55%),var(--c);box-shadow:inset 0 -12px 30px rgba(0,0,0,.2)}
 .art i{font-style:normal;font-family:Bonche,Georgia,serif;font-size:clamp(34px,5vw,60px);color:var(--t)}
-.cover{position:absolute;inset:0 0 0 50%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.6,0,.25,1) .15s;border-radius:0 8px 8px 0;background:var(--c);color:var(--t);display:grid;place-items:center;text-align:center;padding:24px;font-family:Bonche,Georgia,serif;font-size:clamp(22px,3vw,32px);line-height:1.2;overflow-wrap:break-word;hyphens:auto;backface-visibility:hidden;box-shadow:inset 8px 0 14px -8px rgba(0,0,0,.4)}
+.cover{position:absolute;inset:0 0 0 50%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.6,0,.25,1) .15s;border-radius:0 8px 8px 0;background:var(--c);color:var(--t);display:grid;place-items:center;text-align:center;padding:24px;font-family:Bonche,Georgia,serif;font-size:clamp(22px,3vw,32px);line-height:1.2;overflow-wrap:normal;word-break:keep-all;hyphens:none;-webkit-hyphens:none;backface-visibility:hidden;box-shadow:inset 8px 0 14px -8px rgba(0,0,0,.4)}
 #open.on .cover{transform:rotateY(-180deg)}
-.page h2{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(25px,3vw,32px);line-height:1.15;overflow-wrap:break-word;hyphens:auto;margin:0 0 14px;color:var(--plum)}
+.page h2{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(25px,3vw,32px);line-height:1.15;overflow-wrap:normal;word-break:keep-all;hyphens:none;-webkit-hyphens:none;margin:0 0 14px;color:var(--plum)}
 .tag{display:inline-block;padding:4px 12px;border-radius:20px;background:var(--pink);color:#3a2433;font-size:15px;margin-bottom:12px}
 .page p{margin:0 0 12px;font-size:17px}
 .meta{font-size:15px;color:#6d5a52}
@@ -345,7 +345,7 @@ footer{margin-top:auto;padding-top:46px;font-size:13px;line-height:1.6;color:var
 .shelves .book{transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .35s,opacity .55s,filter .55s}
 .shelves.dim .book{opacity:.15;filter:blur(1.5px)}
 .book.out{visibility:hidden}
-.fly{position:fixed;left:0;top:0;z-index:6;transform-origin:0 0;border-radius:3px 9px 9px 3px;background:var(--c);color:var(--t);display:grid;place-items:center;text-align:center;padding:14%;font-family:Bonche,Georgia,serif;line-height:1.2;overflow-wrap:break-word;hyphens:auto;pointer-events:none;
+.fly{position:fixed;left:0;top:0;z-index:6;transform-origin:0 0;border-radius:3px 9px 9px 3px;background:var(--c);color:var(--t);display:grid;place-items:center;text-align:center;padding:14%;font-family:Bonche,Georgia,serif;line-height:1.2;overflow-wrap:normal;word-break:keep-all;hyphens:none;-webkit-hyphens:none;pointer-events:none;
  box-shadow:inset 10px 0 16px -8px rgba(0,0,0,.45),0 30px 60px -18px rgba(0,0,0,.75)}
 .fly::before{content:"";position:absolute;inset:7%;border:1.5px solid currentColor;opacity:.45;border-radius:2px 6px 6px 2px}
 .fly::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 62%);background-size:250% 100%;animation:gleam 1.1s ease .45s both}
@@ -994,7 +994,8 @@ addEventListener("resize",()=>{const p=innerWidth<620;if(p!==lastPer){lastPer=p;
 let opener=null,busy=false;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function target(){const W=innerWidth,H=innerHeight,w=Math.min(W*.58,250),h=w*1.42;return{x:(W-w)/2,y:(H-h)/2,w,h}}
-function makeFly(t,e){const f=document.createElement("div");f.className="fly";f.style.cssText=`--c:${t.c};--t:${t.x};width:${e.w}px;height:${e.h}px;font-size:${Math.round(e.w/9.5)}px`;f.textContent=t.t;document.body.appendChild(f);return f}
+function fitText(el,min){el.style.fontSize="";let fs=parseFloat(getComputedStyle(el).fontSize),k=0;while(el.scrollWidth>el.clientWidth+1&&fs>(min||11)&&k++<40){fs-=1;el.style.fontSize=fs+"px"}}
+function makeFly(t,e){const f=document.createElement("div");f.className="fly";f.style.cssText=`--c:${t.c};--t:${t.x};width:${e.w}px;height:${e.h}px;font-size:${Math.round(e.w/9.5)}px`;f.textContent=t.t;document.body.appendChild(f);{let fs=Math.round(e.w/9.5),k=0;while(f.scrollWidth>f.clientWidth+1&&fs>9&&k++<40){fs--;f.style.fontSize=fs+"px"}}return f}
 function fromRect(r,e,lift){return `perspective(1400px) translate(${r.left}px,${r.top-(lift||0)}px) scale(${r.width/e.w},${r.height/e.h}) rotateY(-62deg)`}
 function toCenter(e){return `perspective(1400px) translate(${e.x}px,${e.y}px) scale(1) rotateY(0deg)`}
 shelves.addEventListener("click",e=>{
@@ -1011,7 +1012,7 @@ shelves.addEventListener("click",e=>{
   open.style.setProperty("--bk",t.c);
   try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred("light")}catch(_){}
   const show=()=>{open.classList.remove("hidden");open.setAttribute("aria-hidden","false");
-    requestAnimationFrame(()=>requestAnimationFrame(()=>open.classList.add("on")));$("#close").focus();
+    fitText($("#cover"),14);fitText($("#bt"),16);requestAnimationFrame(()=>requestAnimationFrame(()=>open.classList.add("on")));$("#close").focus();
     try{if(tg&&tg.BackButton){tg.BackButton.show()}}catch(_){} busy=false};
   shelves.classList.add("dim");
   if(reduce||!Element.prototype.animate){show();return}
