@@ -1,0 +1,152 @@
+<!-- Замарочье · блок для Тильды (HTML-блок T123): как это работает, почему работает, авторы, вопросы, бережная пометка -->
+<style>
+@font-face{font-family:"ZBonche";src:url("https://iuventa1603.github.io/ZaMarochie/bonche.woff") format("woff");font-display:swap}
+@font-face{font-family:"ZKalissa";src:url("https://iuventa1603.github.io/ZaMarochie/kalissa.woff") format("woff");font-display:swap}
+.zm{--bg:#2c4649;--bg2:#38585d;--cr:#f6dcb0;--sand:#e8bf8e;--fg:#f3e7d3;--fg2:#cdbfa8;--gold:#e9c46a;--plum:#775c78;
+  background:radial-gradient(1200px 600px at 50% -10%,#41666b 0%,var(--bg) 55%,#243a3d 100%);color:var(--fg);font-family:ZBonche,Georgia,serif;
+  padding:72px 20px 80px;line-height:1.55;font-size:18px;-webkit-font-smoothing:antialiased}
+.zm *{box-sizing:border-box}
+.zm .in{max-width:1080px;margin:0 auto}
+.zm h2{font-family:ZKalissa,ZBonche,Georgia,serif;font-weight:400;color:var(--cr);font-size:clamp(30px,4.4vw,46px);line-height:1.15;text-align:center;margin:0 0 14px}
+.zm .lead{text-align:center;color:var(--fg2);max-width:720px;margin:0 auto 40px;font-size:19px}
+.zm section+section{margin-top:96px}
+.zm .orn{display:block;width:120px;height:14px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--gold),transparent);mask:radial-gradient(circle at 50% 50%,#000 2px,transparent 3px) center/100% 100%,linear-gradient(#000,#000) center/100% 1px no-repeat;-webkit-mask:linear-gradient(#000,#000) center/100% 1px no-repeat;opacity:.8}
+/* шаги */
+.zm .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.zm .step{background:rgba(255,240,215,.06);border:1px solid rgba(233,196,106,.28);border-radius:22px;padding:28px 24px;text-align:center}
+.zm .step i{display:flex;align-items:center;justify-content:center;width:62px;height:62px;margin:0 auto 14px;border-radius:50%;font-style:normal;font-size:28px;background:radial-gradient(circle at 35% 30%,#fff3d0,#e9c46a 60%,#b98b3a);color:#3a2410;box-shadow:0 0 24px rgba(233,196,106,.35)}
+.zm .step b{display:block;color:var(--cr);font-weight:400;font-size:22px;margin-bottom:6px}
+.zm .step p{margin:0;color:var(--fg2);font-size:17px}
+/* почему работает */
+.zm .why{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.zm .why div{padding:22px 24px;border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(233,196,106,.08),transparent)}
+.zm .why b{display:block;color:var(--cr);font-weight:400;font-size:21px;margin-bottom:4px}
+.zm .why p{margin:0;color:var(--fg2);font-size:17px}
+/* авторы */
+.zm .duo{text-align:center;max-width:780px;margin:0 auto 44px;font-size:19px}
+.zm .duo em{color:var(--cr);font-style:normal}
+.zm .authors{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.zm .au{background:rgba(255,240,215,.07);border:1px solid rgba(233,196,106,.3);border-radius:28px;padding:32px 28px 26px;text-align:center}
+.zm .ph{width:180px;height:180px;margin:0 auto 18px;border-radius:50%;padding:5px;background:conic-gradient(from 200deg,#b98b3a,#fff0c0,#e9c46a,#b98b3a);box-shadow:0 0 40px rgba(233,196,106,.25)}
+.zm .ph img,.zm .ph span{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid var(--bg)}
+.zm .ph span{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 30%,#6f8f92,#38585d);font-family:ZKalissa,Georgia,serif;font-size:64px;color:var(--cr)}
+.zm .au h3{font-family:ZKalissa,ZBonche,Georgia,serif;font-weight:400;color:var(--cr);font-size:28px;margin:0 0 4px}
+.zm .au .role{color:var(--gold);font-size:16px;letter-spacing:.03em;margin-bottom:16px}
+.zm .au .tag{font-size:20px;color:var(--cr);margin:0 0 14px}
+.zm .au p{text-align:left;color:var(--fg);font-size:17px;margin:0 0 12px}
+.zm .au .part{text-align:left;font-size:16px;color:var(--fg2);border-top:1px dashed rgba(233,196,106,.35);padding-top:12px;margin-top:6px}
+.zm .au .part b{color:var(--cr);font-weight:400}
+.zm details.edu{margin-top:16px;text-align:left}
+.zm details.edu summary{list-style:none;cursor:pointer;display:inline-block;padding:10px 20px;border-radius:999px;border:1px solid var(--gold);color:var(--cr);font-size:16px;transition:background .3s}
+.zm details.edu summary::-webkit-details-marker{display:none}
+.zm details.edu summary:hover{background:rgba(233,196,106,.15)}
+.zm details.edu[open] summary{background:rgba(233,196,106,.18)}
+.zm details.edu .eb{margin-top:14px;font-size:15px;color:var(--fg2)}
+.zm details.edu ul{margin:0;padding-left:18px}.zm details.edu li{margin:4px 0}
+.zm .promise{text-align:center;margin:40px auto 0;max-width:640px;font-size:21px;color:var(--cr)}
+/* вопросы */
+.zm .faq{max-width:820px;margin:0 auto}
+.zm .faq details{border-bottom:1px solid rgba(233,196,106,.25);padding:16px 4px}
+.zm .faq summary{list-style:none;cursor:pointer;color:var(--cr);font-size:20px;display:flex;justify-content:space-between;gap:16px}
+.zm .faq summary::-webkit-details-marker{display:none}
+.zm .faq summary:after{content:"+";color:var(--gold);font-size:26px;line-height:1;transition:transform .3s}
+.zm .faq details[open] summary:after{transform:rotate(45deg)}
+.zm .faq p{margin:10px 0 0;color:var(--fg2);font-size:17px}
+/* бережно */
+.zm .care{max-width:820px;margin:0 auto;padding:26px 28px;border-radius:22px;background:rgba(119,92,120,.25);border:1px solid rgba(212,163,192,.4);font-size:17px;color:var(--fg)}
+.zm .care b{color:var(--cr);font-weight:400;font-size:20px;display:block;margin-bottom:6px}
+.zm .care a{color:var(--cr)}
+@media (max-width:760px){.zm{padding:56px 16px 64px;font-size:17px}.zm .steps,.zm .why,.zm .authors{grid-template-columns:1fr}.zm section+section{margin-top:72px}.zm .ph{width:150px;height:150px}}
+</style>
+
+<div class="zm"><div class="in">
+
+  <section id="kak">
+    <h2>Как это работает</h2>
+    <p class="lead">Никакой подготовки и «правильного» настроя. Только ты, наушники и полчаса тишины.</p>
+    <div class="steps">
+      <div class="step"><i>✦</i><b>Найди свою заморочку</b><p>Выбери место в королевстве — бессонница, тревога, обида, усталость — или просто напиши боту, что тебя беспокоит. Он подберёт сказку сам.</p></div>
+      <div class="step"><i>☾</i><b>Закрой глаза и слушай</b><p>Голос ведёт тебя в мир, где ты ещё не была. По дороге ты сама решаешь, как поступить, — и история становится твоей.</p></div>
+      <div class="step"><i>❀</i><b>Почувствуй, как отпускает</b><p>Тело расслабляется, мысли перестают крутиться по кругу, а внутри тихонько встаёт на место то, что давно мешало.</p></div>
+    </div>
+  </section>
+
+  <section id="pochemu">
+    <h2>Почему сказка помогает</h2>
+    <p class="lead">Когда тебе плохо, уговоры «не переживай» не работают. А история — работает. И вот почему.</p>
+    <div class="why">
+      <div><b>Воображение сильнее логики</b><p>Можно сто раз сказать себе «успокойся» — и не успокоиться. А можно оказаться в сказке, где тревога становится маленькой и смешной. Воображение дотягивается туда, куда не дотягиваются слова.</p></div>
+      <div><b>Расслабление открывает дверь</b><p>Сказка мягко погружает тело в покой. В этом состоянии новые мысли и чувства принимаются легче — без сопротивления и внутреннего «да, но…».</p></div>
+      <div><b>Ты выбираешь сама</b><p>В наших сказках есть момент выбора: героиня решает, как поступить, — и ты вместе с ней. Решение, которое ты нашла сама, остаётся с тобой надолго.</p></div>
+      <div><b>За каждой сказкой — метод</b><p>Это не просто красивые истории. В них спрятаны приёмы психотерапии и гипноза, которые врачи используют на приёме, — только в форме, которую хочется слушать.</p></div>
+    </div>
+  </section>
+
+  <section id="avtory">
+    <span class="orn"></span>
+    <h2>Кто пишет эти сказки</h2>
+    <p class="duo">Нас двое — и у каждой сказки две половинки. <em>Нина</em> знает, что должно произойти внутри человека, чтобы стало легче. <em>Дарья</em> знает, как рассказать это так, чтобы хотелось слушать до конца. Мы сделали Замарочье, потому что в трудную минуту не всегда есть силы идти к специалисту, звонить подруге или читать умные книги. А включить сказку, закрыть глаза и на полчаса оказаться там, где тебя понимают, — можно всегда.</p>
+
+    <div class="authors">
+      <div class="au">
+        <div class="ph"><img src="https://static.tildacdn.com/tila3430-3037-4134-b665-343536633062/author.jpg" alt="Нина Марченко" loading="lazy"></div>
+        <h3>Нина Марченко</h3>
+        <div class="role">врач-психотерапевт · психиатр · гипнотерапевт</div>
+        <p class="tag">«Я лечу историями»</p>
+        <p>Больше пятнадцати лет я сижу напротив людей, которым тяжело: тревога не даёт уснуть, обида не отпускает годами, сил нет даже на любимое. И я много раз видела, как одна правильная история, рассказанная в нужный момент, делает то, что не удаётся долгим уговорам.</p>
+        <p>Моя мечта — чтобы такая помощь была у каждого. Не только в кабинете врача, а в любой момент: ночью, когда не спится, в дороге, после тяжёлого разговора. Чтобы человек мог нажать «слушать» — и почувствовать, что он не один и что выход есть.</p>
+        <div class="part"><b>В сказках:</b> придумываю, как именно сказка будет помогать, вплетаю в неё приёмы психотерапии и гипноза и сама её озвучиваю.</div>
+        <details class="edu"><summary>Образование и опыт</summary><div class="eb">
+          <ul>
+            <li>В профессии с 2010 года</li>
+            <li>Самарский государственный медицинский университет (2003–2009)</li>
+            <li>Интернатура по психиатрии, Ульяновский государственный университет (2010–2011)</li>
+            <li>«Гипнотерапия», Институт клинического гипноза, Москва (2011–2012)</li>
+            <li>«Психотерапия», Институт им. Бехтерева, Санкт-Петербург (2012–2013)</li>
+            <li>Université Paris VI, диплом AFHYP (2012–2014)</li>
+            <li>Психиатрия, НИИ им. Сербского (2016)</li>
+            <li>Психотерапия, Институт им. Карвасарского (2018)</li>
+          </ul>
+          <p style="margin-top:10px;font-size:14px">Полный список дипломов и сертификатов скоро появится здесь.</p>
+        </div></details>
+      </div>
+
+      <div class="au">
+        <div class="ph"><span>Д</span></div>
+        <h3>Дарья Фигурнова</h3>
+        <div class="role">психолог · журналист</div>
+        <p class="tag">«Я рассказываю так, чтобы хотелось слушать»</p>
+        <p>Я давно поняла: самые важные вещи люди слышат не тогда, когда им объясняют, а когда им рассказывают. Журналистика научила меня находить слова, которые цепляют, а психология — понимать, что на самом деле болит у человека за его словами.</p>
+        <p>В Замарочье я хочу, чтобы каждая сказка была такой, которую ждёшь вечером, как любимую книгу в детстве. Чтобы помощь не ощущалась лечением — а ощущалась чудом, в которое снова можно поверить.</p>
+        <div class="part"><b>В сказках:</b> строю сюжет и миры, придумываю героев, их характеры и разговоры — чтобы в каждую историю хотелось войти.</div>
+        <details class="edu"><summary>Образование и опыт</summary><div class="eb">
+          <p style="margin:0">Скоро здесь появится список образования и опыта Дарьи.</p>
+        </div></details>
+      </div>
+    </div>
+    <p class="promise">Каждая сказка проходит через две руки: врача — чтобы помогала, и рассказчика — чтобы трогала.</p>
+  </section>
+
+  <section id="voprosy">
+    <h2>Частые вопросы</h2>
+    <p class="lead">Если чего-то здесь нет — напиши нам, ответим.</p>
+    <div class="faq">
+      <details><summary>Что такое сказка-медитация?</summary><p>Это аудиосказка для взрослых на 20–40 минут. Ты слушаешь её с закрытыми глазами, расслабляешься и вместе с героиней проходишь историю, в которой твоя заморочка постепенно распутывается. Это не лекция и не совет — это путешествие.</p></details>
+      <details><summary>Чем это отличается от обычной медитации?</summary><p>В обычной медитации нужно «ни о чём не думать», и у многих не получается. Здесь думать не нужно — нужно просто идти за историей. Сюжет сам удерживает внимание, а внутри него работают приёмы психотерапии.</p></details>
+      <details><summary>Можно ли слушать перед сном? А если я засну?</summary><p>Можно. Многие сказки для этого и созданы. Если заснёшь на середине — ничего страшного: расслабление уже сделало своё дело. Захочется — дослушаешь в другой раз.</p></details>
+      <details><summary>Сколько раз нужно слушать?</summary><p>Иногда хватает одного раза. Чаще эффект становится сильнее, если возвращаться к своей сказке несколько вечеров подряд — каждый раз замечаешь в ней что-то новое.</p></details>
+      <details><summary>Можно ли детям?</summary><p>Наши сказки написаны для взрослых. Но в разделе для родителей есть истории, которые помогают маме и папе лучше понимать ребёнка.</p></details>
+      <details><summary>Можно ли за рулём или на работе?</summary><p>Нет. Сказки погружают в расслабление, поэтому слушай их только там, где можно спокойно закрыть глаза.</p></details>
+      <details><summary>Как купить и что я получу?</summary><p>Можно купить одну сказку — она останется у тебя навсегда. А можно взять подписку на месяц, 3, 6 месяцев или год — тогда открыты все сказки королевства и каждая новая. Оплата разовая, без автосписаний: за 3 дня до конца срока мы напомним.</p></details>
+      <details><summary>Сказка заменит психотерапевта?</summary><p>Нет — и мы честно об этом говорим. Сказка — это поддержка, тёплые руки в трудную минуту. Если тебе тяжело долго или очень сильно, обязательно обратись к врачу. Сказка может быть рядом с лечением, но не вместо него.</p></details>
+    </div>
+  </section>
+
+  <section id="berezhno">
+    <div class="care">
+      <b>Если тебе сейчас очень тяжело</b>
+      Сказки помогают успокоиться и переждать трудную минуту, но они не заменяют живую помощь. Если ты думаешь о том, чтобы причинить себе вред, или чувствуешь, что не справляешься, — позвони прямо сейчас по номеру <a href="tel:112">112</a>, скажи близкому человеку, что тебе плохо, или обратись к врачу. Ты не обязана справляться с этим одна.
+    </div>
+  </section>
+
+</div></div>
