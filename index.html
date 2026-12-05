@@ -394,6 +394,18 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
  .hint{font-size:15px;bottom:84px}
 }
 @media(prefers-reduced-motion:reduce){.handle{animation:none}.book,.cover{transition:none}}
+
+/* компактная шапка и карта целиком на экране (телефон, Телеграм, сайт) */
+#vPlanet .welcome{font-size:clamp(24px,6.4vw,38px);line-height:1.08;margin:clamp(6px,1.6vh,14px) 0 2px;text-align:center}
+#vPlanet .psub{font-size:clamp(15px,3.8vw,19px);margin:0 0 clamp(8px,1.4vh,12px);text-align:center;opacity:.9}
+.kwrap{--mw:min(100vw,calc((100svh - var(--khead,150px)) / 1.5))}
+.kwrap.wide{--mw:min(96vw,calc((100svh - var(--khead,150px)) * 16 / 9))}
+#vPlanet .ksearch{margin:16px 0 12px}
+#vPlanet .phint{text-align:center}
+@media (max-width:520px){#library .top>b{display:none}#library .top{justify-content:flex-end;flex-wrap:nowrap}}
+/* кнопка звука — всегда на виду */
+.gsnd{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:80;width:46px;height:46px;border-radius:50%;border:1px solid rgba(246,220,176,.45);background:rgba(28,26,51,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff6e6;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.gsnd.off{opacity:.8}
 </style>
 <link rel="preload" as="image" href="map/sketch-tall.jpg" media="(max-width: 899px)"><link rel="preload" as="image" href="map/kingdom-1024.webp" media="(max-width: 899px)"><link rel="preload" as="image" href="map/sketch-wide.jpg" media="(min-width: 900px)"><link rel="preload" as="image" href="map/kingdom-wide-1600.webp" media="(min-width: 900px)">
 </head>
@@ -410,6 +422,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
   <button class="corner" id="skip">Сразу к сказкам</button>
 </section>
 
+<button class="gsnd" id="gsnd" type="button" aria-label="Выключить звук" aria-pressed="false">🔊</button>
 <section id="library" class="scene hidden" aria-hidden="true">
   <div class="daybg"></div>
   <canvas id="dust"></canvas>
@@ -420,13 +433,8 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
       <button class="ghost" id="again">Пролететь ещё раз</button>
     </div>
     <div class="view" id="vPlanet">
-      <h1 class="welcome">Добро пожаловать в&nbsp;королевство <span class="zname">Замарочье</span></h1>
-      <p class="psub">волшебное королевство, где решаются все заморочки</p>
-      <form class="ksearch" id="ksearch" autocomplete="off">
-        <input id="kq" type="search" enterkeyhint="search" placeholder="Что тебя тревожит? Например: не могу уснуть" aria-label="Что тебя тревожит?">
-        <button type="submit">Найти</button>
-      </form>
-      <div class="kfound hidden" id="kfound"></div>
+      <h1 class="welcome">Королевство <span class="zname">Замарочье</span></h1>
+      <p class="psub">куда отправимся сегодня?</p>
       <div class="kwrap scroll" id="kwrap">
       <div class="kmap" id="kmap" aria-label="Карта королевства Замарочье">
         <div class="kworld" id="kworld">
@@ -440,6 +448,11 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
         <div class="khint">Приблизь — и появятся названия мест</div><div class="kctl"><button id="kin" aria-label="Приблизить">+</button><button id="kout" aria-label="Отдалить">−</button><button id="kfit" aria-label="Показать всё королевство">⤢</button></div>
       </div>
       <p class="phint">Приближай карту пальцами, двигай её и касайся мест. Замок наверху — Королевская библиотека.</p>
+      <form class="ksearch" id="ksearch" autocomplete="off">
+        <input id="kq" type="search" enterkeyhint="search" placeholder="Что тебя тревожит? Например: не могу уснуть" aria-label="Что тебя тревожит?">
+        <button type="submit">Найти</button>
+      </form>
+      <div class="kfound hidden" id="kfound"></div>
       <p class="lead">Здесь у&nbsp;каждой заморочки есть своё место. Бессонница живёт в&nbsp;Башне Сладкого Сна, старые обиды несут на&nbsp;Мельницу «Всё Перемелется», а&nbsp;тех, кто устал быть сильной, ждёт Долина Отдыха. Найди место, где живёт то, что тревожит тебя сейчас, и&nbsp;загляни в&nbsp;его уголки: в&nbsp;каждом на&nbsp;полке ждёт сказка, которая распутает этот узелок, пока ты слушаешь.</p>
       <h2 class="zone ztitle">Или выбери из списка</h2>
       <h3 class="zone">В стенах королевства</h3>
@@ -539,7 +552,7 @@ let gone=false;
 function play(){
   if(intro.classList.contains("playing"))return;
   intro.classList.add("playing");stage.classList.add("playing");
-  vid.currentTime=0;vid.muted=false;
+  vid.currentTime=0;vid.muted=!ambOn;
   vid.play().catch(()=>{vid.muted=true;vid.play().catch(toShelf)});
 }
 const shine=$("#shine");
@@ -553,7 +566,7 @@ function toShelf(fast){
   const q=fast===true;sparkle();
   intro.classList.add("leaving");
   requestAnimationFrame(()=>shine.classList.add("on"));
-  tids.push(setTimeout(()=>{lib.classList.add("enter");lib.classList.remove("hidden");lib.setAttribute("aria-hidden","false");startDust()},q?450:1150));
+  tids.push(setTimeout(()=>{lib.classList.add("enter");lib.classList.remove("hidden");lib.scrollTop=0;requestAnimationFrame(setKHead);lib.setAttribute("aria-hidden","false");startDust()},q?450:1150));
   tids.push(setTimeout(()=>{intro.classList.add("hidden");shine.classList.remove("on")},q?900:1900));
   tids.push(setTimeout(()=>{try{vid.pause()}catch(e){};shine.innerHTML=""},q?2300:3300));
   tids.push(setTimeout(()=>lib.classList.remove("enter"),q?3200:4300));
@@ -591,6 +604,9 @@ function pickCountry(e){const b=e.target.closest(".land");if(b)showCountry(b.dat
 for(const z of ["#zIn","#zGate","#zOut"])$(z).addEventListener("click",pickCountry);
 
 
+function setKHead(){try{const w=document.getElementById("kwrap");if(!w||!w.offsetParent)return;const lr=lib.getBoundingClientRect(),wr=w.getBoundingClientRect();const top=wr.top-lr.top+lib.scrollTop;document.documentElement.style.setProperty("--khead",Math.round(top+12)+"px")}catch(_){}}
+addEventListener("resize",()=>setTimeout(setKHead,50));
+try{document.fonts&&document.fonts.ready.then(()=>setTimeout(setKHead,30))}catch(_){}
 /* ---------- карта королевства: приближение, перетаскивание, касание мест, поиск ---------- */
 const kwrap=$("#kwrap"),kmap=$("#kmap"),kworld=$("#kworld"),kimg=$("#kimg"),khot=$("#khot"),klbls=$("#klbls");
 let ks=1,kx=0,ky=0,kfitS=1,kanim=null,KW=1000,KH=1500,kwide=false;
@@ -682,9 +698,9 @@ function klayout(){klayRAF=0;if(!kwrap.classList.contains("near")){klayS=0;retur
 function klayLater(){if(Math.abs(ks-klayS)>.0001&&!klayRAF)klayRAF=requestAnimationFrame(()=>setTimeout(klayout,60))}
 /* звук свитка: щелчок печати, шелест бумаги, мягкий стук рулонов и тихий перезвон (синтез, без файлов) */
 let actx=null;
-function audioUnlock(){try{if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A()}if(actx&&actx.state==="suspended")actx.resume()}catch(_){}}
+function audioUnlock(){try{if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A){actx=new A();actx._m=actx.createGain();actx._m.gain.value=ambOn?1:0;actx._m.connect(actx.destination)}}if(actx&&actx.state==="suspended")actx.resume()}catch(_){}}
 addEventListener("pointerdown",audioUnlock,{passive:true});addEventListener("keydown",audioUnlock);
-function ksound(){if(!actx)return;try{actx.resume();const t0=actx.currentTime+.05,sr=actx.sampleRate,out=actx.createGain();out.gain.value=.55;out.connect(actx.destination);
+function ksound(){if(!actx)return;try{actx.resume();const t0=actx.currentTime+.05,sr=actx.sampleRate,out=actx.createGain();out.gain.value=.55;out.connect(actx._m||actx.destination);
   const noise=len=>{const b=actx.createBuffer(1,Math.ceil(sr*len),sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=actx.createBufferSource();n.buffer=b;return n};
   const bell=(fq,t,v=.09,len=1.6)=>{const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=fq;g.gain.setValueAtTime(.0001,t0+t);g.gain.linearRampToValueAtTime(v,t0+t+.02);g.gain.exponentialRampToValueAtTime(.0005,t0+t+len);o.connect(g).connect(out);o.start(t0+t);o.stop(t0+t+len+.1)};
   // печать наливается светом: восходящий перезвон
@@ -888,11 +904,11 @@ Object.assign(MUSIC,{
   c_shkatulka:{root:392,scale:MAJ,chords:[[0,7,12]],bar:6,beat:.6,inst:"soft",mel:.03,pad:.018,padCut:500,seq:TWINKLE},
 });
 /* звуки долины: ветер в траве, птицы, тихие тёплые аккорды (синтез, без файлов) */
-let amb=null,ambOn=true;
+let amb=null,ambOn=true;try{if(localStorage.getItem("zm_mute")==="1")ambOn=false}catch(_){}
 function ambStop(){if(!amb)return;const a=amb;amb=null;try{const t=actx.currentTime;a.out.gain.cancelScheduledValues(t);a.out.gain.setValueAtTime(a.out.gain.value,t);a.out.gain.linearRampToValueAtTime(0,t+1.2);(a.ivs||[]).forEach(clearTimeout);setTimeout(()=>{try{a.nodes.forEach(n=>n.stop&&n.stop())}catch(_){}a.out.disconnect()},1400)}catch(_){}}
 let ambKind=null,bookAmb=null;
 function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;audioUnlock();if(!actx)return;
-  try{const t0=actx.currentTime,sr=actx.sampleRate,out=actx.createGain();out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(.5,t0+2.5);out.connect(actx.destination);
+  try{const t0=actx.currentTime,sr=actx.sampleRate,out=actx.createGain();out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(.5,t0+2.5);out.connect(actx._m||actx.destination);
   const nodes=[],ivs=[],A={out,nodes,ivs,bt:null};amb=A;
   const brown=(sec,amp)=>{const b=actx.createBuffer(1,sr*sec,sr),d=b.getChannelData(0);let last=0;for(let i=0;i<d.length;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*amp}const n=actx.createBufferSource();n.buffer=b;n.loop=true;nodes.push(n);return n};
   const white=sec=>{const b=actx.createBuffer(1,sr*sec,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
@@ -986,10 +1002,17 @@ function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;
   // очаг: потрескивание огня, тиканье часов, тихая музыкальная шкатулка
   if(kind==="hearth"||kind==="momhearth"||kind==="tavernin"||kind==="c_kotel"){const n=brown(3,2.2),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=220;g.gain.value=kind==="momhearth"?.09:.07;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.13;lg.gain.value=.03;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
   }catch(_){}}
-function sndBtn(){const b=$("#ssnd");b.textContent=ambOn?"🔊 Звуки":"🔈 Включить звуки";b.setAttribute("aria-pressed",ambOn)}
-$("#ssnd").addEventListener("click",()=>{ambOn=!ambOn;if(ambOn&&scC){const L=LANDS.find(x=>x.id===curLand);ambStart(!$("#vLand").classList.contains("hidden")&&L&&L.hero&&L.hero.sound?L.hero.sound:scC.scene.views[scView].sound)}else{ambStop();sndBtn()}});
+function sndBtn(){const b=$("#ssnd");if(b){b.textContent=ambOn?"🔊 Звуки":"🔇 Звук выключен";b.setAttribute("aria-pressed",ambOn)}const g=$("#gsnd");if(g){g.textContent=ambOn?"🔊":"🔇";g.classList.toggle("off",!ambOn);g.setAttribute("aria-pressed",!ambOn);g.setAttribute("aria-label",ambOn?"Выключить звук":"Включить звук")}}
+function ambResume(){if(!scC)return;const inLand=!$("#vLand").classList.contains("hidden"),inScene=!$("#vScene").classList.contains("hidden");if(!inLand&&!inScene)return;const L=LANDS.find(x=>x.id===curLand);ambStart(inLand&&L&&L.hero&&L.hero.sound?L.hero.sound:scC.scene.views[scView].sound)}
+function setMute(off){ambOn=!off;try{localStorage.setItem("zm_mute",off?"1":"0")}catch(_){}
+  try{if(actx&&actx._m){const t=actx.currentTime;actx._m.gain.cancelScheduledValues(t);actx._m.gain.setValueAtTime(actx._m.gain.value,t);actx._m.gain.linearRampToValueAtTime(off?0:1,t+.35)}}catch(_){}
+  try{vid.muted=off}catch(_){}
+  if(off){ambStop();sndBtn()}else{audioUnlock();if(actx&&actx._m)actx._m.gain.value=1;if(!amb)ambResume();sndBtn()}}
+$("#ssnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
+$("#gsnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
+sndBtn();
 
-function setView(id){if(id!=="vScene"&&id!=="vLand")ambStop();for(const v of ["vPlanet","vCountry","vScene","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
+function setView(id){if(id==="vPlanet")setTimeout(setKHead,60);if(id!=="vScene"&&id!=="vLand")ambStop();for(const v of ["vPlanet","vCountry","vScene","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
 function showCountry(id){
   const C=COUNTRIES.find(x=>x.id===id);if(!C)return;curCountry=id;curLand=null;
   if(C.scene){showScene(C,"main");return}
