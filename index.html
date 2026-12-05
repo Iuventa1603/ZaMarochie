@@ -859,6 +859,11 @@ const MUSIC={
 };
 
 Object.assign(MUSIC,{
+  // Грот Утешения — тихо и бережно: мягкие протяжные ноты, как будто кто-то сидит рядом
+  grot:{root:261.6,scale:MAJ,chords:[[0,4,7,11],[-3,0,4,7],[5,9,12,16],[7,11,14]],bar:6.5,beat:.9,inst:"harp",mel:.032,pad:.032,rest:.4,padCut:700},
+  grotin:{root:246.9,scale:MAJ,chords:[[0,4,7,11],[5,9,12,16],[-3,0,4,7],[2,5,9]],bar:7.5,beat:1.1,inst:"soft",mel:.03,pad:.034,rest:.45,padCut:650},
+  c_vaza:{root:293.7,scale:LYD,chords:[[0,4,7,11],[2,6,9],[-3,0,4,7],[0,4,7,11]],bar:6,beat:.95,inst:"bell",mel:.024,pad:.03,rest:.4,padCut:700},
+  c_nisha:{root:220,scale:MAJ,chords:[[0,4,7],[5,9,12],[-3,0,4],[7,11,14]],bar:8,beat:1.2,inst:"soft",mel:.026,pad:.036,rest:.5,padCut:600},
   // Кукольный Театр — игрушечный вальс на шкатулке, мягко и по-детски
   teatr:{root:392,scale:MAJ,chords:[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],bar:2.6,beat:.43,inst:"box",mel:.035,pad:.02,rest:.2,start:4},
   teatrin:{root:349.2,scale:MAJ,chords:[[0,4,7],[-3,0,4],[5,9,12],[7,11,14]],bar:3,beat:.5,inst:"box",mel:.035,pad:.026,rest:.22,padCut:700},
@@ -982,6 +987,11 @@ function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;
   if(kind==="millin"){const n=brown(4,4),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=140;g.gain.value=.07;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.2;lg.gain.value=.015;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo);
     const gb=actx.createBufferSource();gb.buffer=white(2);gb.loop=true;const bp=actx.createBiquadFilter(),gg=actx.createGain();bp.type="bandpass";bp.frequency.value=4200;bp.Q.value=.7;gg.gain.value=.004;gb.connect(bp).connect(gg).connect(out);gb.start();nodes.push(gb);
     }
+  // грот снаружи: далёкий мягкий прибой; внутри — редкие тихие капли со свода
+  if(kind==="grot"){const n=brown(6,3),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=420;g.gain.value=.03;
+    const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.08;lg.gain.value=.02;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
+  if(kind==="grotin"||kind==="c_nisha"){const dly=actx.createDelay(1),fb=actx.createGain(),dg=actx.createGain();dly.delayTime.value=.27;fb.gain.value=.3;dg.gain.value=.45;dly.connect(fb).connect(dly);dly.connect(dg).connect(out);
+    const drop=()=>{const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(),f=700+Math.random()*400;o.type="sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.35,t+.08);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.008,t+.015);g.gain.exponentialRampToValueAtTime(.0004,t+.3);o.connect(g);g.connect(out);g.connect(dly);o.start(t);o.stop(t+.35);later(drop,6000+Math.random()*6000)};later(drop,3000)}
   // площадь, дерево и воздушный шар: тихий ветерок
   if(kind==="proshchenie"||kind==="c_derevo"||kind==="balloon"||kind==="balloonin"||kind==="c_flyuger"||kind==="c_karta"){const n=brown(5,3),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=kind==="c_derevo"?900:600;g.gain.value=kind==="c_derevo"?.04:.03;
     const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.06;lg.gain.value=.018;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
