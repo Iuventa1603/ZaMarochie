@@ -10,18 +10,12 @@
 .zh h1{font-family:ZKalissa,ZBonche,Georgia,serif;font-weight:400;font-size:clamp(40px,7vw,78px);line-height:1.05;margin:0 0 18px;color:#fff1cf;text-shadow:0 4px 30px rgba(0,0,0,.45)}
 .zh .in{text-shadow:0 2px 14px rgba(0,0,0,.6)}.zh p{font-size:clamp(18px,2.2vw,22px);line-height:1.5;margin:0 auto 32px;max-width:640px;color:#f3e7d3;text-shadow:0 2px 12px rgba(0,0,0,.5)}
 .zh .bt{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.zh a,.zh button{display:inline-block;font-family:inherit;border:0;cursor:pointer;padding:16px 30px;border-radius:999px;font-size:18px;text-decoration:none;transition:transform .25s,box-shadow .25s}
-.zh .g{background:linear-gradient(180deg,#fff0c4,#e9c46a 60%,#c9973f);color:#3a2410;box-shadow:0 6px 24px rgba(233,196,106,.4)}
+.zh a{display:inline-block;padding:16px 30px;border-radius:999px;font-size:18px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.zh a.g{background:linear-gradient(180deg,#fff0c4,#e9c46a 60%,#c9973f);color:#3a2410;box-shadow:0 6px 24px rgba(233,196,106,.4)}
 .zh a.o{border:1px solid rgba(255,230,180,.7);color:#fff1cf;background:rgba(44,70,73,.35);backdrop-filter:blur(4px)}
-.zh a:hover,.zh button:hover{transform:translateY(-2px)}
+.zh a:hover{transform:translateY(-2px)}
 .zh .sp{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe9b0;box-shadow:0 0 8px 2px rgba(255,220,150,.6);animation:zhs 6s ease-in-out infinite}
 @keyframes zhs{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:1;transform:translateY(-20px)}}
-.zh .who{font-size:16px;color:#e8d9bf;margin:-14px auto 28px;max-width:600px;font-family:Georgia,"PT Serif",serif}
-.zh .pl{margin:22px auto 0;max-width:460px;font-family:Georgia,"PT Serif",serif;font-size:15px;color:#f3e7d3}
-.zh .bar{height:4px;border-radius:4px;background:rgba(255,240,215,.25);margin:10px 0 6px;overflow:hidden}
-.zh .bar i{display:block;height:100%;width:0;background:#e9c46a}
-.zh .tm{font-size:14px;color:#e9c46a;min-height:20px}
-@media (max-width:520px){.zh .bt>*{width:100%}.zh{padding:64px 18px}}
 @media (prefers-reduced-motion:reduce){.zh .sp{animation:none;opacity:.6}}
 </style>
 <div class="zh">
@@ -30,28 +24,10 @@
   <div class="in">
     <div class="k">Сказки-медитации от врача-психотерапевта · 16+</div>
     <h1>Замарочье</h1>
-    <p>Аудиосказки-медитации для взрослых. Когда трудно выдохнуть, мысли ходят по кругу или хочется немного побыть с собой.</p>
-    <div class="who">Сказки пишет и читает врач-психотерапевт Нина Марченко, музыку и звуковой мир создаёт Дарья Фигурнова</div>
+    <p>Волшебное королевство, где распутываются заморочки. Закрой глаза, послушай свою сказку — и через полчаса станет легче.</p>
     <div class="bt">
-      <button class="g" id="zhPlay" type="button" aria-label="Послушать бесплатный отрывок"><span class="ic">▶</span> <span class="lb">Послушать бесплатный отрывок</span></button>
-      <a class="o" href="#rec6562302801">Исследовать королевство</a>
-    </div>
-    <div class="pl" id="zhPl">
-      <div class="nm">«Бюро потерянных выдохов» · когда трудно расслабиться · отрывок 3 минуты</div>
-      <div class="bar"><i id="zhBar"></i></div>
-      <div class="tm" id="zhTm"></div>
+      <a class="g" href="#rec6562302801">Войти в королевство</a>
+      <a class="o" href="#kak">Как это работает</a>
     </div>
   </div>
 </div>
-<script>
-(function(){var b=document.getElementById('zhPlay');if(!b)return;var a=new Audio(),bar=document.getElementById('zhBar'),tm=document.getElementById('zhTm'),lb=b.querySelector('.lb'),ic=b.querySelector('.ic');
-a.preload='none';a.src='https://iuventa1603.github.io/ZaMarochie/preview3.mp3';
-function f(x){x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
-function st(on){ic.textContent=on?'❚❚':'▶';lb.textContent=on?'Пауза':(a.currentTime>0?'Продолжить отрывок':'Послушать бесплатный отрывок');b.setAttribute('aria-label',lb.textContent)}
-b.addEventListener('click',function(){if(a.paused){document.querySelectorAll('audio,video').forEach(function(m){m.pause()});if(window.__zmA&&window.__zmA!==a)window.__zmA.pause();window.__zmA=a;tm.textContent='загружаю…';a.play().then(function(){st(true)}).catch(function(){tm.innerHTML='Не получилось загрузить. Нажми ещё раз.';st(false)})}else{a.pause();st(false)}});
-a.addEventListener('timeupdate',function(){var d=a.duration||180;bar.style.width=(a.currentTime/d*100)+'%';tm.textContent=f(a.currentTime)+' / осталось '+f(d-a.currentTime)});
-a.addEventListener('pause',function(){st(false)});
-a.addEventListener('ended',function(){a.currentTime=0;st(false);tm.innerHTML='Понравилось? Полная сказка — 34 минуты. <a href="#skazki" style="color:#e9c46a;padding:0;font-size:inherit">Все сказки ↓</a>'});
-a.addEventListener('error',function(){tm.textContent='Не получилось загрузить. Нажми ещё раз.';st(false)});
-})();
-</script>
