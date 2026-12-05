@@ -210,10 +210,12 @@ const CONSENT_TEXT =
   "Прежде чем мы поговорим — одна важная формальность.\n\n" +
   "Чтобы подобрать сказку, мне нужно прочитать то, что ты напишешь. Я ничего не сохраняю: разговор помню, только пока он идёт, а потом сразу забываю. " +
   "Пожалуйста, не пиши мне паспортные данные, адреса, телефоны и диагнозы.\n\n" +
-  `Нажимая «Согласна», ты даёшь <a href="${DOCS}soglasie.html">согласие на обработку персональных данных</a> и принимаешь <a href="${DOCS}soglashenie.html">пользовательское соглашение</a>. Подробнее — в <a href="${DOCS}politika.html">политике конфиденциальности</a>.\n\n` +
-  "Сказки — это поддержка, а не медицинская помощь и не лечение. 16+";
+  `Нажимая кнопку «Согласна» или отвечая «согласна», ты даёшь <a href="${DOCS}soglasie.html">согласие на обработку персональных данных</a> и принимаешь <a href="${DOCS}soglashenie.html">пользовательское соглашение</a>. Подробнее — в <a href="${DOCS}politika.html">политике конфиденциальности</a>.\n\n` +
+  "Сказки — это поддержка, а не медицинская помощь и не лечение. 16+\n\n" +
+  "👇 <b>Чтобы продолжить, нажми кнопку «✅ Согласна, продолжить» внизу экрана</b> — или просто напиши в ответ слово <b>согласна</b>.";
 const AGREE = "✅ Согласна, продолжить";
-const consentButtons = { keyboard: [[{ text: AGREE }]], resize_keyboard: true, one_time_keyboard: true };
+const consentButtons = { keyboard: [[{ text: AGREE }]], resize_keyboard: true, is_persistent: true, input_field_placeholder: "Нажми «Согласна» или напиши «согласна»" };
+const AGREE_WORDS = ["согласна", "согласен", "согласна, продолжить", "да", "да, согласна", "да, согласен", "ок", "ok", "согласна!", "согласен!"];
 
 // ---------- ИИ ----------
 async function askAI(env, history, cat) {
@@ -290,7 +292,7 @@ async function handle(update, env) {
     return;
   }
 
-  if (text === AGREE || text.toLowerCase() === "согласна" || text.toLowerCase() === "согласен") {
+  if (text === AGREE || AGREE_WORDS.includes(low.replace(/[.✅]/g, "").trim())) {
     setConsent(chat);
     await tg(env, "sendMessage", { chat_id: chat, text: "Спасибо! Теперь расскажи, что тебя сейчас заморачивает, — и я подберу твою сказку.", reply_markup: { remove_keyboard: true } });
     return;
