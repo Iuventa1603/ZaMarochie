@@ -1,0 +1,56 @@
+<!-- Замарочье · блок для Тильды (HTML-блок T123): Королевская библиотека (цены) -->
+<style>
+@font-face{font-family:"ZBonche";src:url("https://iuventa1603.github.io/ZaMarochie/bonche.woff") format("woff");font-display:swap}
+@font-face{font-family:"ZKalissa";src:url("https://iuventa1603.github.io/ZaMarochie/kalissa.woff") format("woff");font-display:swap}
+.zb{--cr:#f6dcb0;--fg:#f3e7d3;--fg2:#cdbfa8;--gold:#e9c46a;
+  background:radial-gradient(1000px 520px at 50% 0%,#5a4466 0%,transparent 65%),linear-gradient(180deg,#2a2438,#243a3d);
+  color:var(--fg);font-family:ZBonche,Georgia,serif;padding:84px 20px 92px;line-height:1.5;font-size:18px;-webkit-font-smoothing:antialiased}
+.zb *{box-sizing:border-box}
+.zb .in{max-width:1040px;margin:0 auto}
+.zb .crown{display:block;width:56px;height:40px;margin:0 auto 14px;stroke:var(--gold);fill:rgba(233,196,106,.15);stroke-width:1.6;stroke-linejoin:round}
+.zb h2{font-family:ZKalissa,ZBonche,Georgia,serif;font-weight:400;color:var(--cr);font-size:clamp(32px,4.6vw,48px);line-height:1.15;text-align:center;margin:0 0 12px}
+.zb .lead{text-align:center;color:var(--fg2);max-width:660px;margin:0 auto 44px;font-size:18px}
+.zb .one{display:flex;align-items:center;gap:22px;max-width:760px;margin:0 auto 40px;padding:20px 26px;border-radius:22px;background:rgba(255,240,215,.06);border:1px solid rgba(233,196,106,.3)}
+.zb .one .t{flex:1}
+.zb .one b{display:block;font-weight:400;color:var(--cr);font-size:22px}
+.zb .one span{color:var(--fg2);font-size:16px}
+.zb .one .p{font-size:28px;color:var(--gold);white-space:nowrap}
+.zb .sub{text-align:center;color:var(--cr);font-size:20px;margin:0 0 18px}
+.zb .sub:before,.zb .sub:after{content:"";display:inline-block;width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));vertical-align:middle;margin:0 12px}
+.zb .sub:after{background:linear-gradient(90deg,var(--gold),transparent)}
+.zb .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.zb .c{position:relative;text-align:center;padding:24px 16px 20px;border-radius:20px;background:rgba(255,240,215,.05);border:1px solid rgba(233,196,106,.22);display:flex;flex-direction:column}
+.zb .c .nm{color:var(--fg2);font-size:16px;letter-spacing:.04em;text-transform:lowercase}
+.zb .c .pr{font-size:32px;color:var(--cr);margin:6px 0 2px}
+.zb .c .pm{font-size:14px;color:var(--fg2);min-height:21px}
+.zb .c .bd{display:inline-block;margin:12px auto 16px;font-size:13px;color:var(--gold);border:1px solid rgba(233,196,106,.4);border-radius:999px;padding:2px 10px}
+.zb .c .bd.no{visibility:hidden}
+.zb .btn{margin-top:auto;display:block;text-decoration:none;font-size:16px;padding:10px 14px;border-radius:999px;border:1px solid rgba(233,196,106,.55);color:var(--cr);transition:.2s}
+.zb .btn:hover{background:rgba(233,196,106,.12)}
+.zb .c.best{background:linear-gradient(180deg,rgba(233,196,106,.16),rgba(255,240,215,.05));border-color:var(--gold);box-shadow:0 0 34px rgba(233,196,106,.18)}
+.zb .c.best .rib{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;background:var(--gold);color:#2a1d0c;border-radius:999px;padding:3px 12px}
+.zb .c.best .btn{background:linear-gradient(180deg,#f3d68a,#d9a95c);color:#2a1d0c;border-color:transparent}
+.zb .note{text-align:center;color:var(--fg2);font-size:15px;margin:30px auto 0;max-width:620px}
+@media(max-width:860px){.zb .grid{grid-template-columns:1fr 1fr;gap:20px 14px}}
+@media(max-width:520px){.zb{padding:64px 16px 70px}.zb .one{flex-wrap:wrap;gap:10px 16px;padding:18px}.zb .one .btn{width:100%;text-align:center}.zb .c .pr{font-size:27px}}
+</style>
+<div class="zb" id="biblioteka">
+  <div class="in">
+    <svg class="crown" viewBox="0 0 56 40"><path d="M6 32 L4 10 L17 20 L28 4 L39 20 L52 10 L50 32 Z"/><path d="M8 36h40"/></svg>
+    <h2>Королевская библиотека</h2>
+    <p class="lead">Возьми одну сказку, которая откликнулась, — или ключ сразу ко всем сказкам королевства.</p>
+    <div class="one">
+      <div class="t"><b>Одна сказка</b><span>остаётся с тобой навсегда</span></div>
+      <div class="p">299 ₽</div>
+      <a class="btn" href="#rec6562302801">Выбрать сказку</a>
+    </div>
+    <p class="sub">Ключ ко всем сказкам</p>
+    <div class="grid">
+      <div class="c"><div class="nm">месяц</div><div class="pr">999 ₽</div><div class="pm">&nbsp;</div><span class="bd no">—</span><a class="btn" href="#rec6562302801">Взять ключ</a></div>
+      <div class="c"><div class="nm">3 месяца</div><div class="pr">1999 ₽</div><div class="pm">≈ 666 ₽ в месяц</div><span class="bd">выгода 33%</span><a class="btn" href="#rec6562302801">Взять ключ</a></div>
+      <div class="c"><div class="nm">6 месяцев</div><div class="pr">3399 ₽</div><div class="pm">≈ 567 ₽ в месяц</div><span class="bd">выгода 43%</span><a class="btn" href="#rec6562302801">Взять ключ</a></div>
+      <div class="c best"><span class="rib">выгоднее всего</span><div class="nm">год</div><div class="pr">5999 ₽</div><div class="pm">500 ₽ в месяц</div><span class="bd">выгода 50%</span><a class="btn" href="#rec6562302801">Взять ключ</a></div>
+    </div>
+    <p class="note">Оплата один раз, без автосписаний. За 3 дня до конца срока мы напомним.</p>
+  </div>
+</div>

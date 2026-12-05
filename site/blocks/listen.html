@@ -1,0 +1,57 @@
+<!-- Замарочье · блок для Тильды (HTML-блок T123): как слушать сказку -->
+<style>
+@font-face{font-family:"ZBonche";src:url("https://iuventa1603.github.io/ZaMarochie/bonche.woff") format("woff");font-display:swap}
+@font-face{font-family:"ZKalissa";src:url("https://iuventa1603.github.io/ZaMarochie/kalissa.woff") format("woff");font-display:swap}
+.zl{--cr:#f6dcb0;--fg:#f3e7d3;--fg2:#cdbfa8;--gold:#e9c46a;position:relative;overflow:hidden;
+  background:radial-gradient(900px 500px at 80% 0%,#4a3a5c 0%,transparent 60%),radial-gradient(900px 600px at 10% 100%,#2f5357 0%,transparent 60%),linear-gradient(180deg,#1d2b3a,#243a3d);
+  color:var(--fg);font-family:ZBonche,Georgia,serif;padding:84px 20px 92px;line-height:1.55;font-size:18px;-webkit-font-smoothing:antialiased}
+.zl *{box-sizing:border-box}
+.zl .sky{position:absolute;inset:0;pointer-events:none;background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 28% 62%,#fff6 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 47% 12%,#fffa 50%,transparent 51%),radial-gradient(1px 1px at 66% 40%,#fff7 50%,transparent 51%),
+  radial-gradient(2px 2px at 84% 24%,#f6dcb0 50%,transparent 51%),radial-gradient(1px 1px at 92% 70%,#fff6 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 6% 82%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 55% 88%,#fff5 50%,transparent 51%);animation:zlTw 6s ease-in-out infinite alternate}
+@keyframes zlTw{from{opacity:.55}to{opacity:1}}
+.zl .in{position:relative;max-width:1040px;margin:0 auto}
+.zl .moon{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff6dc,#f6dcb0 45%,#d9a95c 100%);box-shadow:0 0 60px rgba(246,220,176,.45),0 0 140px rgba(233,196,106,.2)}
+.zl h2{font-family:ZKalissa,ZBonche,Georgia,serif;font-weight:400;color:var(--cr);font-size:clamp(32px,4.6vw,48px);line-height:1.15;text-align:center;margin:0 0 12px}
+.zl .lead{text-align:center;color:var(--fg2);max-width:640px;margin:0 auto 50px;font-size:19px}
+.zl .path{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:relative}
+.zl .path:before{content:"";position:absolute;left:16%;right:16%;top:44px;border-top:1px dashed rgba(233,196,106,.45)}
+.zl .st{position:relative;text-align:center;padding:0 10px}
+.zl .ic{position:relative;width:88px;height:88px;margin:0 auto 20px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#3d5a5e,#1f3236);border:1px solid rgba(233,196,106,.55);box-shadow:0 0 0 6px rgba(233,196,106,.07),0 0 30px rgba(233,196,106,.18)}
+.zl .ic svg{width:42px;height:42px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.zl .n{position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#2a1d0c;font-size:15px;display:flex;align-items:center;justify-content:center}
+.zl .st b{display:block;font-weight:400;color:var(--cr);font-size:23px;margin-bottom:8px}
+.zl .st p{margin:0 auto;color:var(--fg2);font-size:17px;max-width:290px}
+.zl .care{margin:54px auto 0;max-width:620px;text-align:center;font-size:16px;color:var(--fg2);padding:14px 22px;border-radius:999px;border:1px solid rgba(233,196,106,.25);background:rgba(255,240,215,.04)}
+.zl .care span{color:var(--gold)}
+@media(max-width:760px){.zl{padding:64px 18px 70px}.zl .path{grid-template-columns:1fr;gap:38px}.zl .path:before{display:none}.zl .care{border-radius:20px}}
+</style>
+<div class="zl" id="kak-slushat">
+  <div class="sky"></div>
+  <div class="in">
+    <div class="moon"></div>
+    <h2>Как слушать сказку</h2>
+    <p class="lead">Никакой подготовки и «правильного» настроя. Только ты, тишина и полчаса для себя.</p>
+    <div class="path">
+      <div class="st">
+        <div class="ic"><span class="n">1</span><svg viewBox="0 0 48 48"><path d="M8 30v-6a16 16 0 0 1 32 0v6"/><rect x="6" y="28" width="9" height="13" rx="3"/><rect x="33" y="28" width="9" height="13" rx="3"/></svg></div>
+        <b>Устройся уютно</b>
+        <p>Лёжа или сидя, где тебя никто не потревожит. Лучше в наушниках: так голос и музыка окружают со всех сторон.</p>
+      </div>
+      <div class="st">
+        <div class="ic"><span class="n">2</span><svg viewBox="0 0 48 48"><path d="M8 22c5 6 11 9 16 9s11-3 16-9"/><path d="M13 29l-3 4M24 31v5M35 29l3 4"/></svg></div>
+        <b>Закрой глаза и иди за историей</b>
+        <p>Не нужно стараться «правильно» представлять. Всё нужное сделает твоё воображение — оно умнее, чем кажется.</p>
+      </div>
+      <div class="st">
+        <div class="ic"><span class="n">3</span><svg viewBox="0 0 48 48"><path d="M30 10a14 14 0 1 0 8 25a12 12 0 0 1-8-25z"/><path d="M36 9l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg></div>
+        <b>Побудь в тишине после</b>
+        <p>Когда сказка закончится, не спеши. Пара минут тишины — и то, что открылось внутри, останется с тобой.</p>
+      </div>
+    </div>
+    <p class="care"><span>✦</span> Сказки глубоко расслабляют — не включай их за рулём и там, где нужна внимательность.</p>
+  </div>
+</div>
