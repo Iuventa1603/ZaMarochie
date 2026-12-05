@@ -116,6 +116,6 @@ a.addEventListener('ended',function(){if(cur){cur.classList.remove('on');cur.tex
 document.querySelectorAll('.zb .op').forEach(function(l){l.addEventListener('click',function(e){
  var f=[].slice.call(document.querySelectorAll('iframe')).filter(function(x){return /ZaMarochie/i.test(x.src)})[0];
  if(!f)return; e.preventDefault(); a.pause();
- f.src=l.href; f.scrollIntoView({behavior:'smooth',block:'start'});});});
+ f.src=f.src.split('?')[0]+'?tale='+encodeURIComponent(l.dataset.t); f.scrollIntoView({behavior:'smooth',block:'start'});});});
 })();
 </script>
