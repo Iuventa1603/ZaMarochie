@@ -577,6 +577,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 </div>
 <div id="shine" aria-hidden="true"></div>
 <div class="toast" id="toast"></div>
+<audio id="introVoice" preload="auto"></audio>
 <audio id="aud" preload="none"></audio>
 <script>
 {
@@ -593,6 +594,7 @@ const SITE="https://sweetly-organic-geranium.tilda.ws/";
 const inTG=!!(tg&&tg.initData);
 function goSite(q){const u=SITE+(q?"?"+q:"");try{tg.openLink(u)}catch(_){location.href=u}}
 if(tg){try{tg.ready();tg.expand()}catch(e){}}
+const introVoice=$("#introVoice");
 const intro=$("#intro"),stage=$("#stage"),vid=$("#vid"),lib=$("#library"),open=$("#open");
 
 /* сцена двери «покрывает» экран, фокус — на двери */
@@ -605,6 +607,7 @@ function fit(){
     $("#poster").src=V?"poster-v.jpg":"poster.jpg";
     vid.poster=V?"poster-v.jpg":"poster.jpg";
     vid.src=V?"flight-v.mp4":"flight-720.mp4";
+    introVoice.src=V?"intro-vertical.mp3":"intro-horizontal.mp3";
   }
   let w=W,h=W/r; if(h<H){h=H;w=H*r}
   const fx=V?665/1080:885/1920,fy=V?.45:.5;
@@ -618,8 +621,12 @@ let gone=false;
 function play(){
   if(intro.classList.contains("playing"))return;
   intro.classList.add("playing");stage.classList.add("playing");
-  vid.currentTime=0;vid.muted=!ambOn;
-  vid.play().catch(()=>{vid.muted=true;vid.play().catch(toShelf)});
+  vid.currentTime=0;
+  vid.muted=true;
+  introVoice.currentTime=0;
+  introVoice.muted=!ambOn;
+  introVoice.play().catch(()=>{});
+  vid.play().catch(()=>toShelf(true));
 }
 const shine=$("#shine");
 function sparkle(){
@@ -629,25 +636,27 @@ function sparkle(){
 let tids=[];
 function toShelf(fast){
   if(gone)return;gone=true;
-  const q=fast===true;sparkle();
+  const q=fast===true;
+  if(q){introVoice.pause();vid.pause()}
+  sparkle();
   intro.classList.add("leaving");
   requestAnimationFrame(()=>shine.classList.add("on"));
-  tids.push(setTimeout(()=>{lib.classList.add("enter");lib.classList.remove("hidden");lib.scrollTop=0;lib.setAttribute("aria-hidden","false");startDust()},q?450:1150));
+  tids.push(setTimeout(()=>{lib.classList.add("enter");lib.classList.remove("hidden");lib.scrollTop=0;lib.setAttribute("aria-hidden","false");startDust();if(!q)kintro()},q?450:0));
   tids.push(setTimeout(()=>{intro.classList.add("hidden");shine.classList.remove("on")},q?900:1900));
   tids.push(setTimeout(()=>{try{vid.pause()}catch(e){};shine.innerHTML=""},q?2300:3300));
   tids.push(setTimeout(()=>lib.classList.remove("enter"),q?3200:4300));
 }
 function again(){
-  gone=false;try{kplayed=false;kwrap.classList.add("scroll");kwrap.classList.remove("unroll")}catch(_){}closeBook(true);tids.forEach(clearTimeout);tids=[];
+  introVoice.pause();
+  gone=false;try{kintroSkip();kplayed=false;kwrap.classList.add("scroll");kwrap.classList.remove("unroll")}catch(_){}closeBook(true);tids.forEach(clearTimeout);tids=[];
   shine.classList.remove("on");shine.innerHTML="";lib.classList.remove("enter");
   intro.classList.remove("hidden","playing","leaving");stage.classList.remove("playing");
   lib.classList.add("hidden");lib.setAttribute("aria-hidden","true");
-  vid.pause();vid.currentTime=0;
+  vid.pause();vid.currentTime=0;fit();
 }
 $("#handle").addEventListener("click",play);
 $("#poster").addEventListener("click",play);
 vid.addEventListener("ended",()=>toShelf());
-vid.addEventListener("timeupdate",()=>{if(vid.duration&&vid.currentTime>vid.duration-1.6)toShelf()});
 $("#skip").addEventListener("click",()=>toShelf(true));
 $("#again").addEventListener("click",again);
 
@@ -824,7 +833,13 @@ function kwater(){const cv=$("#kwc"),sk=$("#ksketch");if(!cv||!sk.naturalWidth)r
 let kplayed=false,kintroT=null,kwT=null;
 function kintro(){if(kplayed||lib.classList.contains("hidden"))return;const sk=$("#ksketch");if(!(sk.complete&&sk.naturalWidth&&kimg.complete&&kimg.naturalWidth))return;kplayed=true;
   if(reduce){kintroSkip();return}
-  kwrap.classList.add("unroll");kwT=setTimeout(kwater,5500);kintroT=setTimeout(kintroSkip,15800);ksound()}
+  const narrated=!introVoice.paused&&!introVoice.ended;
+  const scrollRate=narrated&&V&&typeof kwrap.getAnimations==="function"?1.25:1;
+  kwrap.classList.add("unroll");
+  if(scrollRate>1)for(const animation of kwrap.getAnimations({subtree:true}))animation.playbackRate=scrollRate;
+  kwT=setTimeout(kwater,5500/scrollRate);
+  kintroT=setTimeout(kintroSkip,15800/scrollRate);
+  if(!narrated)ksound()}
 function kintroSkip(){kplayed=true;clearTimeout(kintroT);clearTimeout(kwT);cancelAnimationFrame(kwcRAF);{const cv=$("#kwc");if(cv){cv.style.display="none"}}kwrap.classList.remove("scroll","unroll")}
 function kcheck(){if(kplayed||lib.classList.contains("hidden")||$("#vPlanet").classList.contains("hidden"))return;const r=kwrap.getBoundingClientRect(),vh=innerHeight;const vis=Math.min(r.bottom,vh)-Math.max(r.top,0);if(r.height&&vis/Math.min(r.height,vh)>.45)setTimeout(kintro,200)}
 new IntersectionObserver(()=>kcheck(),{threshold:[0,.25,.45,.6,.8]}).observe(kwrap);
@@ -1159,7 +1174,7 @@ function sndBtn(){const b=$("#ssnd");if(b){b.textContent=ambOn?"🔊 Звуки"
 function ambResume(){if(!scC||bookOpen)return;const inLand=!$("#vLand").classList.contains("hidden"),inScene=!$("#vScene").classList.contains("hidden");if(!inLand&&!inScene)return;const L=LANDS.find(x=>x.id===curLand);ambStart(inLand&&L&&L.hero&&L.hero.sound?L.hero.sound:scC.scene.views[scView].sound)}
 function setMute(off){ambOn=!off;try{localStorage.setItem("zm_mute",off?"1":"0")}catch(_){}
   try{if(actx&&actx._m){const t=actx.currentTime;actx._m.gain.cancelScheduledValues(t);actx._m.gain.setValueAtTime(actx._m.gain.value,t);actx._m.gain.linearRampToValueAtTime(off?0:1,t+.35)}}catch(_){}
-  try{vid.muted=off}catch(_){}
+  introVoice.muted=off;
   if(off){ambStop();sndBtn()}else{audioUnlock();if(actx&&actx._m)actx._m.gain.value=1;if(!amb)ambResume();sndBtn()}}
 $("#ssnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
 $("#gsnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
