@@ -39,17 +39,8 @@ button:focus-visible,.book:focus-visible{outline:2px solid var(--cream);outline-
 #intro.playing .hint{opacity:0}
 
 /* ===== Сцена 3: полка ===== */
-#library{overflow-y:auto;background:
- radial-gradient(ellipse 70% 55% at 18% 0%,rgba(246,220,176,.20),transparent 70%),
- radial-gradient(ellipse 60% 50% at 90% 100%,rgba(119,92,120,.35),transparent 70%),var(--teal)}
-#library{--fg:var(--cream);--fg2:#e9ddd0;--fg3:var(--mist);--line:rgba(246,220,176,.35);--panel:rgba(18,30,32,.45);color:var(--fg);transition:opacity 1.6s ease}
-#library.day{--fg:#262848;--fg2:#3a2c26;--fg3:#6d5a52;--line:rgba(38,40,72,.28);--panel:rgba(255,250,240,.5)}
-.daybg{position:fixed;inset:0;opacity:0;transition:opacity 1.4s ease;pointer-events:none;background:
- repeating-linear-gradient(118deg,transparent 0 70px,rgba(255,255,255,.28) 70px 150px,transparent 150px 290px),
- radial-gradient(ellipse 70% 55% at 80% 8%,rgba(255,246,226,.95),transparent 70%),
- radial-gradient(ellipse 60% 40% at 10% 100%,rgba(119,92,120,.18),transparent 70%),
- linear-gradient(#f1e3c9,#e4cfae)}
-#library.day .daybg{opacity:1}
+#library{overflow-y:auto;background:#dfc7a5;--fg:#262848;--fg2:#3a2c26;--fg3:#604d44;--line:rgba(38,40,72,.28);--panel:rgba(255,250,240,.5);color:var(--fg);transition:opacity 1.6s ease,background-color .6s ease}
+#library.day{background:#f1e3c9}
 #dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .wrap{position:relative;max-width:1100px;margin:0 auto;padding:clamp(28px,6vh,64px) max(5vw,16px) 40px;min-height:100%;display:flex;flex-direction:column}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--fg3)}
@@ -137,8 +128,8 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .klbls{position:absolute;inset:0;pointer-events:none}
 .klbl{position:absolute;width:max-content;opacity:0;transition:opacity .35s;transform:translate(-50%,0) scale(var(--inv,1));transform-origin:50% 0;white-space:nowrap;font-family:Bonche,Georgia,serif;font-size:14px;line-height:1.05;text-align:center;color:#fffaf0;padding:3px 9px 4px;border-radius:10px;background:rgba(40,28,60,.62);box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .khint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:max-content;max-width:86%;text-align:center;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(30,22,50,.66);color:#fff6e6;pointer-events:none;transition:opacity .4s;backdrop-filter:blur(4px)}
-.kwrap{--mw:min(100vw,calc(86vh / 1.5));position:relative;width:var(--mw);margin-left:calc(50% - var(--mw) / 2);aspect-ratio:2/3}
-.kwrap.wide{--mw:min(100vw,calc(92vh * 16 / 9));aspect-ratio:16/9}
+.kwrap{--mw:100vw;position:relative;width:var(--mw);margin-left:calc(50% - var(--mw) / 2);aspect-ratio:2/3}
+.kwrap.wide{aspect-ratio:16/9}
 .kmap{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
  -webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 93%,transparent);-webkit-mask-composite:source-in;
  mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 93%,transparent);mask-composite:intersect}
@@ -415,8 +406,6 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 /* компактная шапка и карта целиком на экране (телефон, Телеграм, сайт) */
 #vPlanet .welcome{font-size:clamp(24px,6.4vw,38px);line-height:1.08;margin:clamp(6px,1.6vh,14px) 0 2px;text-align:center}
 #vPlanet .psub{font-size:clamp(15px,3.8vw,19px);margin:0 0 clamp(8px,1.4vh,12px);text-align:center;opacity:.9}
-.kwrap{--mw:min(100vw,calc((100svh - var(--khead,150px)) / 1.5))}
-.kwrap.wide{--mw:min(96vw,calc((100svh - var(--khead,150px)) * 16 / 9))}
 #vPlanet .ksearch{margin:16px 0 12px}
 #vPlanet .phint{text-align:center}
 .top .kingdom-account{display:inline-flex;align-items:center;text-decoration:none;box-sizing:border-box}
@@ -435,14 +424,14 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 .cover,.page.r #bt,.fly{font-family:Bonche,Georgia,serif;font-weight:400;text-wrap:balance;overflow-wrap:anywhere;word-break:normal}.cover,.page.r #bt{font-size:clamp(25px,3.8vw,34px);line-height:1.16}.page.r #bt{color:#382c23;margin:0 0 16px}.page.r #bt::after{content:'';display:block;width:32px;height:1px;margin-top:12px;background:#a59177}
 
 #library .top{margin-inline:calc((100% - 100vw)/2);padding-inline:max(12px,env(safe-area-inset-left));justify-content:flex-end;column-gap:10px;row-gap:8px;flex-wrap:wrap}
-.map-brand{position:relative;display:grid;place-items:center;flex:0 0 100%;min-height:108px;padding:0 clamp(56px,8vw,82px);text-align:center;color:var(--fg)}.map-brand img{position:absolute;left:0;top:50%;transform:translateY(-50%);display:block;width:clamp(48px,5.4vw,68px);height:auto;filter:drop-shadow(0 1px 3px #20160e)}.map-brand span{font:400 clamp(21px,2.35vw,30px)/1.22 Kalissa;-webkit-text-stroke:.18px currentColor}.map-brand span{text-shadow:0 1px 3px #15120f}#library.day .map-brand span{text-shadow:0 1px 2px #fff3dc}
+.map-brand{position:relative;display:grid;place-items:center;flex:0 0 100%;min-height:108px;padding:0 clamp(56px,8vw,82px);text-align:center;color:var(--fg)}.map-brand img{position:absolute;left:0;top:50%;transform:translateY(-50%);display:block;width:clamp(48px,5.4vw,68px);height:auto;filter:drop-shadow(0 1px 3px #20160e)}.map-brand span{font:400 clamp(21px,2.35vw,30px)/1.22 Kalissa;-webkit-text-stroke:.18px currentColor}.map-brand span{text-shadow:0 1px 2px #fff3dc}.brand-mobile-break{display:none}
 #vPlanet .welcome{font-size:clamp(27px,6.8vw,43px)}
 @media (max-width:760px){#library .top{justify-content:center}}
 @media (max-width:420px){#library .top{gap:6px}#library .top .ghost{padding-inline:8px;font-size:14px}}
 @media(max-width:640px){.map-brand{padding:0 10px;gap:7px}.map-brand img{position:static;width:clamp(56px,17vw,72px);transform:none;margin-inline:auto}.map-brand span{font-size:clamp(18px,4.7vw,23px);line-height:1.2;text-wrap:balance}}
 
 .map-brand{min-height:96px;padding-inline:clamp(54px,11vw,108px)}.map-brand img{width:clamp(68px,7vw,87px)}.map-brand span{white-space:nowrap;font-size:clamp(13px,2.4vw,27px)}
-@media(max-width:640px){.map-brand{padding-inline:0}.map-brand img{width:clamp(67px,20vw,86px)}.map-brand span{font-size:clamp(8px,3.55vw,21px);text-wrap:nowrap}}
+@media(max-width:640px){.map-brand{padding-inline:0}.map-brand img{width:clamp(67px,20vw,86px)}.map-brand span{font-size:clamp(14px,4.4vw,25px);text-wrap:nowrap}.brand-mobile-break{display:initial}}
 
  .view .corner-audience,.land .corner-audience{display:grid;gap:4px;padding:12px 16px;border-inline-start:3px solid #deb778;border-radius:4px 12px 12px 4px;background:var(--panel);color:var(--fg)}
  .view .corner-audience{max-width:62ch;margin:12px 0 22px}.corner-audience strong{font:700 19px/1.25 Bonche;letter-spacing:.015em}.corner-audience span{font:400 clamp(19px,2.1vw,23px)/1.4 Bonche;overflow-wrap:break-word}.land .corner-audience{margin-top:5px;padding:8px 10px}.land .corner-audience span{font-size:17px}
@@ -467,11 +456,10 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 
 <button class="gsnd" id="gsnd" type="button" aria-label="Выключить звук" aria-pressed="false">🔊</button>
 <section id="library" class="scene hidden" aria-hidden="true">
-  <div class="daybg"></div>
   <canvas id="dust"></canvas>
   <div class="wrap">
     <div class="top">
-      <div class="map-brand"><img src="https://iuventa1603.github.io/ZaMarochie/zamarochie-logo-final-transparent.png" alt="Логотип ЗаМарочья" width="56" height="56"><span>Авторские сказки-медитации врача-психотерапевта Марченко Н.А.<br>и психолога Фигурновой Д.В.</span></div>
+      <div class="map-brand"><img src="https://iuventa1603.github.io/ZaMarochie/zamarochie-logo-final-transparent.png" alt="Логотип ЗаМарочья" width="56" height="56"><span>Авторские сказки-медитации<br class="brand-mobile-break"> врача-психотерапевта Марченко Н.А.<br>и психолога Фигурновой Д.В.</span></div>
       <button class="ghost mode" id="mode" aria-label="Переключить свет: день или ночь"><svg viewBox="0 0 24 24" id="modeI"></svg><span id="modeT"></span></button>
       <button class="ghost" id="again">Пролететь ещё раз</button>
       <a class="ghost kingdom-account" href="https://zamarochie.ru/my-stories" target="_top">Моё королевство</a>
@@ -636,7 +624,7 @@ function toShelf(fast){
   const q=fast===true;sparkle();
   intro.classList.add("leaving");
   requestAnimationFrame(()=>shine.classList.add("on"));
-  tids.push(setTimeout(()=>{lib.classList.add("enter");lib.classList.remove("hidden");lib.scrollTop=0;requestAnimationFrame(setKHead);lib.setAttribute("aria-hidden","false");startDust()},q?450:1150));
+  tids.push(setTimeout(()=>{lib.classList.add("enter");lib.classList.remove("hidden");lib.scrollTop=0;lib.setAttribute("aria-hidden","false");startDust()},q?450:1150));
   tids.push(setTimeout(()=>{intro.classList.add("hidden");shine.classList.remove("on")},q?900:1900));
   tids.push(setTimeout(()=>{try{vid.pause()}catch(e){};shine.innerHTML=""},q?2300:3300));
   tids.push(setTimeout(()=>lib.classList.remove("enter"),q?3200:4300));
@@ -674,9 +662,6 @@ function pickCountry(e){const b=e.target.closest(".land");if(b)showCountry(b.dat
 for(const z of ["#zIn","#zGate","#zOut"])$(z).addEventListener("click",pickCountry);
 
 
-function setKHead(){try{const w=document.getElementById("kwrap");if(!w||!w.offsetParent)return;const lr=lib.getBoundingClientRect(),wr=w.getBoundingClientRect();const top=wr.top-lr.top+lib.scrollTop;document.documentElement.style.setProperty("--khead",Math.round(top+12)+"px")}catch(_){}}
-addEventListener("resize",()=>setTimeout(setKHead,50));
-try{document.fonts&&document.fonts.ready.then(()=>setTimeout(setKHead,30))}catch(_){}
 /* ---------- карта королевства: приближение, перетаскивание, касание мест, поиск ---------- */
 const kwrap=$("#kwrap"),kmap=$("#kmap"),kworld=$("#kworld"),kimg=$("#kimg"),khot=$("#khot"),klbls=$("#klbls");
 let ks=1,kx=0,ky=0,kfitS=1,kanim=null,KW=1000,KH=1500,kwide=false;
@@ -1172,7 +1157,7 @@ $("#ssnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
 $("#gsnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
 sndBtn();
 
-function setView(id){if(id==="vPlanet")setTimeout(setKHead,60);if(id!=="vScene"&&id!=="vLand")ambStop();for(const v of ["vPlanet","vCountry","vScene","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
+function setView(id){if(id!=="vScene"&&id!=="vLand")ambStop();for(const v of ["vPlanet","vCountry","vScene","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
 function showCountry(id){
   const C=COUNTRIES.find(x=>x.id===id);if(!C)return;curCountry=id;curLand=null;
   if(C.scene){showScene(C,"main");return}
