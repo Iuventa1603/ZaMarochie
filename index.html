@@ -301,6 +301,7 @@ h3.zone{font-size:20px;margin:18px 0 10px}
 .land .cities{font-size:14px;color:var(--fg3);margin-top:2px}
 @media(prefers-reduced-motion:reduce){.planet .band,.planet .clouds,.planet .ring,.planet .tw,.planet .floaty{animation:none}}
 .note{margin:46px 0 0;font-size:14px;color:var(--fg3);text-align:center}
+footer[hidden],#castleWelcome[hidden],.corner-audience[hidden]{display:none}
 footer{margin-top:auto;padding-top:46px;font-size:13px;line-height:1.6;color:var(--fg3);text-align:center}
 
 /* ===== раскрытая книга ===== */
@@ -521,7 +522,9 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
       <h1 class="landh" id="sName"></h1>
       <p class="corner-audience"><strong>Для кого:</strong><span id="sAudience"></span></p>
       <p class="lead" id="sSub"></p>
+      <p class="lead" id="castleWelcome" hidden>Ты в замке ЗаМарочья. Если хочешь узнать о проекте или посмотреть документы, прокрути страницу вниз до раздела «О проекте».</p>
       <div class="lands" id="sCorners"></div>
+      <footer id="castleInfo" hidden><h2>О проекте</h2>ИП Марченко Нина Александровна · ИНН 631815230109 · ОГРНИП 324460000021582 · <b>16+</b><br>Сказки — поддержка, а не медицинская услуга и не замена лечению.<br><a href="site/docs/politika.html" target="_blank" style="color:inherit">Политика конфиденциальности</a> · <a href="site/docs/soglasie.html" target="_blank" style="color:inherit">Согласие на обработку данных</a> · <a href="site/docs/oferta.html" target="_blank" style="color:inherit">Оферта</a> · <a href="site/docs/soglashenie.html" target="_blank" style="color:inherit">Пользовательское соглашение</a></footer>
     </div>
     <div class="view hidden" id="vLand">
       <button class="back" id="toLands">← Назад</button>
@@ -547,7 +550,6 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
       <p class="fine">Без автосписаний: оплачиваешь срок один раз. За 3 дня до конца бот напомнит, и продлить можно в одно касание.</p>
     </section>
     <p class="note">Книги с точкой наверху уже можно послушать. Оплата пока не подключена.</p>
-    <footer>ИП Марченко Нина Александровна · ИНН 631815230109 · ОГРНИП 324460000021582 · <b>16+</b><br>Сказки — поддержка, а не медицинская услуга и не замена лечению.<br><a href="site/docs/politika.html" target="_blank" style="color:inherit">Политика конфиденциальности</a> · <a href="site/docs/soglasie.html" target="_blank" style="color:inherit">Согласие на обработку данных</a> · <a href="site/docs/oferta.html" target="_blank" style="color:inherit">Оферта</a> · <a href="site/docs/soglashenie.html" target="_blank" style="color:inherit">Пользовательское соглашение</a></footer>
   </div>
 </section>
 
@@ -865,7 +867,11 @@ function showScene(C,view){
   sfx.innerHTML=fxHTML(V.fx);
   $("#sName").textContent=VV.title||S.title||C.name;$("#sSub").textContent=VV.about||S.about||C.sub;$("#sAudience").textContent=C.audience||C.sub;
   $("#scBack").textContent=VV.back||"← К карте королевства";
-  if(C.id==="__castle")$("#sCorners").innerHTML="";else renderLands($("#sCorners"));
+  const isCastle=C.id==="__castle";
+  $("#sAudience").parentElement.hidden=isCastle;
+  $("#castleWelcome").hidden=!isCastle;
+  $("#castleInfo").hidden=!isCastle;
+  if(isCastle)$("#sCorners").innerHTML="";else renderLands($("#sCorners"));
   const first=$("#vScene").classList.contains("hidden");
   setView("vScene");swrap.classList.remove("enter","via");void swrap.offsetWidth;
   // подлёт: на компьютере сначала панорама окрестностей, из неё камера ныряет к месту
