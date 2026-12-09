@@ -423,6 +423,16 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 /* кнопка звука — всегда на виду */
 .gsnd{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:80;width:46px;height:46px;border-radius:50%;border:1px solid rgba(246,220,176,.45);background:rgba(28,26,51,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff6e6;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
 .gsnd.off{opacity:.8}
+
+:root{--kingdom-seal:url('https://static.tildacdn.com/tila6661-6530-4139-a364-373037313966/zamarochie-gold-tran.png');--book-gold:#e4bf79;--book-grain:repeating-linear-gradient(110deg,#fff1 0 1px,transparent 1px 5px,#0001 5px 6px,transparent 6px 9px)}
+.shelves .book,.cover{background-image:var(--book-grain),linear-gradient(90deg,#0004,transparent 24%,#fff2 47%,transparent 73%,#0003);outline:3px double var(--book-gold);outline-offset:-5px}
+.shelves .book::before,.cover::before{content:'';position:absolute;left:50%;transform:translateX(-50%);background:var(--kingdom-seal) center/contain no-repeat;pointer-events:none}
+.shelves .book::before{top:8px;width:min(64%,32px);height:auto;aspect-ratio:1;border-radius:0}
+.shelves .book::after{content:'❧';background:none;height:auto;bottom:5px;color:var(--book-gold);font:13px/1 Georgia,serif;text-align:center}
+.shelves .book span{inset:30px 0 20px}
+.cover{padding:clamp(54px,13%,96px) 25px 38px;outline-offset:-11px}
+.cover::before{top:14px;width:clamp(39px,18%,78px);aspect-ratio:1}
+.cover::after{content:'❧';position:absolute;bottom:14px;left:0;right:0;color:var(--book-gold);font:24px/1 Georgia,serif;pointer-events:none}
 </style>
 <link rel="preload" as="image" href="map/sketch-tall.jpg" media="(max-width: 899px)"><link rel="preload" as="image" href="map/kingdom-1024.webp" media="(max-width: 899px)"><link rel="preload" as="image" href="map/sketch-wide.jpg" media="(min-width: 900px)"><link rel="preload" as="image" href="map/kingdom-wide-1600.webp" media="(min-width: 900px)">
 </head>
