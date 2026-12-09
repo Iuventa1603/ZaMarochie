@@ -478,6 +478,11 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
     <div class="view" id="vPlanet">
       <h1 class="welcome" tabindex="-1">Королевство <span class="zname">ЗаМарочье</span></h1>
       <p class="psub">куда отправимся сегодня?</p>
+      <form class="ksearch" id="ksearch" autocomplete="off">
+        <input id="kq" type="search" enterkeyhint="search" placeholder="Что тебя тревожит? Например: не могу уснуть" aria-label="Что тебя тревожит?">
+        <button type="submit">Найти</button>
+      </form>
+      <div class="kfound hidden" id="kfound" aria-live="polite"></div>
       <div class="kwrap scroll" id="kwrap">
       <div class="kmap" id="kmap" aria-label="Карта королевства ЗаМарочье">
         <div class="kworld" id="kworld">
@@ -491,11 +496,6 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
         <div class="khint">Приблизь — и появятся названия мест</div><div class="kctl"><button id="kin" aria-label="Приблизить">+</button><button id="kout" aria-label="Отдалить">−</button><button id="kfit" aria-label="Показать всё королевство">⤢</button></div>
       </div>
       <p class="phint">Приближай карту пальцами, двигай её и касайся мест. Замок наверху — Королевская библиотека.</p>
-      <form class="ksearch" id="ksearch" autocomplete="off">
-        <input id="kq" type="search" enterkeyhint="search" placeholder="Что тебя тревожит? Например: не могу уснуть" aria-label="Что тебя тревожит?">
-        <button type="submit">Найти</button>
-      </form>
-      <div class="kfound hidden" id="kfound"></div>
       <p class="lead">Здесь у&nbsp;каждой заморочки есть своё место. Бессонница живёт в&nbsp;Башне Сладкого Сна, старые обиды несут на&nbsp;Мельницу «Всё Перемелется», а&nbsp;тех, кто устал быть сильной, ждёт Долина Отдыха. Найди место, где живёт то, что тревожит тебя сейчас, и&nbsp;загляни в&nbsp;его уголки: в&nbsp;каждом на&nbsp;полке ждёт сказка, которая распутает этот узелок, пока ты слушаешь.</p>
       <h2 class="zone ztitle">Или выбери из списка</h2>
       <h3 class="zone">В стенах королевства</h3>
@@ -766,7 +766,7 @@ $("#ksearch").addEventListener("submit",e=>{e.preventDefault();const q=$("#kq").
     f.innerHTML=`Нашла: <b>${esc(best.name)}</b><button id="kgo">Посмотреть</button><br>Сказки для этого места ещё пишутся.`+(ti!==null?(alt!==null?` А пока может откликнуться `:` А пока помочь выдохнуть может `)+tl(ti):` Загляни в Королевскую библиотеку — там всё, что уже готово.`)}
   if(ti!==null)$("#kt").onclick=()=>kOpenTale(ti);
   $("#kgo").onclick=()=>showCountry(best.id);
-  kwrap.scrollIntoView({behavior:"smooth",block:"center"});kintroSkip();
+  kintroSkip();
   setTimeout(()=>{const p=kpos(best);kfly(kfitS*(kwide?3.5:2.6),p.x*KW/100,p.y*KH/100,900,()=>{const h=khot.querySelector(`[data-c="${best.id}"]`);if(h){h.classList.remove("lit");void h.getBBox();h.classList.add("lit");setTimeout(()=>h.classList.remove("lit"),4500)}})},350)});
 
 
