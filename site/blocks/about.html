@@ -28,8 +28,10 @@
 .zm .duo p{margin:0 0 14px}
 .zm .authors{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .zm .au{background:rgba(255,240,215,.07);border:1px solid rgba(233,196,106,.3);border-radius:28px;padding:32px 28px 26px;text-align:center}
-.zm .ph{width:180px;height:180px;margin:0 auto 18px;border-radius:50%;padding:5px;background:conic-gradient(from 200deg,#b98b3a,#fff0c0,#e9c46a,#b98b3a);box-shadow:0 0 40px rgba(233,196,106,.25)}
-.zm .ph img,.zm .ph span{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 40%;border:3px solid var(--bg)}
+.zm .portrait-wall{display:grid;place-items:center;margin:0 0 24px;padding:clamp(20px,4vw,36px);border:1px solid #e8c78138;border-radius:4px;background:radial-gradient(ellipse at 50% 12%,#75604a88,transparent 70%),linear-gradient(125deg,#2c2928,#3b3330 55%,#292624);box-shadow:inset 0 0 0 4px #211b1b66,inset 0 14px 36px #16121766}
+.zm .portrait-frame{position:relative;width:min(100%,258px);margin:0;padding:clamp(8px,2vw,14px);border:1px solid #a47737;border-radius:2px;background:linear-gradient(135deg,#9d6c2e,#f5daa0 16%,#b8843d 32%,#ebca81 52%,#91602a 81%,#dbb66a);box-shadow:inset 0 0 0 2px #f4d18c,inset 0 0 0 5px #70451f88,0 13px 22px #100b0b99,3px 4px 5px #100b0b88}
+.zm .portrait-frame::after{content:'';position:absolute;inset:5px;border:1px solid #f4d799b3;pointer-events:none}
+.zm .portrait-frame img{display:block;width:100%;height:auto;aspect-ratio:895/1120;object-fit:contain;outline:1px solid #5b3b20;box-shadow:0 0 0 2px #805526}
 .zm .ph span{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 30%,#6f8f92,#38585d);font-family:ZKalissa,Georgia,serif;font-size:64px;color:var(--cr)}
 .zm .au h3{font-family:ZKalissa,ZBonche,Georgia,serif;font-weight:400;color:var(--cr);font-size:28px;margin:0 0 4px}
 .zm .au .role{color:var(--gold);font-size:16px;letter-spacing:.03em;margin-bottom:16px}
@@ -64,7 +66,7 @@
 .zm .docs a:hover img{transform:scale(1.04)}
 #zmlb{position:fixed;inset:0;z-index:99999;background:rgba(10,14,15,.92);display:none;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:10px;cursor:zoom-out}
 #zmlb.on{display:flex}#zmlb img{max-width:100%;max-height:86vh;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.6)}#zmlb p{color:#f6dcb0;font-family:ZBonche,Georgia,serif;margin:0;text-align:center}
-@media (max-width:760px){.zm{padding:56px 16px 64px;font-size:17px}.zm .steps,.zm .why,.zm .authors{grid-template-columns:1fr}.zm section+section{margin-top:72px}.zm .ph{width:150px;height:150px}}
+@media (max-width:760px){.zm{padding:56px 16px 64px;font-size:17px}.zm .steps,.zm .why,.zm .authors{grid-template-columns:1fr}.zm section+section{margin-top:72px}}
 </style>
 
 <div class="zm"><div class="in">
@@ -102,7 +104,7 @@
 
     <div class="authors">
       <div class="au">
-        <div class="ph"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/nina.jpg" alt="Нина Марченко" loading="lazy"></div>
+        <div class="portrait-wall"><figure class="portrait-frame"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/nina-portrait.jpg" alt="Сказочный портрет: Нина Марченко" width="895" height="1120" loading="lazy"></figure></div>
         <h3>Нина Марченко</h3>
         <div class="role">врач-психотерапевт · психиатр · гипнотерапевт</div>
         <p class="tag">«Сказка — самый короткий путь к себе»</p>
@@ -146,7 +148,7 @@
       </div>
 
       <div class="au">
-        <div class="ph"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/darya.jpg" alt="Дарья Фигурнова" loading="lazy"></div>
+        <div class="portrait-wall"><figure class="portrait-frame"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/darya-portrait.jpg" alt="Сказочный портрет: Дарья Фигурнова" width="895" height="1120" loading="lazy"></figure></div>
         <h3>Дарья Фигурнова</h3>
         <div class="role">психолог · журналист · автор музыки</div>
         <p class="tag">«Я слышу сказку раньше, чем она написана»</p>
