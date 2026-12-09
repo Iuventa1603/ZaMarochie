@@ -28,8 +28,8 @@
 .zm .duo p{margin:0 0 14px}
 .zm .authors{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .zm .au{background:rgba(255,240,215,.07);border:1px solid rgba(233,196,106,.3);border-radius:28px;padding:32px 28px 26px;text-align:center}
-.zm .portrait-wall{position:relative;isolation:isolate;display:grid;place-items:center;margin:0 0 24px;padding:clamp(28px,5vw,45px);border:1px solid #e8dfb522;border-radius:8px;background:radial-gradient(ellipse at 42% 12%,#b1cebf40,transparent 73%),radial-gradient(ellipse at 85% 85%,#a6b0bd38,transparent 70%),color-mix(in srgb,var(--bg2) 85%,#adc1b4);box-shadow:inset 0 0 24px #172f342e}
-.zm .portrait-wall::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 20px 8px at 21px 14px,#e6e9ce39,transparent 84%),radial-gradient(ellipse 8px 20px at 21px 14px,#ddeddf2a,transparent 84%);background-size:42px 44px;mask-image:radial-gradient(ellipse at center,transparent 28%,#000 85%)}
+.zm .portrait-wall{position:relative;isolation:isolate;display:grid;place-items:center;margin:0 0 24px;padding:clamp(28px,5vw,45px);border:1px solid #e8dfb522;border-radius:8px;background:radial-gradient(ellipse at 38% 12%,#a7c7b52b,transparent 70%),repeating-linear-gradient(90deg,#f6ebc905 0 1px,#142d3208 1px 3px),linear-gradient(125deg,#35575a,#2c4649 72%,#274145);box-shadow:inset 0 0 26px #162d3540}
+.zm .portrait-wall::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;--thread:#efca7847;--leaf:transparent 80%,var(--thread) 86% 91%,transparent 98%;background:radial-gradient(12px 29px at 21px 26px,transparent 86%,var(--thread) 90% 94%,transparent 98%),radial-gradient(12px 29px at 43px 31px,transparent 86%,var(--thread) 90% 94%,transparent 98%),radial-gradient(12px 5px at 15px 19px,var(--leaf)),radial-gradient(11px 5px at 49px 40px,var(--leaf)),radial-gradient(8px 4px at 45px 11px,var(--leaf)),radial-gradient(8px 4px at 20px 47px,var(--leaf));background-size:64px 60px;opacity:.62}
 .zm .portrait-frame{position:relative;width:min(100%,274px);margin:0;padding:clamp(14px,2.4vw,19px);border:2px solid #876126;border-radius:7px;background:repeating-linear-gradient(45deg,#70461640 0 1px,transparent 1px 5px),linear-gradient(135deg,#a16e2d,#f9df9c 16%,#c18a3d 32%,#ffe4a8 52%,#966328 81%,#dbb66a);box-shadow:inset 0 0 0 2px #f4d18c,inset 0 0 0 5px #70451f88,inset 0 0 0 7px #f2c56ea8,0 13px 20px #142b30a8,3px 4px 5px #192c2f80}
 .zm .portrait-frame::after{content:'';position:absolute;inset:9px;border:1px solid #ffe7ac99;border-radius:3px;pointer-events:none}
 .zm .portrait-frame img{display:block;width:100%;height:auto;aspect-ratio:895/1120;object-fit:contain;outline:1px solid #5b3b20;box-shadow:0 0 0 2px #805526}
@@ -206,3 +206,13 @@
 </div></div>
 <div id="zmlb"><img alt=""><p></p></div>
 <script>(function(){var lb=document.getElementById("zmlb");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-zmdoc]");if(a){e.preventDefault();lb.querySelector("img").src=a.href;lb.querySelector("p").textContent=a.title;lb.classList.add("on");return}if(e.target.closest&&e.target.closest("#zmlb"))lb.classList.remove("on")});document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("on")})})();</script>
+<style>
+/* Контакты и нижняя строка Тильды продолжают палитру сайта. */
+#rec6564162501,#rec6564182501{background-color:#243a3d!important;color:#f3e7d3}
+#rec6564162501 .t484__uptitle,#rec6564162501 .t484__descr,#rec6564182501 .t345-text{font-family:ZBonche,serif!important;color:#f3e7d3!important}
+#rec6564162501 .t484__title{font-family:ZKalissa,ZBonche,serif!important;color:#f6dcb0!important;font-weight:400}
+#rec6564162501 .t-btnflex,#rec6564162501 .t-btnflex__text{font-family:ZBonche,serif!important;color:#f6dcb0!important}
+#rec6564162501 .t-btnflex{background:#243a3d!important;border:1px solid #d5ad63!important;border-radius:28px}
+#rec6564182501 .t345-wrapper{border-top-color:#e9c46a45!important}
+#rec6564182501 .t-sociallinks__svg path[fill]{fill:#f6dcb0}
+</style>
