@@ -234,6 +234,7 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .sspot b{font-family:Bonche,Georgia,serif;font-weight:400;font-size:15px;color:#fffaf0;padding:4px 11px 5px;border-radius:12px;background:rgba(40,28,60,.66);box-shadow:0 2px 10px rgba(0,0,0,.3);white-space:nowrap;transition:background .3s}
 .sspot:hover b,.sspot:focus-visible b{background:rgba(120,70,40,.85)}
 .sspot.r b{transform:translateX(-34%)}.sspot.l b{transform:translateX(30%)}
+.sspot[data-l="otbolelo"] b{transform:translateX(calc(50% - 12px))}
 .ssnd{position:absolute;right:12px;top:12px;z-index:3;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;color:#fff6e6;background:rgba(30,22,50,.66);backdrop-filter:blur(6px);cursor:pointer}
 .sfx{position:absolute;inset:0;pointer-events:none}
 .sfx .ff{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff6c8;box-shadow:0 0 10px 4px rgba(255,236,150,.7);opacity:0;animation:ff var(--t) ease-in-out var(--d) infinite}
@@ -429,7 +430,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 .shelves .book::before,.cover::before{content:'';position:absolute;left:50%;right:auto;transform:translateX(-50%);background:var(--kingdom-seal) center/contain no-repeat;pointer-events:none}
 .shelves .book::before{top:12px;width:min(60%,28px);height:auto;aspect-ratio:1}.shelves .book::after{height:1px;left:24%;right:24%;bottom:12px;background:currentColor;opacity:.34}
 .shelves .book span,.shelves .book.later span{display:block;align-content:center;inset:43px 3px 21px;font:400 clamp(18px,1.9vw,22px)/1.13 Bonche,Georgia,serif;letter-spacing:0;padding:0;overflow-wrap:anywhere;-webkit-text-stroke:.2px currentColor}
-.shelves .book.later{opacity:.9}.shelves .book .sn{top:auto;bottom:2px}.cover{padding:58px 25px 32px}.cover::before{top:15px;width:clamp(36px,16%,60px);aspect-ratio:1}
+.shelves .book.later{opacity:.9}.shelves .book.later::after{content:none}.shelves .book .sn{top:auto;bottom:2px}.cover{padding:58px 25px 32px}.cover::before{top:15px;width:clamp(36px,16%,60px);aspect-ratio:1}
 .cover,.page.r #bt,.fly{font-family:Bonche,Georgia,serif;font-weight:400;text-wrap:balance;overflow-wrap:anywhere;word-break:normal}.cover,.page.r #bt{font-size:clamp(25px,3.8vw,34px);line-height:1.16}.page.r #bt{color:#382c23;margin:0 0 16px}.page.r #bt::after{content:'';display:block;width:32px;height:1px;margin-top:12px;background:#a59177}
 
 #library .top{margin-inline:calc((100% - 100vw)/2);padding-inline:max(12px,env(safe-area-inset-left));justify-content:flex-end;column-gap:10px;row-gap:8px;flex-wrap:wrap}
