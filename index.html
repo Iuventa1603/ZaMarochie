@@ -69,6 +69,9 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .land .mini em{font-style:normal;font-size:13px;color:var(--fg3);align-self:center}
 .land .cnt{margin-top:auto;padding-top:10px;align-self:flex-end;font-size:13px;color:var(--fg3);white-space:nowrap}
 #library.enter .land{animation:rise .9s cubic-bezier(.2,.9,.25,1.12) backwards;animation-delay:calc(var(--k) * 60ms + .6s)}
+.map-return[hidden],.back[hidden]{display:none}
+#library .map-return{position:sticky;top:max(8px,env(safe-area-inset-top));z-index:5;align-self:flex-start;margin:12px 0 0;background:#f0dfc0;color:#503124;border-color:#967346;box-shadow:0 2px 6px #24170c33}
+#library.day .map-return{background:#28494d;color:#f6dcb0;border-color:#a88b62}
 .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:clamp(18px,4vh,36px);padding:6px 16px 6px 12px;border:1px solid var(--line);border-radius:30px;background:transparent;color:var(--fg);font-size:15px}
 .landh{font-family:Bonche,Georgia,serif}
 .zam{margin:-4px 0 clamp(26px,5vh,40px);font-size:15px;color:var(--fg3)}
@@ -472,8 +475,9 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
       <button class="ghost" id="again">Пролететь ещё раз</button>
       <a class="ghost kingdom-account" href="https://zamarochie.ru/my-stories" target="_top">Моё королевство</a>
     </div>
+    <button class="back map-return" id="mapReturn" type="button" hidden>↶ Вернуться в королевство</button>
     <div class="view" id="vPlanet">
-      <h1 class="welcome">Королевство <span class="zname">ЗаМарочье</span></h1>
+      <h1 class="welcome" tabindex="-1">Королевство <span class="zname">ЗаМарочье</span></h1>
       <p class="psub">куда отправимся сегодня?</p>
       <div class="kwrap scroll" id="kwrap">
       <div class="kmap" id="kmap" aria-label="Карта королевства ЗаМарочье">
@@ -503,7 +507,6 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
       <div class="lands" id="zOut"></div>
     </div>
     <div class="view hidden" id="vCountry">
-      <button class="back" id="toPlanet">← К карте королевства</button>
       <h1 class="landh" id="cName"></h1>
       <p class="corner-audience"><strong>Для кого:</strong><span id="cAudience"></span></p>
       <p class="lead" id="cSub"></p>
@@ -874,6 +877,7 @@ function showScene(C,view){
     Object.entries(V.links||{}).map(([to,[x,y,t]])=>`<button class="sspot go${cls(x)}" data-go="${esc(to)}" style="left:${x}%;top:${y}%"><i></i><b>${esc(t)} →</b></button>`).join("");
   sfx.innerHTML=fxHTML(V.fx);
   $("#sName").textContent=VV.title||S.title||C.name;$("#sSub").textContent=VV.about||S.about||C.sub;$("#sAudience").textContent=C.audience||C.sub;
+  $("#scBack").hidden=scView==="main";
   $("#scBack").textContent=VV.back||"← К карте королевства";
   const isCastle=C.id==="__castle";
   $("#sAudience").parentElement.hidden=isCastle;
@@ -1180,7 +1184,7 @@ $("#ssnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
 $("#gsnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
 sndBtn();
 
-function setView(id){if(id!=="vScene"&&id!=="vLand")ambStop();for(const v of ["vPlanet","vCountry","vScene","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
+function setView(id){$("#mapReturn").hidden=id==="vPlanet";if(id!=="vScene"&&id!=="vLand")ambStop();for(const v of ["vPlanet","vCountry","vScene","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
 function showCountry(id){
   const C=COUNTRIES.find(x=>x.id===id);if(!C)return;curCountry=id;curLand=null;
   if(C.scene){showScene(C,"main");return}
@@ -1189,7 +1193,13 @@ function showCountry(id){
   try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
 }
 function showPlanet(){curCountry=null;curLand=null;setView("vPlanet");try{if(tg&&tg.BackButton&&open.classList.contains("hidden"))tg.BackButton.hide()}catch(_){}}
-$("#toPlanet").addEventListener("click",showPlanet);
+$("#mapReturn").addEventListener("click",()=>{
+  showPlanet();
+  lib.scrollTo({top:0,behavior:"instant"});
+  cancelAnimationFrame(kanim);
+  kfit();
+  $("#vPlanet .welcome").focus({preventScroll:true});
+});
 const plural=n=>n%10===1&&n%100!==11?"сказка":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"сказки":"сказок";
 function renderLands(target){
   (target||landsEl).innerHTML=LANDS.filter(L=>L.country===curCountry).map((L,k)=>{
