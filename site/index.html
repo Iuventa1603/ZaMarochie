@@ -45,6 +45,10 @@
   R("c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)",
     "c.width=innerWidth;c.height=innerHeight;x.setTransform(1,0,0,1,0,0)");
 
+  // В полноэкранном окне Тильды меню закреплено над кнопкой возврата.
+  if (window.parent !== window) {
+    R('</head>', '<style>#library .map-return{top:calc(max(10px,env(safe-area-inset-top)) + 52px)}</style></head>');
+  }
   document.open(); document.write(s); document.close();
 })();
 </script>
