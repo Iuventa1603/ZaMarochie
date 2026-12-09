@@ -433,11 +433,11 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 .cover,.page.r #bt,.fly{font-family:Bonche,Georgia,serif;font-weight:400;text-wrap:balance;overflow-wrap:anywhere;word-break:normal}.cover,.page.r #bt{font-size:clamp(25px,3.8vw,34px);line-height:1.16}.page.r #bt{color:#382c23;margin:0 0 16px}.page.r #bt::after{content:'';display:block;width:32px;height:1px;margin-top:12px;background:#a59177}
 
 #library .top{margin-inline:calc((100% - 100vw)/2);padding-inline:max(12px,env(safe-area-inset-left));justify-content:flex-end;column-gap:10px;row-gap:8px;flex-wrap:wrap}
-.map-brand{position:relative;display:grid;place-items:center;flex:0 0 100%;min-height:70px;padding:0 clamp(56px,8vw,82px);text-align:center;color:var(--fg)}.map-brand img{position:absolute;left:0;top:50%;transform:translateY(-50%);display:block;width:clamp(48px,5.4vw,68px);height:auto;filter:drop-shadow(0 1px 3px #20160e)}.map-brand span{font:400 clamp(12px,2.1vw,22px)/1.22 Bonche}.map-brand span{text-shadow:0 1px 3px #15120f}#library.day .map-brand span{text-shadow:0 1px 2px #fff3dc}
+.map-brand{position:relative;display:grid;place-items:center;flex:0 0 100%;min-height:108px;padding:0 clamp(56px,8vw,82px);text-align:center;color:var(--fg)}.map-brand img{position:absolute;left:0;top:50%;transform:translateY(-50%);display:block;width:clamp(48px,5.4vw,68px);height:auto;filter:drop-shadow(0 1px 3px #20160e)}.map-brand span{font:400 clamp(21px,2.35vw,30px)/1.22 Kalissa;-webkit-text-stroke:.18px currentColor}.map-brand span{text-shadow:0 1px 3px #15120f}#library.day .map-brand span{text-shadow:0 1px 2px #fff3dc}
 #vPlanet .welcome{font-size:clamp(27px,6.8vw,43px)}
 @media (max-width:760px){#library .top{justify-content:center}}
 @media (max-width:420px){#library .top{gap:6px}#library .top .ghost{padding-inline:8px;font-size:14px}}
-@media(max-width:480px){.map-brand{padding:42px 4px 0}.map-brand img{width:46px;top:-3px;transform:none}.map-brand span{font-size:clamp(12px,3.55vw,16px);white-space:normal}}
+@media(max-width:640px){.map-brand{padding:0 10px;gap:7px}.map-brand img{position:static;width:clamp(56px,17vw,72px);transform:none;margin-inline:auto}.map-brand span{font-size:clamp(18px,4.7vw,23px);line-height:1.2;text-wrap:balance}}
 </style>
 <link rel="preload" as="image" href="map/sketch-tall.jpg" media="(max-width: 899px)"><link rel="preload" as="image" href="map/kingdom-1024.webp" media="(max-width: 899px)"><link rel="preload" as="image" href="map/sketch-wide.jpg" media="(min-width: 900px)"><link rel="preload" as="image" href="map/kingdom-wide-1600.webp" media="(min-width: 900px)">
 </head>
@@ -460,7 +460,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
   <canvas id="dust"></canvas>
   <div class="wrap">
     <div class="top">
-      <div class="map-brand"><img src="https://static.tildacdn.com/tila6661-6530-4139-a364-373037313966/zamarochie-gold-tran.png" alt="Логотип Замарочья" width="56" height="56"><span>Авторские сказки и медитации врача-психотерапевта<br>Марченко Н.А.<br>и психолога Фигурновой Д.В.</span></div>
+      <div class="map-brand"><img src="https://static.tildacdn.com/tila6661-6530-4139-a364-373037313966/zamarochie-gold-tran.png" alt="Логотип Замарочья" width="56" height="56"><span>Авторские сказки и медитации врача-психотерапевта<br>Марченко Н.А.<br>и психолога Дарьи Васильевны Фигурновой</span></div>
       <button class="ghost mode" id="mode" aria-label="Переключить свет: день или ночь"><svg viewBox="0 0 24 24" id="modeI"></svg><span id="modeT"></span></button>
       <button class="ghost" id="again">Пролететь ещё раз</button>
       <a class="ghost kingdom-account" href="https://zamarochie.ru/my-stories" target="_top">Моё королевство</a>
