@@ -28,17 +28,6 @@
 .zm .duo p{margin:0 0 14px}
 .zm .authors{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .zm .au{background:rgba(255,240,215,.07);border:1px solid rgba(233,196,106,.3);border-radius:28px;padding:32px 28px 26px;text-align:center}
-.zm .portrait-wall{position:relative;isolation:isolate;display:grid;place-items:center;margin:0 0 24px;padding:clamp(28px,5vw,45px);border:1px solid #e8dfb522;border-radius:8px;background:radial-gradient(ellipse at 38% 12%,#a7c7b52b,transparent 70%),repeating-linear-gradient(90deg,#f6ebc905 0 1px,#142d3208 1px 3px),linear-gradient(125deg,#35575a,#2c4649 72%,#274145);box-shadow:inset 0 0 26px #162d3540}
-.zm .portrait-wall::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;--thread:#efca7847;--leaf:transparent 80%,var(--thread) 86% 91%,transparent 98%;background:radial-gradient(12px 29px at 21px 26px,transparent 86%,var(--thread) 90% 94%,transparent 98%),radial-gradient(12px 29px at 43px 31px,transparent 86%,var(--thread) 90% 94%,transparent 98%),radial-gradient(12px 5px at 15px 19px,var(--leaf)),radial-gradient(11px 5px at 49px 40px,var(--leaf)),radial-gradient(8px 4px at 45px 11px,var(--leaf)),radial-gradient(8px 4px at 20px 47px,var(--leaf));background-size:64px 60px;opacity:.62}
-.zm .portrait-frame{position:relative;width:min(100%,274px);margin:0;padding:clamp(14px,2.4vw,19px);border:2px solid #876126;border-radius:7px;background:repeating-linear-gradient(45deg,#70461640 0 1px,transparent 1px 5px),linear-gradient(135deg,#a16e2d,#f9df9c 16%,#c18a3d 32%,#ffe4a8 52%,#966328 81%,#dbb66a);box-shadow:inset 0 0 0 2px #f4d18c,inset 0 0 0 5px #70451f88,inset 0 0 0 7px #f2c56ea8,0 13px 20px #142b30a8,3px 4px 5px #192c2f80}
-.zm .portrait-frame::after{content:'';position:absolute;inset:9px;border:1px solid #ffe7ac99;border-radius:3px;pointer-events:none}
-.zm .portrait-frame img{display:block;width:100%;height:auto;aspect-ratio:895/1120;object-fit:contain;outline:1px solid #5b3b20;box-shadow:0 0 0 2px #805526}
-.zm .portrait-curl{position:absolute;z-index:1;pointer-events:none;color:#fce0a1;font:400 clamp(22px,5vw,30px)/1 ZBonche,serif;text-shadow:0 1px #704613,1px 2px 2px #523918,-1px -1px #fff3c1}
-.zm .portrait-curl:nth-of-type(1){top:-6px;left:-4px;transform:rotate(-45deg)}
-.zm .portrait-curl:nth-of-type(2){top:-6px;right:-4px;transform:rotate(45deg)}
-.zm .portrait-curl:nth-of-type(3){bottom:-6px;right:-4px;transform:rotate(135deg)}
-.zm .portrait-curl:nth-of-type(4){bottom:-6px;left:-4px;transform:rotate(225deg)}
-.zm .portrait-curl:nth-of-type(5){top:-16px;left:50%;transform:translateX(-50%);font-size:32px}
 .zm .ph span{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 30%,#6f8f92,#38585d);font-family:ZKalissa,Georgia,serif;font-size:64px;color:var(--cr)}
 .zm .au h3{font-family:ZKalissa,ZBonche,Georgia,serif;font-weight:400;color:var(--cr);font-size:28px;margin:0 0 4px}
 .zm .au .role{color:var(--gold);font-size:16px;letter-spacing:.03em;margin-bottom:16px}
@@ -74,6 +63,8 @@
 #zmlb{position:fixed;inset:0;z-index:99999;background:rgba(10,14,15,.92);display:none;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:10px;cursor:zoom-out}
 #zmlb.on{display:flex}#zmlb img{max-width:100%;max-height:86vh;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.6)}#zmlb p{color:#f6dcb0;font-family:ZBonche,Georgia,serif;margin:0;text-align:center}
 @media (max-width:760px){.zm{padding:56px 16px 64px;font-size:17px}.zm .steps,.zm .why,.zm .authors{grid-template-columns:1fr}.zm section+section{margin-top:72px}}
+.zm .portrait-frame{width:100%;margin:0 0 24px;box-shadow:0 12px 25px #142b3060}
+.zm .portrait-frame img{display:block;width:100%;height:auto}
 </style>
 
 <div class="zm"><div class="in">
@@ -111,7 +102,7 @@
 
     <div class="authors">
       <div class="au">
-        <div class="portrait-wall"><figure class="portrait-frame"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/nina-portrait.jpg" alt="Сказочный портрет: Нина Марченко" width="895" height="1120" loading="lazy"><span class="portrait-curl" aria-hidden="true">❧</span><span class="portrait-curl" aria-hidden="true">❧</span><span class="portrait-curl" aria-hidden="true">❧</span><span class="portrait-curl" aria-hidden="true">❧</span><span class="portrait-curl" aria-hidden="true">❦</span></figure></div>
+        <figure class="portrait-frame"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/nina-gallery.png" alt="Сказочный портрет: Нина Марченко" width="1121" height="1403" loading="lazy"></figure>
         <h3>Нина Марченко</h3>
         <div class="role">врач-психотерапевт · психиатр · гипнотерапевт</div>
         <p class="tag">«Сказка — самый короткий путь к себе»</p>
@@ -155,7 +146,7 @@
       </div>
 
       <div class="au">
-        <div class="portrait-wall"><figure class="portrait-frame"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/darya-portrait.jpg" alt="Сказочный портрет: Дарья Фигурнова" width="895" height="1120" loading="lazy"><span class="portrait-curl" aria-hidden="true">❧</span><span class="portrait-curl" aria-hidden="true">❧</span><span class="portrait-curl" aria-hidden="true">❧</span><span class="portrait-curl" aria-hidden="true">❧</span><span class="portrait-curl" aria-hidden="true">❦</span></figure></div>
+        <figure class="portrait-frame"><img src="https://iuventa1603.github.io/ZaMarochie/site/blocks/darya-gallery.png" alt="Сказочный портрет: Дарья Фигурнова" width="1122" height="1402" loading="lazy"></figure>
         <h3>Дарья Фигурнова</h3>
         <div class="role">психолог · журналист · автор музыки</div>
         <p class="tag">«Я слышу сказку раньше, чем она написана»</p>
