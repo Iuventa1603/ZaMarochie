@@ -424,20 +424,13 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 .gsnd{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:80;width:46px;height:46px;border-radius:50%;border:1px solid rgba(246,220,176,.45);background:rgba(28,26,51,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff6e6;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
 .gsnd.off{opacity:.8}
 
-:root{--kingdom-seal:url('https://static.tildacdn.com/tila6661-6530-4139-a364-373037313966/zamarochie-gold-tran.png');--book-gold:#e4bf79;--book-grain:repeating-linear-gradient(110deg,#fff1 0 1px,transparent 1px 5px,#0001 5px 6px,transparent 6px 9px)}
-.shelves .book,.cover{background-image:var(--book-grain),linear-gradient(90deg,#0004,transparent 24%,#fff2 47%,transparent 73%,#0003);outline:3px double var(--book-gold);outline-offset:-5px}
-.shelves .book::before,.cover::before{content:'';position:absolute;left:50%;transform:translateX(-50%);background:var(--kingdom-seal) center/contain no-repeat;pointer-events:none}
-.shelves .book::before{top:8px;width:min(64%,32px);height:auto;aspect-ratio:1;border-radius:0}
-.shelves .book::after{content:'❧';background:none;height:auto;bottom:5px;color:var(--book-gold);font:13px/1 Georgia,serif;text-align:center}
-.shelves .book span{inset:30px 0 20px}
-.cover{padding:clamp(54px,13%,96px) 25px 38px;outline-offset:-11px}
-.cover::before{top:14px;width:clamp(39px,18%,78px);aspect-ratio:1}
-.cover::after{content:'❧';position:absolute;bottom:14px;left:0;right:0;color:var(--book-gold);font:24px/1 Georgia,serif;pointer-events:none}
-
-.shelves .book span{display:block;align-content:center;font:600 clamp(16px,1.7vw,19px)/1.14 system-ui,sans-serif;letter-spacing:0;padding:0 4px;overflow-wrap:anywhere;text-shadow:none}
-.shelves .book.later{opacity:1}.shelves .book.later span{inset:30px 0 20px}
-.cover,.fly,.page.r #bt{font-family:"Palatino Linotype",Palatino,Georgia,serif;font-weight:400;text-shadow:none;overflow-wrap:anywhere;word-break:normal;text-wrap:balance}
-.cover,.page.r #bt{font-size:clamp(25px,3.8vw,33px);line-height:1.24}.page.r #bt{color:#372a35;margin:0 0 18px}.page.r #bt::after{content:'';display:block;width:40px;height:1px;margin-top:12px;background:#a88248}
+:root{--kingdom-seal:url('https://static.tildacdn.com/tila6661-6530-4139-a364-373037313966/zamarochie-gold-tran.png')}
+.shelves .book,.cover,.fly{background-color:color-mix(in srgb,var(--c) 72%,#958777);background-image:linear-gradient(90deg,#0002,transparent 25%,#fff1 70%,#0002)}
+.shelves .book::before,.cover::before{content:'';position:absolute;left:50%;right:auto;transform:translateX(-50%);background:var(--kingdom-seal) center/contain no-repeat;pointer-events:none}
+.shelves .book::before{top:12px;width:min(60%,28px);height:auto;aspect-ratio:1}.shelves .book::after{height:1px;left:24%;right:24%;bottom:12px;background:currentColor;opacity:.34}
+.shelves .book span,.shelves .book.later span{display:block;align-content:center;inset:43px 3px 21px;font:400 clamp(18px,1.9vw,22px)/1.13 Bonche,Georgia,serif;letter-spacing:0;padding:0;overflow-wrap:anywhere;-webkit-text-stroke:.2px currentColor}
+.shelves .book.later{opacity:.9}.shelves .book .sn{top:auto;bottom:2px}.cover{padding:58px 25px 32px}.cover::before{top:15px;width:clamp(36px,16%,60px);aspect-ratio:1}
+.cover,.page.r #bt,.fly{font-family:Bonche,Georgia,serif;font-weight:400;text-wrap:balance;overflow-wrap:anywhere;word-break:normal}.cover,.page.r #bt{font-size:clamp(25px,3.8vw,34px);line-height:1.16}.page.r #bt{color:#382c23;margin:0 0 16px}.page.r #bt::after{content:'';display:block;width:32px;height:1px;margin-top:12px;background:#a59177}
 </style>
 <link rel="preload" as="image" href="map/sketch-tall.jpg" media="(max-width: 899px)"><link rel="preload" as="image" href="map/kingdom-1024.webp" media="(max-width: 899px)"><link rel="preload" as="image" href="map/sketch-wide.jpg" media="(min-width: 900px)"><link rel="preload" as="image" href="map/kingdom-wide-1600.webp" media="(min-width: 900px)">
 </head>
@@ -1180,7 +1173,7 @@ function showLand(id,instant){
 function showLands(){curLand=null;const C=COUNTRIES.find(x=>x.id===curCountry);if(C&&C.scene&&scC&&scC.id===C.id){showScene(C,scView);return}if(curCountry)showCountry(curCountry);else showPlanet()}
 $("#toLands").addEventListener("click",showLands);
 function renderShelves(){
-  const per=innerWidth<620?4:8, H=innerWidth<620?200:260;
+  const per=innerWidth<620?4:8, H=innerWidth<620?236:298;
   const idx=T.map((b,n)=>n).filter(n=>T[n].land===curLand);
   const SL=(LANDS.find(x=>x.id===curLand)||{}).soon||[],PAL=[["#38585d","#f6dcb0"],["#775c78","#f6dcb0"],["#e8bf8e","#3a2c26"],["#d4a3c0","#3a2c26"],["#262848","#f6dcb0"],["#6b4a33","#f6dcb0"],["#cfc9ce","#3a2c26"]];
   idx.push(...SL.map((t,j)=>"s"+j));
@@ -1202,7 +1195,7 @@ addEventListener("resize",()=>{const p=innerWidth<620;if(p!==lastPer){lastPer=p;
 
 let opener=null,busy=false;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function target(){const W=innerWidth,H=innerHeight,w=Math.min(W*.58,250),h=w*1.42;return{x:(W-w)/2,y:(H-h)/2,w,h}}
+function target(){const W=innerWidth,H=innerHeight,w=Math.min(W*.58,250),h=w*1.56;return{x:(W-w)/2,y:(H-h)/2,w,h}}
 function fitText(el,min){el.style.fontSize="";let fs=parseFloat(getComputedStyle(el).fontSize),k=0;while(el.scrollWidth>el.clientWidth+1&&fs>(min||11)&&k++<40){fs-=1;el.style.fontSize=fs+"px"}}
 function makeFly(t,e){const f=document.createElement("div");f.className="fly";f.style.cssText=`--c:${t.c};--t:${t.x};width:${e.w}px;height:${e.h}px;font-size:${Math.round(e.w/9.5)}px`;f.textContent=t.t;document.body.appendChild(f);{let fs=Math.round(e.w/9.5),k=0;while(f.scrollWidth>f.clientWidth+1&&fs>9&&k++<40){fs--;f.style.fontSize=fs+"px"}}return f}
 function fromRect(r,e,lift){return `perspective(1400px) translate(${r.left}px,${r.top-(lift||0)}px) scale(${r.width/e.w},${r.height/e.h}) rotateY(-62deg)`}
