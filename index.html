@@ -438,6 +438,9 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 @media (max-width:760px){#library .top{justify-content:center}}
 @media (max-width:420px){#library .top{gap:6px}#library .top .ghost{padding-inline:8px;font-size:14px}}
 @media(max-width:640px){.map-brand{padding:0 10px;gap:7px}.map-brand img{position:static;width:clamp(56px,17vw,72px);transform:none;margin-inline:auto}.map-brand span{font-size:clamp(18px,4.7vw,23px);line-height:1.2;text-wrap:balance}}
+
+.map-brand{min-height:96px;padding-inline:clamp(54px,11vw,108px)}.map-brand img{width:clamp(68px,7vw,87px)}.map-brand span{white-space:nowrap;font-size:clamp(13px,2.4vw,27px)}
+@media(max-width:640px){.map-brand{padding-inline:0}.map-brand img{width:clamp(67px,20vw,86px)}.map-brand span{font-size:clamp(8px,3.55vw,21px);text-wrap:nowrap}}
 </style>
 <link rel="preload" as="image" href="map/sketch-tall.jpg" media="(max-width: 899px)"><link rel="preload" as="image" href="map/kingdom-1024.webp" media="(max-width: 899px)"><link rel="preload" as="image" href="map/sketch-wide.jpg" media="(min-width: 900px)"><link rel="preload" as="image" href="map/kingdom-wide-1600.webp" media="(min-width: 900px)">
 </head>
@@ -460,7 +463,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
   <canvas id="dust"></canvas>
   <div class="wrap">
     <div class="top">
-      <div class="map-brand"><img src="https://iuventa1603.github.io/ZaMarochie/zamarochie-logo-final-transparent.png" alt="Логотип ЗаМарочья" width="56" height="56"><span>Авторские сказки и медитации врача-психотерапевта<br>Марченко Н.А.<br>и психолога Фигурновой Д.В.</span></div>
+      <div class="map-brand"><img src="https://iuventa1603.github.io/ZaMarochie/zamarochie-logo-final-transparent.png" alt="Логотип ЗаМарочья" width="56" height="56"><span>Авторские сказки-медитации врача-психотерапевта Марченко Н.А.<br>и психолога Фигурновой Д.В.</span></div>
       <button class="ghost mode" id="mode" aria-label="Переключить свет: день или ночь"><svg viewBox="0 0 24 24" id="modeI"></svg><span id="modeT"></span></button>
       <button class="ghost" id="again">Пролететь ещё раз</button>
       <a class="ghost kingdom-account" href="https://zamarochie.ru/my-stories" target="_top">Моё королевство</a>
