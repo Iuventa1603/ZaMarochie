@@ -282,7 +282,7 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .kctl button{width:40px;height:40px;border-radius:12px;border:0;background:rgba(30,22,50,.7);color:#fff6e6;font-size:22px;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}
 .ztitle{margin-top:34px}
 h3.zone{font-size:20px;margin:18px 0 10px}
-.zname{font-family:Kalissa,Georgia,serif;color:var(--gold,#e9c48a);white-space:nowrap}
+.zname{font-family:Kalissa,Georgia,serif;white-space:nowrap}
 .psub{font-family:Bonche,Georgia,serif;font-size:clamp(20px,2.6vw,26px);color:var(--fg2);margin:0 0 14px}
 .phint{text-align:center;font-size:14px;color:var(--fg3);margin:0 0 clamp(22px,4vh,36px)}
 .ptitle{font-family:Kalissa,cursive;font-size:clamp(30px,8vw,46px);fill:#fff6e6;paint-order:stroke;stroke:rgba(60,30,70,.35);stroke-width:4px}
@@ -424,14 +424,21 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 .cover,.page.r #bt,.fly{font-family:Bonche,Georgia,serif;font-weight:400;text-wrap:balance;overflow-wrap:anywhere;word-break:normal}.cover,.page.r #bt{font-size:clamp(25px,3.8vw,34px);line-height:1.16}.page.r #bt{color:#382c23;margin:0 0 16px}.page.r #bt::after{content:'';display:block;width:32px;height:1px;margin-top:12px;background:#a59177}
 
 #library .top{margin-inline:calc((100% - 100vw)/2);padding-inline:max(12px,env(safe-area-inset-left));justify-content:flex-end;column-gap:10px;row-gap:8px;flex-wrap:wrap}
-.map-brand{position:relative;display:grid;place-items:center;flex:0 0 100%;min-height:108px;padding:0 clamp(56px,8vw,82px);text-align:center;color:var(--fg)}.map-brand img{position:absolute;left:0;top:50%;transform:translateY(-50%);display:block;width:clamp(48px,5.4vw,68px);height:auto;filter:drop-shadow(0 1px 3px #20160e)}.map-brand span{font:400 clamp(21px,2.35vw,30px)/1.22 Kalissa;-webkit-text-stroke:.18px currentColor}.map-brand span{text-shadow:0 1px 2px #fff3dc}.brand-mobile-break{display:none}
+#library{--brand-ink:#503124;--brand-gold:#e5c789}
+.map-brand{position:relative;display:grid;place-items:center;flex:0 0 100%;min-height:96px;padding-inline:clamp(54px,11vw,108px);text-align:center}
+.map-brand img{position:absolute;left:0;top:50%;transform:translateY(-50%);display:block;width:clamp(68px,7vw,87px);height:auto;filter:drop-shadow(0 1px 3px #20160e)}
+.map-brand span,.welcome .zname{color:var(--brand-ink);text-shadow:0 1px 0 var(--brand-gold);-webkit-text-stroke:.2px currentColor}
+.map-brand span{font:400 clamp(13px,2.4vw,27px)/1.22 Kalissa;white-space:nowrap}
+.brand-mobile-break{display:none}
 #vPlanet .welcome{font-size:clamp(27px,6.8vw,43px)}
 @media (max-width:760px){#library .top{justify-content:center}}
 @media (max-width:420px){#library .top{gap:6px}#library .top .ghost{padding-inline:8px;font-size:14px}}
-@media(max-width:640px){.map-brand{padding:0 10px;gap:7px}.map-brand img{position:static;width:clamp(56px,17vw,72px);transform:none;margin-inline:auto}.map-brand span{font-size:clamp(18px,4.7vw,23px);line-height:1.2;text-wrap:balance}}
-
-.map-brand{min-height:96px;padding-inline:clamp(54px,11vw,108px)}.map-brand img{width:clamp(68px,7vw,87px)}.map-brand span{white-space:nowrap;font-size:clamp(13px,2.4vw,27px)}
-@media(max-width:640px){.map-brand{padding-inline:0}.map-brand img{width:clamp(67px,20vw,86px)}.map-brand span{font-size:clamp(14px,4.4vw,25px);text-wrap:nowrap}.brand-mobile-break{display:initial}}
+@media(max-width:640px){
+  .map-brand{padding-inline:0;gap:8px}
+  .map-brand img{position:static;width:clamp(92px,25vw,114px);transform:none;margin-inline:auto;padding:3px;background:#102e30;border:1px solid #b88d51;border-radius:50%;filter:none;box-shadow:0 2px 6px #50312433}
+  .map-brand span{font-size:clamp(14px,4.4vw,25px);line-height:1.2}
+  .brand-mobile-break{display:initial}
+}
 
  .view .corner-audience,.land .corner-audience{display:grid;gap:4px;padding:12px 16px;border-inline-start:3px solid #deb778;border-radius:4px 12px 12px 4px;background:var(--panel);color:var(--fg)}
  .view .corner-audience{max-width:62ch;margin:12px 0 22px}.corner-audience strong{font:700 19px/1.25 Bonche;letter-spacing:.015em}.corner-audience span{font:400 clamp(19px,2.1vw,23px)/1.4 Bonche;overflow-wrap:break-word}.land .corner-audience{margin-top:5px;padding:8px 10px}.land .corner-audience span{font-size:17px}
