@@ -441,6 +441,9 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 
 .map-brand{min-height:96px;padding-inline:clamp(54px,11vw,108px)}.map-brand img{width:clamp(68px,7vw,87px)}.map-brand span{white-space:nowrap;font-size:clamp(13px,2.4vw,27px)}
 @media(max-width:640px){.map-brand{padding-inline:0}.map-brand img{width:clamp(67px,20vw,86px)}.map-brand span{font-size:clamp(8px,3.55vw,21px);text-wrap:nowrap}}
+
+#vLand .corner-audience,.land .corner-audience{display:grid;gap:4px;padding:12px 16px;border-inline-start:3px solid #deb778;border-radius:4px 12px 12px 4px;background:var(--panel);color:var(--fg)}
+#vLand .corner-audience{max-width:62ch;margin:12px 0 22px}.corner-audience strong{font:400 15px/1.2 Bonche;letter-spacing:.065em;text-transform:uppercase;-webkit-text-stroke:.35px currentColor}.corner-audience span{font:400 clamp(18px,2.1vw,22px)/1.38 Callysto,Bonche;overflow-wrap:break-word}.land .corner-audience{margin-top:5px;padding:8px 10px}.land .corner-audience span{font-size:17px}
 </style>
 <link rel="preload" as="image" href="map/sketch-tall.jpg" media="(max-width: 899px)"><link rel="preload" as="image" href="map/kingdom-1024.webp" media="(max-width: 899px)"><link rel="preload" as="image" href="map/sketch-wide.jpg" media="(min-width: 900px)"><link rel="preload" as="image" href="map/kingdom-wide-1600.webp" media="(min-width: 900px)">
 </head>
@@ -518,7 +521,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
       <button class="back" id="toLands">← Назад</button>
       <div class="lhero hidden" id="lhero"><img id="lheroImg" alt=""><div class="sfx" id="lheroFx"></div></div>
       <h1 class="landh" id="lName"></h1>
-      <p class="lead" id="lSub"></p>
+      <p class="corner-audience"><strong>Для кого</strong><span id="lSub"></span></p>
       <p class="zam" id="lAbout"></p>
       <div class="shelves" id="shelves"></div>
     </div>
@@ -1165,14 +1168,14 @@ function renderLands(target){
     const bs=T.filter(b=>b.land===L.id);
     const mini=bs.length?bs.map(b=>`<i style="--c:${esc(b.c)};height:${Math.round(30+b.h*14)}px"></i>`).join(""):`<em>скоро здесь появятся сказки</em>`;
     const CC=COUNTRIES.find(x=>x.id===L.country)||{};
-    return `<button class="land" data-l="${esc(L.id)}" style="--k:${k};--lc:${esc(L.color||CC.color)}"><b>${esc(L.name)}</b><small>${esc(L.sub)}</small><span class="mini">${mini}</span>${bs.length?`<span class="cnt">${bs.length} ${plural(bs.length)}</span>`:""}</button>`;
+    return `<button class="land" data-l="${esc(L.id)}" style="--k:${k};--lc:${esc(L.color||CC.color)}"><b>${esc(L.name)}</b><small class="corner-audience"><strong>Для кого</strong><span>${esc(L.sub)}</span></small><span class="mini">${mini}</span>${bs.length?`<span class="cnt">${bs.length} ${plural(bs.length)}</span>`:""}</button>`;
   }).join("");
 }
 landsEl.addEventListener("click",e=>{const b=e.target.closest(".land");if(b)showLand(b.dataset.l)});
 function showLand(id,instant){
   const L=LANDS.find(x=>x.id===id);if(!L)return;
   curLand=id;
-  $("#lName").textContent=L.name;$("#lSub").textContent="Для кого: "+L.sub+".";
+  $("#lName").textContent=L.name;$("#lSub").textContent=L.sub+".";
   {const ts=T.filter(b=>b.land===L.id).map(b=>"«"+b.t+"»");$("#lAbout").textContent=(L.does?L.does+" ":"")+(ts.length?"Здесь лежат: "+ts.join(", ")+".":(L.soon&&L.soon.length?"Сказки этого уголка уже пишутся — они стоят на полке с пометкой «скоро».":"Сказки для этого уголка уже пишутся."))}
   curCountry=L.country;const C=COUNTRIES.find(x=>x.id===L.country);
   $("#toLands").textContent="← "+(C?C.name:"Все города");
