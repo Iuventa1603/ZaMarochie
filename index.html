@@ -444,6 +444,9 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 
 #vLand .corner-audience,.land .corner-audience{display:grid;gap:4px;padding:12px 16px;border-inline-start:3px solid #deb778;border-radius:4px 12px 12px 4px;background:var(--panel);color:var(--fg)}
 #vLand .corner-audience{max-width:62ch;margin:12px 0 22px}.corner-audience strong{font:400 15px/1.2 Bonche;letter-spacing:.065em;text-transform:uppercase;-webkit-text-stroke:.35px currentColor}.corner-audience span{font:400 clamp(18px,2.1vw,22px)/1.38 Callysto,Bonche;overflow-wrap:break-word}.land .corner-audience{margin-top:5px;padding:8px 10px}.land .corner-audience span{font-size:17px}
+
+.corner-copy{margin:0 0 24px;color:var(--fg)}.corner-copy h2{margin:0 0 7px;font:400 clamp(23px,3vw,30px)/1.2 Bonche}.corner-copy p{max-width:72ch;margin:0;font:400 clamp(17px,2.1vw,20px)/1.55 Bonche;color:var(--fg2)}
+.corner-copy .lhero{margin-top:16px}.corner-copy .lhero.hidden{display:none}.corner-purpose{margin-top:clamp(22px,5vw,42px);padding-top:18px;border-top:1px solid var(--line)}.corner-purpose h2,.corner-purpose p{font-weight:700;color:var(--fg)}
 </style>
 <link rel="preload" as="image" href="map/sketch-tall.jpg" media="(max-width: 899px)"><link rel="preload" as="image" href="map/kingdom-1024.webp" media="(max-width: 899px)"><link rel="preload" as="image" href="map/sketch-wide.jpg" media="(min-width: 900px)"><link rel="preload" as="image" href="map/kingdom-wide-1600.webp" media="(min-width: 900px)">
 </head>
@@ -519,9 +522,17 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
     </div>
     <div class="view hidden" id="vLand">
       <button class="back" id="toLands">← Назад</button>
-      <div class="lhero hidden" id="lhero"><img id="lheroImg" alt=""><div class="sfx" id="lheroFx"></div></div>
       <h1 class="landh" id="lName"></h1>
       <p class="corner-audience"><strong>Для кого</strong><span id="lSub"></span></p>
+      <section id="lPlace" class="corner-copy" aria-labelledby="lPlaceTitle">
+        <h2 id="lPlaceTitle">Об этом месте</h2>
+        <p id="lPlaceText"></p>
+      <div class="lhero hidden" id="lhero"><img id="lheroImg" alt=""><div class="sfx" id="lheroFx"></div></div>
+      </section>
+      <section class="corner-copy corner-purpose" aria-labelledby="lPurposeTitle">
+        <h2 id="lPurposeTitle">Для чего эти медитации</h2>
+        <p id="lPurposeText"></p>
+      </section>
       <p class="zam" id="lAbout"></p>
       <div class="shelves" id="shelves"></div>
     </div>
@@ -1176,7 +1187,10 @@ function showLand(id,instant){
   const L=LANDS.find(x=>x.id===id);if(!L)return;
   curLand=id;
   $("#lName").textContent=L.name;$("#lSub").textContent=L.sub+".";
-  {const ts=T.filter(b=>b.land===L.id).map(b=>"«"+b.t+"»");$("#lAbout").textContent=(L.does?L.does+" ":"")+(ts.length?"Здесь лежат: "+ts.join(", ")+".":(L.soon&&L.soon.length?"Сказки этого уголка уже пишутся — они стоят на полке с пометкой «скоро».":"Сказки для этого уголка уже пишутся."))}
+  $("#lPlaceText").textContent=L.place||"";
+  $("#lPlaceText").hidden=!L.place;
+  $("#lPurposeText").textContent=L.does||"";
+  {const ts=T.filter(b=>b.land===L.id).map(b=>"«"+b.t+"»");$("#lAbout").textContent=ts.length?"Здесь лежат: "+ts.join(", ")+".":(L.soon&&L.soon.length?"Сказки этого уголка уже пишутся — они стоят на полке с пометкой «скоро».":"Сказки для этого уголка уже пишутся.")}
   curCountry=L.country;const C=COUNTRIES.find(x=>x.id===L.country);
   $("#toLands").textContent="← "+(C?C.name:"Все города");
   {const H=L.hero,hb=$("#lhero");if(H){const wide=innerWidth>=900;$("#lheroImg").src=wide?H.w:H.t;$("#lheroImg").style.objectPosition=(wide?H.pos_w:H.pos_t)||"";hb.style.setProperty("--ar",wide?(H.w_ratio||1.7778):.75);$("#lheroFx").innerHTML=fxHTML(wide?H.fx_w:H.fx_t);hb.classList.remove("hidden","in");void hb.offsetWidth;hb.classList.add("in");if(H.sound)setTimeout(()=>ambStart(H.sound),250)}else hb.classList.add("hidden")}
