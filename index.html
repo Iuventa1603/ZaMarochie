@@ -442,8 +442,8 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 .map-brand{min-height:96px;padding-inline:clamp(54px,11vw,108px)}.map-brand img{width:clamp(68px,7vw,87px)}.map-brand span{white-space:nowrap;font-size:clamp(13px,2.4vw,27px)}
 @media(max-width:640px){.map-brand{padding-inline:0}.map-brand img{width:clamp(67px,20vw,86px)}.map-brand span{font-size:clamp(8px,3.55vw,21px);text-wrap:nowrap}}
 
-#vLand .corner-audience,.land .corner-audience{display:grid;gap:4px;padding:12px 16px;border-inline-start:3px solid #deb778;border-radius:4px 12px 12px 4px;background:var(--panel);color:var(--fg)}
-#vLand .corner-audience{max-width:62ch;margin:12px 0 22px}.corner-audience strong{font:400 15px/1.2 Bonche;letter-spacing:.065em;text-transform:uppercase;-webkit-text-stroke:.35px currentColor}.corner-audience span{font:400 clamp(18px,2.1vw,22px)/1.38 Callysto,Bonche;overflow-wrap:break-word}.land .corner-audience{margin-top:5px;padding:8px 10px}.land .corner-audience span{font-size:17px}
+ .view .corner-audience,.land .corner-audience{display:grid;gap:4px;padding:12px 16px;border-inline-start:3px solid #deb778;border-radius:4px 12px 12px 4px;background:var(--panel);color:var(--fg)}
+ .view .corner-audience{max-width:62ch;margin:12px 0 22px}.corner-audience strong{font:700 19px/1.25 Bonche;letter-spacing:.015em}.corner-audience span{font:400 clamp(19px,2.1vw,23px)/1.4 Bonche;overflow-wrap:break-word}.land .corner-audience{margin-top:5px;padding:8px 10px}.land .corner-audience span{font-size:17px}
 
 .corner-copy{margin:0 0 24px;color:var(--fg)}.corner-copy h2{margin:0 0 7px;font:400 clamp(23px,3vw,30px)/1.2 Bonche}.corner-copy p{max-width:72ch;margin:0;font:400 clamp(17px,2.1vw,20px)/1.55 Bonche;color:var(--fg2)}
 .corner-copy .lhero{margin-top:16px}.corner-copy .lhero.hidden{display:none}.corner-purpose{margin-top:clamp(22px,5vw,42px);padding-top:18px;border-top:1px solid var(--line)}.corner-purpose h2,.corner-purpose p{font-weight:700;color:var(--fg)}
@@ -507,6 +507,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
     <div class="view hidden" id="vCountry">
       <button class="back" id="toPlanet">← К карте королевства</button>
       <h1 class="landh" id="cName"></h1>
+      <p class="corner-audience"><strong>Для кого:</strong><span id="cAudience"></span></p>
       <p class="lead" id="cSub"></p>
       <div class="lands" id="lands"></div>
     </div>
@@ -517,13 +518,14 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
         <button class="ssnd" id="ssnd" aria-pressed="true"></button>
       </div>
       <h1 class="landh" id="sName"></h1>
+      <p class="corner-audience"><strong>Для кого:</strong><span id="sAudience"></span></p>
       <p class="lead" id="sSub"></p>
       <div class="lands" id="sCorners"></div>
     </div>
     <div class="view hidden" id="vLand">
       <button class="back" id="toLands">← Назад</button>
       <h1 class="landh" id="lName"></h1>
-      <p class="corner-audience"><strong>Для кого</strong><span id="lSub"></span></p>
+      <p class="corner-audience"><strong>Для кого:</strong><span id="lSub"></span></p>
       <section id="lPlace" class="corner-copy" aria-labelledby="lPlaceTitle">
         <h2 id="lPlaceTitle">Об этом месте</h2>
         <p id="lPlaceText"></p>
@@ -660,7 +662,7 @@ function blob(cx,cy,r,seed){const n=36,p=[];for(let k=0;k<n;k++){const a=k/n*Mat
 function talesIn(country){const ids=LANDS.filter(l=>l.country===country).map(l=>l.id);return T.filter(b=>ids.includes(b.land))}
 /* карта королевства: пока списком по зонам; когда будет рисунок — поверх него кликабельные места */
 function card(C,k){const cities=LANDS.filter(l=>l.country===C.id),bs=talesIn(C.id);
-  return `<button class="land" data-c="${esc(C.id)}" style="--k:${k};--lc:${esc(C.color)}"><span class="ico">${glyph(C.glyph)}</span><b>${esc(C.name)}</b><small>${esc(C.sub)}</small><span class="cities">${cities.map(l=>esc(l.name)).join(" · ")}</span>${bs.length?`<span class="cnt">${bs.length} ${plural(bs.length)}</span>`:`<span class="cnt">скоро</span>`}</button>`}
+  return `<button class="land" data-c="${esc(C.id)}" style="--k:${k};--lc:${esc(C.color)}"><span class="ico">${glyph(C.glyph)}</span><b>${esc(C.name)}</b><small class="corner-audience"><strong>Для кого:</strong><span>${esc(C.audience||C.sub)}</span></small><span class="cities">${cities.map(l=>esc(l.name)).join(" · ")}</span>${bs.length?`<span class="cnt">${bs.length} ${plural(bs.length)}</span>`:`<span class="cnt">скоро</span>`}</button>`}
 function renderPlanet(){
   renderMap();
   let k=0;for(const [z,el] of [["in","#zIn"],["gate","#zGate"],["out","#zOut"]])$(el).innerHTML=COUNTRIES.filter(C=>(C.zone||"out")===z).map(C=>card(C,k++)).join("");
@@ -860,7 +862,7 @@ function showScene(C,view){
   sspots.innerHTML=cities.filter(l=>V.spots&&V.spots[l.id]).map(l=>{const [x,y]=V.spots[l.id];return `<button class="sspot${cls(x)}" data-l="${esc(l.id)}" style="left:${x}%;top:${y}%"><i></i><b>${esc(l.name)}</b></button>`}).join("")+
     Object.entries(V.links||{}).map(([to,[x,y,t]])=>`<button class="sspot go${cls(x)}" data-go="${esc(to)}" style="left:${x}%;top:${y}%"><i></i><b>${esc(t)} →</b></button>`).join("");
   sfx.innerHTML=fxHTML(V.fx);
-  $("#sName").textContent=VV.title||S.title||C.name;$("#sSub").textContent=VV.about||S.about||C.sub;
+  $("#sName").textContent=VV.title||S.title||C.name;$("#sSub").textContent=VV.about||S.about||C.sub;$("#sAudience").textContent=C.audience||C.sub;
   $("#scBack").textContent=VV.back||"← К карте королевства";
   if(C.id==="__castle")$("#sCorners").innerHTML="";else renderLands($("#sCorners"));
   const first=$("#vScene").classList.contains("hidden");
@@ -1167,7 +1169,7 @@ function setView(id){if(id==="vPlanet")setTimeout(setKHead,60);if(id!=="vScene"&
 function showCountry(id){
   const C=COUNTRIES.find(x=>x.id===id);if(!C)return;curCountry=id;curLand=null;
   if(C.scene){showScene(C,"main");return}
-  $("#cName").textContent=C.name;$("#cSub").textContent=C.sub[0].toUpperCase()+C.sub.slice(1)+". Выбери уголок — в каждом своя полка сказок.";
+  $("#cName").textContent=C.name;$("#cAudience").textContent=C.audience||C.sub;$("#cSub").textContent=C.sub[0].toUpperCase()+C.sub.slice(1)+". Выбери уголок — в каждом своя полка сказок.";
   renderLands();setView("vCountry");
   try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
 }
@@ -1179,7 +1181,7 @@ function renderLands(target){
     const bs=T.filter(b=>b.land===L.id);
     const mini=bs.length?bs.map(b=>`<i style="--c:${esc(b.c)};height:${Math.round(30+b.h*14)}px"></i>`).join(""):`<em>скоро здесь появятся сказки</em>`;
     const CC=COUNTRIES.find(x=>x.id===L.country)||{};
-    return `<button class="land" data-l="${esc(L.id)}" style="--k:${k};--lc:${esc(L.color||CC.color)}"><b>${esc(L.name)}</b><small class="corner-audience"><strong>Для кого</strong><span>${esc(L.sub)}</span></small><span class="mini">${mini}</span>${bs.length?`<span class="cnt">${bs.length} ${plural(bs.length)}</span>`:""}</button>`;
+    return `<button class="land" data-l="${esc(L.id)}" style="--k:${k};--lc:${esc(L.color||CC.color)}"><b>${esc(L.name)}</b><small class="corner-audience"><strong>Для кого:</strong><span>${esc(L.sub)}</span></small><span class="mini">${mini}</span>${bs.length?`<span class="cnt">${bs.length} ${plural(bs.length)}</span>`:""}</button>`;
   }).join("");
 }
 landsEl.addEventListener("click",e=>{const b=e.target.closest(".land");if(b)showLand(b.dataset.l)});
