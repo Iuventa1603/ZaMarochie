@@ -358,8 +358,9 @@ footer{margin-top:auto;padding-top:46px;font-size:13px;line-height:1.6;color:var
 .shelves .book{transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .35s,opacity .55s,filter .55s}
 .shelves.dim .book{opacity:.15;filter:blur(1.5px)}
 .book.out{visibility:hidden}
-.fly{position:fixed;left:0;top:0;z-index:6;transform-origin:0 0;border-radius:3px 9px 9px 3px;background:var(--c);color:var(--t);display:grid;place-items:center;text-align:center;padding:14%;font-family:Bonche,Georgia,serif;line-height:1.2;overflow-wrap:normal;word-break:keep-all;hyphens:none;-webkit-hyphens:none;pointer-events:none;
+.fly{position:fixed;left:0;top:0;z-index:6;transform-origin:0 0;border-radius:3px 9px 9px 3px;background:var(--c);color:var(--t);display:grid;place-items:center;text-align:center;box-sizing:border-box;padding:0;grid-template-columns:minmax(0,1fr);overflow:hidden;font-family:Bonche,Georgia,serif;line-height:1.2;overflow-wrap:normal;word-break:keep-all;hyphens:none;-webkit-hyphens:none;pointer-events:none;
  box-shadow:inset 10px 0 16px -8px rgba(0,0,0,.45),0 30px 60px -18px rgba(0,0,0,.75)}
+.fly-title{display:block;width:76%;min-width:0;text-wrap:balance;overflow-wrap:break-word}
 .fly::before{content:"";position:absolute;inset:7%;border:1.5px solid currentColor;opacity:.45;border-radius:2px 6px 6px 2px}
 .fly::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 62%);background-size:250% 100%;animation:gleam 1.1s ease .45s both}
 @keyframes gleam{from{background-position:120% 0}to{background-position:-30% 0}}
@@ -422,7 +423,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 .shelves .book::before{top:12px;width:min(60%,28px);height:auto;aspect-ratio:1}.shelves .book::after{height:1px;left:24%;right:24%;bottom:12px;background:currentColor;opacity:.34}
 .shelves .book span,.shelves .book.later span{display:block;align-content:center;inset:43px 3px 21px;font:400 clamp(18px,1.9vw,22px)/1.13 Bonche,Georgia,serif;letter-spacing:0;padding:0;overflow-wrap:anywhere;-webkit-text-stroke:.2px currentColor}
 .shelves .book.later{opacity:.9}.shelves .book.later::after{content:none}.shelves .book .sn{top:auto;bottom:2px}.cover{padding:58px 25px 32px}.cover::before{top:15px;width:clamp(36px,16%,60px);aspect-ratio:1}
-.cover,.page.r #bt,.fly{font-family:Bonche,Georgia,serif;font-weight:400;text-wrap:balance;overflow-wrap:anywhere;word-break:normal}.cover,.page.r #bt{font-size:clamp(25px,3.8vw,34px);line-height:1.16}.page.r #bt{color:#382c23;margin:0 0 16px}.page.r #bt::after{content:'';display:block;width:32px;height:1px;margin-top:12px;background:#a59177}
+.cover,.page.r #bt,.fly-title{font-family:Bonche,Georgia,serif;font-weight:400;text-wrap:balance;overflow-wrap:anywhere;word-break:normal}.cover,.page.r #bt{font-size:clamp(25px,3.8vw,34px);line-height:1.16}.page.r #bt{color:#382c23;margin:0 0 16px}.page.r #bt::after{content:'';display:block;width:32px;height:1px;margin-top:12px;background:#a59177}
 
 #library .top{margin-inline:calc((100% - 100vw)/2);padding-inline:max(12px,env(safe-area-inset-left));justify-content:flex-end;column-gap:10px;row-gap:8px;flex-wrap:wrap}
 #library{--brand-ink:#503124;--brand-gold:#e5c789}
@@ -1248,9 +1249,22 @@ addEventListener("resize",()=>{const p=innerWidth<620;if(p!==lastPer){lastPer=p;
 
 let opener=null,busy=false;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function target(){const W=innerWidth,H=innerHeight,w=Math.min(W*.58,250),h=w*1.56;return{x:(W-w)/2,y:(H-h)/2,w,h}}
-function fitText(el,min){el.style.fontSize="";let fs=parseFloat(getComputedStyle(el).fontSize),k=0;while(el.scrollWidth>el.clientWidth+1&&fs>(min||11)&&k++<40){fs-=1;el.style.fontSize=fs+"px"}}
-function makeFly(t,e){const f=document.createElement("div");f.className="fly";f.style.cssText=`--c:${t.c};--t:${t.x};width:${e.w}px;height:${e.h}px;font-size:${Math.round(e.w/9.5)}px`;f.textContent=t.t;document.body.appendChild(f);{let fs=Math.round(e.w/9.5),k=0;while(f.scrollWidth>f.clientWidth+1&&fs>9&&k++<40){fs--;f.style.fontSize=fs+"px"}}return f}
+function target(){
+  const W=innerWidth,H=innerHeight,w=Math.min(W*.58,H*.72/1.56,250),h=w*1.56;
+  return {x:(W-w)/2,y:(H-h)/2,w,h};
+}
+function makeFly(t,e){
+  const f=document.createElement("div"),title=document.createElement("span");
+  f.className="fly";
+  f.setAttribute("aria-hidden","true");
+  f.style.cssText=`--c:${t.c};--t:${t.x};width:${e.w}px;height:${e.h}px`;
+  title.className="fly-title";
+  title.textContent=t.t;
+  title.style.fontSize=Math.max(10,Math.round(e.w/10))+"px";
+  f.appendChild(title);
+  document.body.appendChild(f);
+  return f;
+}
 function fromRect(r,e,lift){return `perspective(1400px) translate(${r.left}px,${r.top-(lift||0)}px) scale(${r.width/e.w},${r.height/e.h}) rotateY(-62deg)`}
 function toCenter(e){return `perspective(1400px) translate(${e.x}px,${e.y}px) scale(1) rotateY(0deg)`}
 shelves.addEventListener("click",e=>{
@@ -1276,7 +1290,7 @@ shelves.addEventListener("click",e=>{
   const r=b.getBoundingClientRect(),en=target(),f=makeFly(t,en);
   b.classList.add("out");
   f.animate([{transform:fromRect(r,en,0),opacity:.9},{transform:fromRect(r,en,46),offset:.28},{transform:toCenter(en),opacity:1}],{duration:950,easing:"cubic-bezier(.55,0,.2,1)",fill:"forwards"})
-   .finished.then(()=>{show();setTimeout(()=>{f.style.transition="opacity .45s";f.style.opacity="0";setTimeout(()=>f.remove(),460)},260)});
+   .finished.then(()=>{f.remove();show()},()=>{f.remove();show()});
 });
 function closeBook(instant){
   if(open.classList.contains("hidden")&&!opener)return;
@@ -1289,7 +1303,7 @@ function closeBook(instant){
   if(!b||instant===true||reduce||!Element.prototype.animate){done();return}
   const t=T[+b.dataset.i],en=target(),f=makeFly(t,en),r=b.getBoundingClientRect();
   f.animate([{transform:toCenter(en)},{transform:fromRect(r,en,46),offset:.72},{transform:fromRect(r,en,0)}],{duration:800,easing:"cubic-bezier(.5,0,.25,1)",fill:"forwards"})
-   .finished.then(()=>{done();f.remove()});
+   .finished.catch(()=>{}).finally(()=>{f.remove();done()});
 }
 $("#close").addEventListener("click",()=>closeBook());
 try{tg&&tg.BackButton&&tg.BackButton.onClick(()=>{if(!open.classList.contains("hidden"))closeBook();else if(curLand)showLands();else if(scC&&scView!=="main"&&!$("#vScene").classList.contains("hidden"))showScene(scC,"main");else if(curCountry)showPlanet()})}catch(_){}
