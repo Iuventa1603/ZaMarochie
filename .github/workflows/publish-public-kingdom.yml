@@ -31,12 +31,16 @@ jobs:
         with:
           persist-credentials: false
       - name: Ensure preview validation tool is available
-        run: command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/zam-audio"
+          "$RUNNER_TEMP/zam-audio/bin/pip" install --disable-pip-version-check mutagen==1.47.0
+          echo "$RUNNER_TEMP/zam-audio/bin" >> "$GITHUB_PATH"
       - name: Validate and publish only public assets
         run: |
           python3 - <<'PY'
           import datetime, hashlib, json, mimetypes, os, re, subprocess, urllib.parse, urllib.request, urllib.error
           from pathlib import Path
+          from mutagen.mp3 import MP3
           old = 'https://iuventa1603.github.io/ZaMarochie/'
           web = 'https://zamarochie-kingdom-web.website.yandexcloud.net/'
           endpoint = 'https://storage.yandexcloud.net/zamarochie-kingdom-web/'
@@ -56,7 +60,7 @@ jobs:
               if name not in tracked or path.is_symlink() or not path.is_file():
                   raise ValueError('Missing or unsafe public file: '+name)
               if name.endswith('.mp3'):
-                  seconds = float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',name]))
+                  seconds = MP3(name).info.length
                   if not 0 < seconds <= 185:
                       raise ValueError('Audio is not a short preview or intro: '+name)
           print('Validated '+str(len(public))+' public files. No full recordings, diploma originals, secrets or bot source are published.')
