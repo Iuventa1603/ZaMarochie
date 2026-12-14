@@ -40,6 +40,7 @@ jobs:
           python3 - <<'PY'
           import datetime, hashlib, json, mimetypes, os, re, subprocess, urllib.parse, urllib.request, urllib.error
           from pathlib import Path
+          import base64
           from mutagen.mp3 import MP3
           old = 'https://iuventa1603.github.io/ZaMarochie/'
           web = 'https://zamarochie-kingdom-web.website.yandexcloud.net/'
@@ -71,10 +72,18 @@ jobs:
           with urllib.request.urlopen(req, timeout=30) as r:
               jwt = json.load(r)['value']
           print('::add-mask::'+jwt, flush=True)
+          part=jwt.split('.')[1]
+          claims=json.loads(base64.urlsafe_b64decode(part+'='*(-len(part)%4)))
+          print('OIDC identity:', json.dumps({k:claims.get(k) for k in ('iss','aud','sub','repository','ref')}))
           params = {'grant_type':'urn:ietf:params:oauth:grant-type:token-exchange','requested_token_type':'urn:ietf:params:oauth:token-type:access_token','audience':'aje6066fpno5r0efef2r','subject_token':jwt,'subject_token_type':'urn:ietf:params:oauth:token-type:id_token'}
           req = urllib.request.Request('https://auth.yandex.cloud/oauth/token',data=urllib.parse.urlencode(params).encode(),headers={'Content-Type':'application/x-www-form-urlencoded'})
-          with urllib.request.urlopen(req,timeout=30) as r:
-              token=json.load(r)['access_token']
+          try:
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  token=json.load(r)['access_token']
+          except urllib.error.HTTPError as e:
+              try: code=json.loads(e.read()).get('error','unknown')
+              except Exception: code='unknown'
+              raise RuntimeError('Cloud token exchange rejected: '+str(e.code)+' '+str(code)) from None
           print('::add-mask::'+token, flush=True)
           def put(name, data, content_type):
               url=endpoint+urllib.parse.quote(name,safe='/')
