@@ -40,6 +40,7 @@ jobs:
           python3 - <<'PY'
           import datetime, hashlib, json, mimetypes, os, re, subprocess, urllib.parse, urllib.request, urllib.error
           from pathlib import Path
+          import xml.etree.ElementTree as ET
           import base64
           from mutagen.mp3 import MP3
           old = 'https://iuventa1603.github.io/ZaMarochie/'
@@ -93,17 +94,26 @@ jobs:
               with urllib.request.urlopen(urllib.request.Request(url,method='HEAD'),timeout=30) as r:
                   if int(r.headers['Content-Length']) != len(data): raise RuntimeError('Size mismatch: '+name)
               print('Published '+name)
+          # One paginated listing instead of hundreds of network requests.
+          existing={}
+          continuation=None
+          while True:
+              query={'list-type':'2'}
+              if continuation: query['continuation-token']=continuation
+              with urllib.request.urlopen(endpoint+'?'+urllib.parse.urlencode(query),timeout=30) as resp:
+                  listing=ET.fromstring(resp.read())
+              for entry in listing.findall('{*}Contents'):
+                  existing[entry.findtext('{*}Key')]=(entry.findtext('{*}ETag') or '').strip('"')
+              if listing.findtext('{*}IsTruncated')!='true': break
+              continuation=listing.findtext('{*}NextContinuationToken')
+              if not continuation: raise RuntimeError('Listing pagination incomplete')
+          print('Cloud access verified. Existing public objects:',len(existing),flush=True)
           changed=0
           for name in sorted(public,key=lambda p:(p in {'index.html','catalog.json','site/index.html'},p)):
               data=Path(name).read_bytes()
               if name.endswith(('.html','.json')):
                   data=data.replace(old.encode(),web.encode())
-              url=endpoint+urllib.parse.quote(name,safe='/')
-              try:
-                  with urllib.request.urlopen(urllib.request.Request(url,method='HEAD'),timeout=25) as r:
-                      if r.headers.get('ETag','').strip('"') == hashlib.md5(data).hexdigest(): continue
-              except urllib.error.HTTPError as e:
-                  if e.code != 404: raise
+              if existing.get(name)==hashlib.md5(data).hexdigest(): continue
               ctype={'html':'text/html; charset=utf-8','json':'application/json; charset=utf-8','woff':'font/woff','mp3':'audio/mpeg','webp':'image/webp'}.get(name.rsplit('.',1)[-1],mimetypes.guess_type(name)[0] or 'application/octet-stream')
               put(name,data,ctype)
               changed+=1
