@@ -15,7 +15,7 @@
 const https = require("node:https");
 
 const API = process.env.MAX_API_URL || "https://platform-api2.max.ru";
-const APP_URL = "https://iuventa1603.github.io/ZaMarochie/";
+const APP_URL = "https://zamarochie-kingdom-web.website.yandexcloud.net/";
 const PICTURE = APP_URL + "poster-v.jpg";
 
 const WELCOME =
