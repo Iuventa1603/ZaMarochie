@@ -1,0 +1,100 @@
+name: Publish public kingdom to Yandex Cloud
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'catalog.json'
+      - 'map/**'
+      - 'scenes/**'
+      - 'site/index.html'
+      - 'site/docs/*.html'
+      - '*.woff'
+      - '*.mp3'
+      - '*.mp4'
+      - '*.jpg'
+      - '*.png'
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: zamarochie-public-web
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Iuventa1603/ZaMarochie'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Ensure preview validation tool is available
+        run: command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+      - name: Validate and publish only public assets
+        run: |
+          python3 - <<'PY'
+          import datetime, hashlib, json, mimetypes, os, re, subprocess, urllib.parse, urllib.request, urllib.error
+          from pathlib import Path
+          old = 'https://iuventa1603.github.io/ZaMarochie/'
+          web = 'https://zamarochie-kingdom-web.website.yandexcloud.net/'
+          endpoint = 'https://storage.yandexcloud.net/zamarochie-kingdom-web/'
+          tracked = set(subprocess.check_output(['git','ls-files','-z']).decode().rstrip('\0').split('\0'))
+          public = {'index.html','catalog.json','site/index.html','bonche.woff','callysto.woff','kalissa.woff','flight-720.mp4','flight-v.mp4','poster.jpg','poster-v.jpg','zamarochie-logo-final-transparent.png','zamarochie-logo-final.jpg','intro-horizontal.mp3','intro-vertical.mp3','site/docs/oferta.html','site/docs/politika.html','site/docs/soglasie.html','site/docs/soglashenie.html'}
+          public.update(p for p in tracked if re.fullmatch(r'(map|scenes)/[a-zA-Z0-9_.-]+[.](webp|jpg|png)',p))
+          catalog = json.loads(Path('catalog.json').read_text())
+          for tale in catalog['tales']:
+              preview = tale.get('preview') or ''
+              if not preview:
+                  continue
+              if not re.fullmatch(r'(preview[0-9]+|[a-z0-9-]+-preview)[.]mp3',preview):
+                  raise ValueError('Unapproved preview filename')
+              public.add(preview)
+          for name in public:
+              path = Path(name)
+              if name not in tracked or path.is_symlink() or not path.is_file():
+                  raise ValueError('Missing or unsafe public file: '+name)
+              if name.endswith('.mp3'):
+                  seconds = float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',name]))
+                  if not 0 < seconds <= 185:
+                      raise ValueError('Audio is not a short preview or intro: '+name)
+          print('Validated '+str(len(public))+' public files. No full recordings, diploma originals, secrets or bot source are published.')
+          # Exchange short-lived GitHub identity; no permanent cloud key.
+          audience = 'https://github.com/Iuventa1603'
+          oidc_url = os.environ['ACTIONS_ID_TOKEN_REQUEST_URL'] + '&' + urllib.parse.urlencode({'audience':audience})
+          req = urllib.request.Request(oidc_url, headers={'Authorization':'Bearer '+os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              jwt = json.load(r)['value']
+          print('::add-mask::'+jwt, flush=True)
+          params = {'grant_type':'urn:ietf:params:oauth:grant-type:token-exchange','requested_token_type':'urn:ietf:params:oauth:token-type:access_token','audience':'aje6066fpno5r0efef2r','subject_token':jwt,'subject_token_type':'urn:ietf:params:oauth:token-type:id_token'}
+          req = urllib.request.Request('https://auth.yandex.cloud/oauth/token',data=urllib.parse.urlencode(params).encode(),headers={'Content-Type':'application/x-www-form-urlencoded'})
+          with urllib.request.urlopen(req,timeout=30) as r:
+              token=json.load(r)['access_token']
+          print('::add-mask::'+token, flush=True)
+          def put(name, data, content_type):
+              url=endpoint+urllib.parse.quote(name,safe='/')
+              req=urllib.request.Request(url,data=data,method='PUT',headers={'Authorization':'Bearer '+token,'Content-Type':content_type})
+              with urllib.request.urlopen(req,timeout=60) as r:
+                  if r.status not in (200,201,204): raise RuntimeError('Upload failed: '+name)
+              with urllib.request.urlopen(urllib.request.Request(url,method='HEAD'),timeout=30) as r:
+                  if int(r.headers['Content-Length']) != len(data): raise RuntimeError('Size mismatch: '+name)
+              print('Published '+name)
+          changed=0
+          for name in sorted(public,key=lambda p:(p in {'index.html','catalog.json','site/index.html'},p)):
+              data=Path(name).read_bytes()
+              if name.endswith(('.html','.json')):
+                  data=data.replace(old.encode(),web.encode())
+              url=endpoint+urllib.parse.quote(name,safe='/')
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,method='HEAD'),timeout=25) as r:
+                      if r.headers.get('ETag','').strip('"') == hashlib.md5(data).hexdigest(): continue
+              except urllib.error.HTTPError as e:
+                  if e.code != 404: raise
+              ctype={'html':'text/html; charset=utf-8','json':'application/json; charset=utf-8','woff':'font/woff','mp3':'audio/mpeg','webp':'image/webp'}.get(name.rsplit('.',1)[-1],mimetypes.guess_type(name)[0] or 'application/octet-stream')
+              put(name,data,ctype)
+              changed+=1
+          marker=json.dumps({'updated_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'public_files':len(public),'uploaded':changed}).encode()
+          put('_deployment-status.json',marker,'application/json')
+          print('Public kingdom deployment completed successfully.')
+          PY
