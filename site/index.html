@@ -49,6 +49,13 @@
   if (window.parent !== window) {
     R('</head>', '<style>#library .map-return{top:calc(max(10px,env(safe-area-inset-top)) + 52px)}</style></head>');
   }
+
+  if (window.parent !== window && new URLSearchParams(location.search).get("layout") === "top-menu") {
+    const map = '<div class="view" id="vPlanet">';
+    R(map, map + '<a class="kingdom-home" href="https://zamarochie.ru/" target="_top">← На главную</a>');
+    R("</head>", '<style>#vPlanet .kingdom-home{display:inline-flex;align-items:center;min-height:44px;margin:0 0 4px;padding:0 12px;border:1px solid #947044;border-radius:22px;background:#253b3a;color:#f0d7ac;font:inherit;font-size:15px;text-decoration:none}#vPlanet .kingdom-home:hover,#vPlanet .kingdom-home:focus-visible{background:#324a46;border-color:#c9ad7b}#vPlanet .kingdom-home:focus-visible{outline:2px solid #f0d7ac;outline-offset:3px}</style></head>');
+  }
+
   document.open(); document.write(s); document.close();
 })();
 </script>
