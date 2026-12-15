@@ -16,6 +16,7 @@ const https = require("node:https");
 
 const API = process.env.MAX_API_URL || "https://platform-api2.max.ru";
 const APP_URL = "https://zamarochie-kingdom-web.website.yandexcloud.net/";
+const MY_STORIES_URL = "https://zamarochie.ru/my-stories";
 const PICTURE = APP_URL + "poster-v.jpg";
 
 const WELCOME =
@@ -91,17 +92,20 @@ async function max(method, path, body) {
 }
 
 // ---------- сообщения ----------
+const myStoriesButton = { type: "link", text: "Мои сказки", url: MY_STORIES_URL };
+
 function keyboard(text) {
+  if (!text) return { type: "inline_keyboard", payload: { buttons: [[myStoriesButton]] } };
   const button = process.env.BOT_USERNAME
     ? { type: "open_app", text, web_app: process.env.BOT_USERNAME }
     : { type: "link", text, url: APP_URL };
-  return { type: "inline_keyboard", payload: { buttons: [[button]] } };
+  return { type: "inline_keyboard", payload: { buttons: [[button], [myStoriesButton]] } };
 }
 
 async function send(chatId, text, opts = {}) {
   const attachments = [];
   if (opts.picture) attachments.push({ type: "image", payload: { url: PICTURE } });
-  if (opts.button) attachments.push(keyboard(opts.button));
+  if (opts.button || opts.myStories) attachments.push(keyboard(opts.button));
   const path = `/messages?chat_id=${encodeURIComponent(chatId)}`;
   let res = await max("POST", path, { text, format: "html", attachments });
   if (!res.ok && opts.picture) {
@@ -130,6 +134,10 @@ async function handleUpdate(u) {
   const low = text.toLowerCase();
   if (!chatId) return;
 
+  if (low === "/my_stories" || low === "мои сказки") {
+    await send(chatId, "Открой личный кабинет и войди с почтой, которой пользовалась на сайте.", { myStories: true });
+    return;
+  }
   if (low === "/start" || low === "начать" || low === "старт" || low === "/help") {
     await send(chatId, WELCOME, { picture: true, button: "Открыть дверь" });
     return;

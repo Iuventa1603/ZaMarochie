@@ -13,7 +13,8 @@
 // Подключение: после публикации один раз открыть в браузере
 //   https://<адрес-воркера>/setup?key=<WEBHOOK_SECRET>
 
-const APP_URL = "https://iuventa1603.github.io/ZaMarochie/";
+const APP_URL = "https://zamarochie-kingdom-web.website.yandexcloud.net/";
+const MY_STORIES_URL = "https://zamarochie.ru/my-stories";
 const PICTURE = APP_URL + "poster-v.jpg";
 // Сначала большая модель (лучше понимает русский), при сбое — модель поменьше
 const AI_MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"];
@@ -157,8 +158,10 @@ const CRISIS_TEXT =
   "Пожалуйста, позвони прямо сейчас: <b>112</b> — экстренная помощь, или напиши кому-то из близких, чтобы он был рядом. " +
   "Ты не обязана справляться с этим одна.";
 
+const myStoriesButton = { text: "📚 Мои сказки", url: MY_STORIES_URL };
+
 const openButton = (text = "Открыть дверь") => ({
-  inline_keyboard: [[{ text, web_app: { url: APP_URL } }]],
+  inline_keyboard: [[{ text, web_app: { url: APP_URL } }], [myStoriesButton]],
 });
 
 // кнопки под предложенной сказкой: открыть сразу книгу, послушать отрывок прямо здесь, погулять по королевству
@@ -259,6 +262,15 @@ async function handle(update, env) {
   const chat = msg.chat.id;
   const text = (msg.text || "").trim();
   const low = text.toLowerCase();
+
+  if (msg.chat.type === "private" && (low === "/my_stories" || low === "мои сказки")) {
+    await tg(env, "sendMessage", {
+      chat_id: chat,
+      text: "Открой личный кабинет и войди с почтой, которой пользовалась на сайте.",
+      reply_markup: { inline_keyboard: [[myStoriesButton]] },
+    });
+    return;
+  }
 
   if (text.startsWith("/start") || text === "/help") {
     await clearHistory(env, chat);
