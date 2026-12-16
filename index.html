@@ -30,12 +30,29 @@ button:focus-visible,.book:focus-visible{outline:2px solid var(--cream);outline-
 #stage img,#stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #stage video{opacity:0}
 #stage.playing video{opacity:1}
-.plaque{position:absolute;left:var(--pl,calc(815/1920*100%));top:var(--pt,calc(392/1080*100%));width:var(--pw,calc(140/1920*100%));height:var(--ph,calc(56/1080*100%));display:grid;place-items:center;text-align:center;font-family:Kalissa,cursive;font-size:calc(var(--u)*var(--pf,23));line-height:.95;color:#3f2716;-webkit-text-stroke:calc(var(--u)*.4) #3f2716;text-shadow:0 1px 0 rgba(255,235,200,.45);transition:opacity .35s}
-.handle{position:absolute;left:var(--hl,calc(958/1920*100%));top:var(--ht,calc(522/1080*100%));width:var(--hw,calc(90/1920*100%));height:var(--hh,calc(90/1080*100%));border:0;border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.8),rgba(255,214,140,0) 65%);animation:glow 2.4s ease-in-out infinite}
-@keyframes glow{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
-#stage.v{--pl:calc(550/1080*100%);--pt:calc(640/1920*100%);--pw:calc(230/1080*100%);--ph:calc(120/1920*100%);--pf:36;--hl:calc(795/1080*100%);--ht:calc(890/1920*100%);--hw:calc(110/1080*100%);--hh:calc(110/1920*100%)}
-#stage.playing .plaque,#stage.playing .handle{opacity:0;pointer-events:none}
-.hint{position:absolute;left:50%;bottom:max(6vh,24px);transform:translateX(-50%);padding:10px 22px;border-radius:30px;background:rgba(20,14,10,.55);backdrop-filter:blur(4px);font-size:17px;letter-spacing:.02em;white-space:nowrap;transition:opacity .4s}
+#stage .door{position:absolute;top:13%;height:68%;width:19%;border:0;background:none;color:var(--cream);padding:0}
+.door.women{left:24.6%}.door.men{left:56.2%}
+.door-label{position:absolute;inset:3% 0 auto;height:13%;display:grid;place-content:center;font:calc(var(--u)*43)/1.02 Bonche,Georgia,serif;text-shadow:0 2px 3px #241003}
+.door-inscription{position:absolute;left:50%;top:46.5%;transform:translate(-50%,-50%);white-space:nowrap;font:calc(var(--u)*34)/1 Kalissa,Georgia,serif}
+.women .door-inscription{color:#542b15;-webkit-text-stroke:.025em currentColor;text-shadow:0 1px 1px #ffcf95a0}
+.men .door-inscription{left:54%;top:45.8%;font-size:calc(var(--u)*27);line-height:.92;color:#ffe0a6;text-shadow:0 1px 3px #44200d}
+.handle-glow{position:absolute;left:77%;top:61%;width:24%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd68cc9,transparent 65%);opacity:.65}
+.door:is(:hover,:focus-visible) .handle-glow{opacity:1}
+#stage.v .door{top:10%;width:35%;height:55%}
+#stage.v .women{left:8%}#stage.v .men{left:59%}
+#stage.v .door-label{top:1.4%;height:14%;font-size:calc(var(--u)*44)}
+#stage.v .door-inscription{top:45.8%;font-size:calc(var(--u)*35)}
+#stage.v .men .door-inscription{left:56%;font-size:calc(var(--u)*31)}
+#stage.v .handle-glow{top:59%}
+#stage.playing .door{visibility:hidden}
+#stage .door-fog{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 30% 65%,#f4dbc3,transparent 70%),radial-gradient(ellipse at 70% 42%,#ead4bf,transparent 74%)}
+#stage.playing .door-fog{animation:doorFog 1.15s ease both}
+@keyframes doorFog{0%,100%{opacity:0}40%{opacity:.94}}
+.hint{position:absolute;left:50%;bottom:max(6vh,24px);transform:translateX(-50%);padding:6px 16px;border:1px solid #e8b77c60;border-radius:24px;background:#673c27e6;color:#ffe8c7;backdrop-filter:blur(4px);font-size:17px;white-space:nowrap}
+#men-map{overflow:auto;background:#181b15;text-align:center;padding:clamp(16px,4vw,36px);display:grid;justify-items:center;align-content:start;gap:14px}
+#men-map h1,#men-map p{margin:0}#men-map img{display:block;width:min(100%,1080px);border:1px solid #9a7946;border-radius:12px}
+#men-map button{padding:9px 16px;border:1px solid #9a7946;border-radius:22px;background:#483622}
+@media(prefers-reduced-motion:reduce){#stage.playing .door-fog{animation:none}}
 .corner{position:absolute;right:max(3vw,14px);bottom:max(3vh,14px);min-height:44px;padding:8px 18px;border:1px solid rgba(246,220,176,.45);border-radius:30px;background:rgba(20,14,10,.45);font-size:15px}
 #intro.playing .hint{opacity:0}
 
@@ -457,13 +474,21 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 
 <section id="intro" class="scene">
   <div id="stage">
-    <img id="poster" src="poster.jpg" alt="Уютная комната: резная дверь, лампа, на коврике спит кот">
-    <video id="vid" playsinline preload="auto" poster="poster.jpg"></video>
-    <div class="plaque" aria-hidden="true">Тебя здесь<br>уже ждут</div>
-    <button class="handle" id="handle" aria-label="Нажать на ручку и открыть дверь"></button>
+    <img id="poster" src="map/entrance-landscape.jpg" alt="Две двери ЗаМарочья, лампа и спящий кот">
+    <video id="vid" playsinline preload="auto"></video>
+    <button class="door women" id="women-door" aria-label="Для неё — Женское королевство"><span class="door-label">Женское<br>королевство</span><span class="door-inscription">Для неё</span><span class="handle-glow" aria-hidden="true"></span></button>
+    <button class="door men" id="men-door" aria-label="Для него — Мужское королевство"><span class="door-label">Мужское<br>королевство</span><span class="door-inscription">Для<br>него</span><span class="handle-glow" aria-hidden="true"></span></button>
+    <div class="door-fog" aria-hidden="true"></div>
   </div>
-  <div class="hint">нажми на ручку двери</div>
+  <div class="hint">Чтобы войти, нажми на ручку двери</div>
   <button class="corner" id="skip">Пропустить заставку</button>
+</section>
+
+<section id="men-map" class="scene hidden" aria-hidden="true" inert>
+  <h1 tabindex="-1">Мужское королевство</h1>
+  <img src="map/men-kingdom.jpg" alt="Карта мужского королевства с замком, лесом, рекой и дорогами" loading="lazy">
+  <p>Первые места и сказки готовятся.</p>
+  <button id="men-back" type="button">К дверям</button>
 </section>
 
 <button class="gsnd" id="gsnd" type="button" aria-label="Выключить звук" aria-pressed="false">🔊</button>
@@ -601,29 +626,27 @@ if(tg){try{tg.ready();tg.expand()}catch(e){}}
 const introVoice=$("#introVoice");
 const intro=$("#intro"),stage=$("#stage"),vid=$("#vid"),lib=$("#library"),open=$("#open");
 
-/* сцена двери «покрывает» экран, фокус — на двери */
-/* на телефоне в портрете — вертикальное видео 9:16, иначе горизонтальное */
-let V=null;
+const menMap=$("#men-map");
+let destination="women", V=null;
 function fit(){
-  const W=innerWidth,H=innerHeight,nv=W/H<.9,r=nv?9/16:16/9;
+  const W=innerWidth,H=innerHeight,nv=W<H;
   if(nv!==V&&!intro.classList.contains("playing")){
     V=nv;stage.classList.toggle("v",V);
-    $("#poster").src=V?"poster-v.jpg":"poster.jpg";
-    vid.poster=V?"poster-v.jpg":"poster.jpg";
+    $("#poster").src=V?"map/entrance-portrait.jpg":"map/entrance-landscape.jpg";
+    vid.poster=V?"map/entrance-portrait.jpg":"map/entrance-landscape.jpg";
     vid.src=V?"flight-v.mp4":"flight-720.mp4";
     introVoice.src=V?"intro-vertical.mp3":"intro-horizontal.mp3";
   }
-  let w=W,h=W/r; if(h<H){h=H;w=H*r}
-  const fx=V?665/1080:885/1920,fy=V?.45:.5;
-  let x=W/2-w*fx; x=Math.min(0,Math.max(W-w,x));
-  let y=H/2-h*fy; y=Math.min(0,Math.max(H-h,y));
-  stage.style.cssText=`width:${w}px;height:${h}px;left:${x}px;top:${y}px`;
+  const r=V?941/1671:1672/941;
+  const w=Math.min(W,H*r),h=w/r;
+  stage.style.cssText=`width:${w}px;height:${h}px;left:${(W-w)/2}px;top:${(H-h)/2}px`;
   document.documentElement.style.setProperty("--u",(w/(V?1080:1920))+"px");
 }
 const ro=new ResizeObserver(fit);ro.observe(document.body);fit();
 let gone=false;
-function play(){
-  if(intro.classList.contains("playing"))return;
+function play(kingdom){
+  if(gone||intro.classList.contains("playing"))return;
+  destination=kingdom;
   intro.classList.add("playing");stage.classList.add("playing");
   vid.currentTime=0;
   vid.muted=true;
@@ -642,6 +665,15 @@ function toShelf(fast){
   if(gone)return;gone=true;
   const q=fast===true;
   if(q){introVoice.pause();vid.pause()}
+  if(destination==="men"){
+    intro.classList.add("hidden");
+    intro.inert=true;
+    menMap.classList.remove("hidden");
+    menMap.inert=false;
+    menMap.setAttribute("aria-hidden","false");
+    menMap.querySelector("h1").focus();
+    return;
+  }
   sparkle();
   intro.classList.add("leaving");
   requestAnimationFrame(()=>shine.classList.add("on"));
@@ -651,6 +683,11 @@ function toShelf(fast){
   tids.push(setTimeout(()=>lib.classList.remove("enter"),q?3200:4300));
 }
 function again(){
+  destination="women";
+  intro.inert=false;
+  menMap.classList.add("hidden");
+  menMap.inert=true;
+  menMap.setAttribute("aria-hidden","true");
   introVoice.pause();
   gone=false;try{kintroSkip();kplayed=false;kwrap.classList.add("scroll");kwrap.classList.remove("unroll")}catch(_){}closeBook(true);tids.forEach(clearTimeout);tids=[];
   shine.classList.remove("on");shine.innerHTML="";lib.classList.remove("enter");
@@ -658,8 +695,9 @@ function again(){
   lib.classList.add("hidden");lib.setAttribute("aria-hidden","true");
   vid.pause();vid.currentTime=0;fit();
 }
-$("#handle").addEventListener("click",play);
-$("#poster").addEventListener("click",play);
+$("#women-door").addEventListener("click",()=>play("women"));
+$("#men-door").addEventListener("click",()=>play("men"));
+$("#men-back").addEventListener("click",()=>{again();$("#men-door").focus()});
 vid.addEventListener("ended",()=>toShelf());
 $("#skip").addEventListener("click",()=>toShelf(true));
 $("#again").addEventListener("click",again);
