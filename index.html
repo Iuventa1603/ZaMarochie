@@ -645,7 +645,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
   }
   function show(place, source) {
     hideTooltip(activePin);
-    if (place.id === 'palace' || place.id === 'radost') {
+    if (['palace', 'radost', 'mamino'].includes(place.id)) {
       root.dispatchEvent(new CustomEvent('tsarstvo:scene', {detail: {source, place}}));
       return;
     }
@@ -1175,14 +1175,20 @@ const craftStops = [
   ["vdohnovensk","Заготовка на верстаке", [65,49,65],[71,50,64],[46,54,78],[47,50,58]],
   ["blagodarsk","Гусли у тёплого окна", [49,54,66],[50,51,58],[52,60,78],[49,54,63]]
 ];
-function craftScene(place){
-  const frame=(suffix,index,links)=>({img:`scenes/sloboda-${index}-${suffix}.jpg`,ratio:suffix==="w"?16/9:9/16,links});
+const fatherStops = [
+  ["rostok","Саженец наследия", [25,73,94],[16,65,81],[40,56,96],[46,55,84]],
+  ["ozhidansk","Угол опоры", [55,27,36],[62,31,37],[47,61,94],[43,60,79]],
+  ["mayachny","Печь-лежанка", [27,52,45],[16,49,44],[44,58,87],[53,60,77]],
+  ["pervotsvet","Люлька наследника", [49,62,72],[52,55,65],[51,58,87],[49,56,71]]
+];
+function illustratedPlace(place, asset, stops){
+  const frame=(suffix,index,links)=>({img:`scenes/${asset}-${index}-${suffix}.jpg`,ratio:suffix==="w"?16/9:9/16,links});
   const link=([x,y,captionY],label)=>[x,y,label,captionY];
-  const overview=(suffix,position)=>frame(suffix,1,Object.fromEntries(craftStops.map(stop=>[
+  const overview=(suffix,position)=>frame(suffix,1,Object.fromEntries(stops.map(stop=>[
     stop[0],link(stop[position],place.corners.find(corner=>corner.id===stop[0]).title)
   ])));
   const views={main:{title:place.title,about:place.description,w:overview("w",2),t:overview("t",3)}};
-  craftStops.forEach(([id,label,,,wide,tall],index)=>{
+  stops.forEach(([id,label,,,wide,tall],index)=>{
     const corner=place.corners.find(item=>item.id===id);
     views[id]={title:corner.title,about:corner.topic,w:frame("w",index+2,{__craft:link(wide,label)}),
       t:frame("t",index+2,{__craft:link(tall,label)})};
@@ -1200,7 +1206,10 @@ $("#tsarstvo").addEventListener("tsarstvo:scene", ({detail})=>{
   lib.classList.remove("hidden");
   lib.setAttribute("aria-hidden","false");
   $("#subs").hidden=true;
-  showScene(detail.place.id==="palace"?menPalace:craftScene(detail.place));
+  const place=detail.place;
+  if(place.id==="palace")showScene(menPalace);
+  else if(place.id==="mamino")showScene(illustratedPlace(place,"fathers-terem",fatherStops));
+  else showScene(illustratedPlace(place,"sloboda",craftStops));
 });
 function returnToMenMap(){
   showPlanet();
