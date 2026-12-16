@@ -307,6 +307,13 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .sspot:hover b,.sspot:focus-visible b{background:linear-gradient(180deg,#fff6df,#f3dfb3)}
 .sspot.go b{color:#1e3a5a;background:linear-gradient(180deg,#eef6ff,#d3e6f7);border-color:rgba(70,110,160,.5)}
 .sspot.go b::before,.sspot.go b::after{background:#d3e6f7;border-color:rgba(70,110,160,.5)}
+.swrap.men-palace .sspots{container-type:size}
+.men-palace .sspot.go i{background:radial-gradient(circle,#fff6db,#d6a960 45%,transparent 72%);box-shadow:0 0 15px 3px #d6a96073}
+.men-palace .sspot.go b{color:#f4dda9;background:#3b251a;border-color:#a47b46;text-align:center;box-shadow:0 3px 10px #24140eb3}
+.men-palace .sspot.go:is(:hover,:focus-visible) b{background:#513522;border-color:#d8b576}
+.men-palace .sspot.go b::before,.men-palace .sspot.go b::after{display:none}
+.men-palace .sspot.go.caption-below{width:44px;height:44px;justify-content:center}
+.men-palace .sspot.go.caption-below b{position:absolute;left:50%;top:calc(50% + var(--caption-offset));transform:translate(-50%,-50%);max-width:76vw}
 .klbl{padding:3px 10px 4px;border-radius:6px;font-size:14px}
 .klbl.castle{font-size:16px;color:#5a2a10;background:linear-gradient(180deg,#fff1c9,#f0cf8a)}
 .klbl.hid{opacity:0!important;pointer-events:none}
@@ -1144,13 +1151,13 @@ const palaceStops = [
   ["main", "Кремлёвский двор", "Войти в Царские палаты", "zamok", [58,51], [53,52]],
   ["gallery", "Парадные сени", "Подняться по парадной лестнице", "galereya", [50,70], [50,65]],
   ["door", "У резной двери", "Открыть Книжную палату", "galereya", [57,56], [64,54]],
-  ["library", "Государева книжная палата", "Подойти к царскому сундуку", "biblioteka", [50,69], [50,67]],
-  ["chest", "Царский сундук", "Взять ключ от всех сказок", "sunduk", [50,53], [50,56]]
+  ["library", "Государева книжная палата", "Подойти к царскому сундуку", "biblioteka", [50,69,94], [50,67,80]],
+  ["chest", "Царский сундук", "Взять ключ от всех сказок", "sunduk", [50,53,64], [50,56,65]]
 ];
 const menPalace = {id:"__menPalace", name:"Царские палаты", sub:"", scene:{views:Object.fromEntries(
   palaceStops.map(([id,title,label,sound,wide,tall],index)=>{
     const target=palaceStops[index+1]?.[0]||"__key";
-    const frame=(suffix,ratio,[x,y])=>({img:`scenes/tsar-palace-${index+1}-${suffix}.jpg`,ratio,links:{[target]:[x,y,label]}});
+    const frame=(suffix,ratio,[x,y,captionY])=>({img:`scenes/tsar-palace-${index+1}-${suffix}.jpg`,ratio,links:{[target]:[x,y,label,captionY]}});
     return [id,{title,sound,backTo:palaceStops[index-1]?.[0],w:frame("w",16/9,wide),t:frame("t",9/16,tall)}];
   })
 )}};
@@ -1197,12 +1204,17 @@ function fxHTML(list){let h="";
   return h}
 function showScene(C,view){
   scC=C;scView=view||"main";const S=C.scene,VV=S.views[scView],V=scV(),wide=innerWidth>=900;
+  swrap.classList.toggle("men-palace",C===menPalace);
   swrap.style.aspectRatio=String(V.ratio||1);swrap.style.setProperty("--ar",V.ratio||1);
   sstage.classList.remove("dive");sstage.style.transform="";sstage.style.transformOrigin="";
   simg.src=V.img;if(V.hi){const want=V.hi,im=new Image();im.onload=()=>{if(scC===C&&scV().hi===want)simg.src=want};setTimeout(()=>{im.src=want},1500)}
   const cities=LANDS.filter(l=>l.country===C.id),cls=x=>x>78?" r":x<20?" l":"";
   sspots.innerHTML=cities.filter(l=>V.spots&&V.spots[l.id]).map(l=>{const [x,y]=V.spots[l.id];return `<button class="sspot${cls(x)}" data-l="${esc(l.id)}" style="left:${x}%;top:${y}%"><i></i><b>${esc(l.name)}</b></button>`}).join("")+
-    Object.entries(V.links||{}).map(([to,[x,y,t]])=>`<button class="sspot go${cls(x)}" data-go="${esc(to)}" style="left:${x}%;top:${y}%"><i></i><b>${esc(t)} →</b></button>`).join("");
+    Object.entries(V.links||{}).map(([to,[x,y,t,captionY]])=>{
+      const separate=C===menPalace&&Number.isFinite(captionY);
+      const offset=separate?`;--caption-offset:${captionY-y}cqh`:"";
+      return `<button class="sspot go${cls(x)}${separate?" caption-below":""}" data-go="${esc(to)}" style="left:${x}%;top:${y}%${offset}"><i></i><b>${esc(t)} →</b></button>`;
+    }).join("");
   sfx.innerHTML=fxHTML(V.fx);
   $("#sName").textContent=VV.title||S.title||C.name;$("#sSub").textContent=VV.about||S.about||C.sub;$("#sAudience").textContent=C.audience||C.sub;
   $("#scBack").hidden=scView==="main"&&C!==menPalace;
