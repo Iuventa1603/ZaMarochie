@@ -250,6 +250,9 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .simg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;animation:breathe 18s ease-in-out infinite alternate}
 @keyframes breathe{to{transform:scale(1.035)}}
 .sspots{position:absolute;inset:0}
+#subs[hidden]{display:none}
+#vScene:has(#sSub[hidden]) .sspot b{white-space:normal;width:max-content;max-width:min(40vw,185px);line-height:1.2}
+@media (prefers-reduced-motion:reduce){.sspot i{animation:none}}
 .sspot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;padding:0;cursor:pointer;font:inherit}
 .sspot i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fffbe8,#ffd98a 45%,rgba(255,200,110,0) 72%);box-shadow:0 0 18px 6px rgba(255,220,140,.55);animation:spotp 2.4s ease-in-out infinite}
 .sspot:nth-child(2) i{animation-delay:.8s}.sspot:nth-child(3) i{animation-delay:1.6s}
@@ -532,7 +535,6 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 .tm-list{margin-top:16px;display:grid;gap:10px}.tm-list label{display:grid;gap:4px}.tm-list input{width:min(100%,460px)}
 .tm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:7px}
 .tm-grid button{text-align:left}.tm-dialog{width:min(95vw,620px);max-height:85svh;overflow:auto;background:#302116;color:#ffe9c3;border:1px solid var(--gold);border-radius:16px;padding:20px;margin:auto}
-.tm-subscription:not([hidden]){display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:8px 14px;border:1px solid #a87d45;border-radius:12px;color:#ffe9c3;text-decoration:none}.tm-subscription:is(:hover,:focus-visible){outline:2px solid #ffe6aa;outline-offset:2px}
 .tm-dialog::backdrop{background:#160f0cbb}.tm-dialog header{display:flex;align-items:start;gap:12px;justify-content:space-between}.tm-dialog p{margin-top:8px}
 .tm-corners{display:grid;gap:8px;margin-top:12px}.tm-corners details{border:1px solid #8e6335;border-radius:10px;padding:8px 10px}.tm-corners summary{cursor:pointer}
 @media(min-width:850px){.tm:not(.tm-bot) .tm-viewport{height:min(75svh,790px)}}
@@ -564,7 +566,6 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
     <header><h2 id="tm-title"></h2><form method="dialog"><button aria-label="Закрыть место">×</button></form></header>
     <p class="tm-description"></p>
     <div class="tm-corners"></div>
-    <a class="tm-subscription" href="https://zamarochie.ru/#biblioteka" target="_blank" rel="noopener" hidden>Смотреть варианты подписки</a>
   </dialog>
 </div>
 <script>
@@ -629,10 +630,13 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
   }
   function show(place, source) {
     hideTooltip(activePin);
+    if (place.id === 'palace') {
+      root.dispatchEvent(new CustomEvent('tsarstvo:palace', {detail: {source}}));
+      return;
+    }
     opener = source;
     find('#tm-title').textContent = place.title;
     find('.tm-description').textContent = place.description;
-    find('.tm-subscription').hidden = place.id !== 'palace';
     find('.tm-corners').replaceChildren(...place.corners.map(corner => {
       const details = document.createElement('details');
       const heading = document.createElement('summary');
@@ -688,7 +692,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
       pins[i].style.setProperty('--hit-h', height+'%');
     });
   }
-  mobile.addEventListener('change',resizeMap);
+  mobile.addEventListener('change',()=>{resizeMap();root.dispatchEvent(new Event('tsarstvo:resize'))});
   resizeMap();
   let revealRequest = 0;
   async function revealMap() {
@@ -1136,8 +1140,49 @@ try{tg&&tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(_){}
 
 /* ---------- сцена места: слои погружения (снаружи → внутри), уголки, живые детали ---------- */
 const swrap=$("#swrap"),sstage=$("#sstage"),simg=$("#simg"),sspots=$("#sspots"),sfx=$("#sfx");
+const palaceStops = [
+  ["main", "Кремлёвский двор", "Войти в Царские палаты", "zamok", [58,51], [53,52]],
+  ["gallery", "Парадные сени", "Подняться по парадной лестнице", "galereya", [50,70], [50,65]],
+  ["door", "У резной двери", "Открыть Книжную палату", "galereya", [57,56], [64,54]],
+  ["library", "Государева книжная палата", "Подойти к царскому сундуку", "biblioteka", [50,69], [50,67]],
+  ["chest", "Царский сундук", "Взять ключ от всех сказок", "sunduk", [50,53], [50,56]]
+];
+const menPalace = {id:"__menPalace", name:"Царские палаты", sub:"", scene:{views:Object.fromEntries(
+  palaceStops.map(([id,title,label,sound,wide,tall],index)=>{
+    const target=palaceStops[index+1]?.[0]||"__key";
+    const frame=(suffix,ratio,[x,y])=>({img:`scenes/tsar-palace-${index+1}-${suffix}.jpg`,ratio,links:{[target]:[x,y,label]}});
+    return [id,{title,sound,backTo:palaceStops[index-1]?.[0],w:frame("w",16/9,wide),t:frame("t",9/16,tall)}];
+  })
+)}};
+let palaceOpener;
 let scC=null,scView="main";
-function scV(){const W=innerWidth>=900;const v=scC.scene.views[scView];return W?(v.w||v.t):(v.t||v.w)}
+$("#tsarstvo").addEventListener("tsarstvo:palace", ({detail})=>{
+  palaceOpener=detail.source;
+  menMap.classList.add("hidden");
+  menMap.inert=true;
+  menMap.setAttribute("aria-hidden","true");
+  lib.classList.remove("hidden");
+  lib.setAttribute("aria-hidden","false");
+  $("#subs").hidden=true;
+  showScene(menPalace);
+});
+function returnToMenMap(){
+  showPlanet();
+  scC=null;
+  lib.classList.add("hidden");
+  lib.setAttribute("aria-hidden","true");
+  $("#subs").hidden=false;
+  menMap.classList.remove("hidden");
+  menMap.inert=false;
+  menMap.setAttribute("aria-hidden","false");
+  palaceOpener?.focus({preventScroll:true});
+}
+function sceneBack(){
+  if(scC&&scView!=="main")showScene(scC,scC.scene.views[scView].backTo||"main");
+  else if(scC===menPalace)returnToMenMap();
+  else showPlanet();
+}
+function scV(){const W=scC===menPalace ? !$("#tsarstvo").classList.contains("tm-portrait") : innerWidth>=900;const v=scC.scene.views[scView];return W?(v.w||v.t):(v.t||v.w)}
 function fxHTML(list){let h="";
   for(const f of list||[]){const s=f.s||1,pos=`left:${f.x}%;top:${f.y}%`;
     if(f.k==="steam")for(let k=0;k<3;k++)h+=`<i class="st" style="${pos};--d:${k*1.2}s;--x:${(k-1)*8}px;--sc:${s}"></i>`;
@@ -1160,13 +1205,14 @@ function showScene(C,view){
     Object.entries(V.links||{}).map(([to,[x,y,t]])=>`<button class="sspot go${cls(x)}" data-go="${esc(to)}" style="left:${x}%;top:${y}%"><i></i><b>${esc(t)} →</b></button>`).join("");
   sfx.innerHTML=fxHTML(V.fx);
   $("#sName").textContent=VV.title||S.title||C.name;$("#sSub").textContent=VV.about||S.about||C.sub;$("#sAudience").textContent=C.audience||C.sub;
-  $("#scBack").hidden=scView==="main";
-  $("#scBack").textContent=VV.back||"← К карте королевства";
+  $("#scBack").hidden=scView==="main"&&C!==menPalace;
+  $("#scBack").textContent=C===menPalace&&scView!=="main"?"← Назад":VV.back||"← К карте королевства";
   const isCastle=C.id==="__castle";
-  $("#sAudience").parentElement.hidden=isCastle;
+  $("#sAudience").parentElement.hidden=isCastle||C===menPalace;
+  $("#sSub").hidden=C===menPalace;
   $("#castleWelcome").hidden=!isCastle;
   $("#castleInfo").hidden=!isCastle;
-  if(isCastle)$("#sCorners").innerHTML="";else renderLands($("#sCorners"));
+  if(isCastle||C===menPalace)$("#sCorners").innerHTML="";else renderLands($("#sCorners"));
   const first=$("#vScene").classList.contains("hidden");
   setView("vScene");swrap.classList.remove("enter","via");void swrap.offsetWidth;
   // подлёт: на компьютере сначала панорама окрестностей, из неё камера ныряет к месту
@@ -1174,11 +1220,24 @@ function showScene(C,view){
   if(first&&via&&scView==="main"&&!reduce){$("#svia").src=via.img;swrap.style.setProperty("--fx",via.focus[0]+"%");swrap.style.setProperty("--fy",via.focus[1]+"%");swrap.style.setProperty("--fz",via.zoom);swrap.classList.add("via")}
   else swrap.classList.add("enter");
   try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
+  if(C===menPalace){
+    $("#mapReturn").hidden=true;
+    $("#scBack").focus({preventScroll:true});
+    const upcoming=palaceStops[palaceStops.findIndex(([id])=>id===scView)+1]?.[0];
+    if(upcoming){const preload=new Image();preload.src=VV.t===V?S.views[upcoming].t.img:S.views[upcoming].w.img}
+  }
   ambStart(VV.sound);
 }
 function sceneDive(id,goto){const V=scV(),p=goto?(V.links||{})[goto]:V.spots[id];
   try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred("light")}catch(_){}
-  const next=()=>goto==="__key"?keyOpen():goto?showScene(scC,goto):showLand(id);
+  if(sstage.classList.contains("dive"))return;
+  const country=scC,view=scView;
+  const next=()=>{
+    if(country!==scC||view!==scView||$("#vScene").classList.contains("hidden"))return;
+    if(goto==="__key")keyOpen();
+    else if(goto)showScene(country,goto);
+    else showLand(id);
+  };
   if(p&&!reduce){sstage.style.transformOrigin=`${p[0]}% ${p[1]}%`;sstage.style.transform="scale(2.6)";sstage.classList.add("dive");setTimeout(next,900)}else next()}
 function keyOpen(){const m=$("#keyM");m.classList.remove("hidden");requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add("on")));
   try{tg&&tg.HapticFeedback&&tg.HapticFeedback.notificationOccurred("success")}catch(_){}
@@ -1186,11 +1245,17 @@ function keyOpen(){const m=$("#keyM");m.classList.remove("hidden");requestAnimat
 function keyClose(cb){const m=$("#keyM");m.classList.remove("on");setTimeout(()=>{m.classList.add("hidden");cb&&cb()},500)}
 $("#keyStay").addEventListener("click",()=>keyClose());
 $("#keyM").addEventListener("click",e=>{if(e.target.id==="keyM")keyClose()});
-$("#keyTake").addEventListener("click",()=>keyClose(()=>{ambStop();showPlanet();setTimeout(()=>$("#subs").scrollIntoView({behavior:"smooth",block:"start"}),250)}));
+$("#keyTake").addEventListener("click",()=>keyClose(()=>{ambStop();if(scC===menPalace)$("#subs").hidden=false;else showPlanet();setTimeout(()=>$("#subs").scrollIntoView({behavior:"smooth",block:"start"}),250)}));
 sspots.addEventListener("click",e=>{const b=e.target.closest(".sspot");if(!b)return;if(b.dataset.go)sceneDive(null,b.dataset.go);else sceneDive(b.dataset.l)});
 $("#sCorners").addEventListener("click",e=>{const b=e.target.closest(".land");if(!b)return;const V=scV();if(V.spots&&V.spots[b.dataset.l]){swrap.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>sceneDive(b.dataset.l),450)}else showLand(b.dataset.l)});
-$("#scBack").addEventListener("click",()=>{if(scC&&scView!=="main")showScene(scC,scC.scene.views[scView].backTo||"main");else showPlanet()});
-addEventListener("resize",()=>{if(scC&&!$("#vScene").classList.contains("hidden")){const V=scV();if(!simg.src.includes(V.img)&&!simg.src.includes(V.hi))showScene(scC,scView)}});
+$("#scBack").addEventListener("click",sceneBack);
+function resizeScene(){
+  if(!scC||$("#vScene").classList.contains("hidden"))return;
+  const V=scV(),src=simg.getAttribute("src");
+  if(src!==V.img&&src!==V.hi)showScene(scC,scView);
+}
+addEventListener("resize",resizeScene);
+$("#tsarstvo").addEventListener("tsarstvo:resize",resizeScene);
 
 
 
@@ -1589,7 +1654,7 @@ function closeBook(instant){
    .finished.catch(()=>{}).finally(()=>{f.remove();done()});
 }
 $("#close").addEventListener("click",()=>closeBook());
-try{tg&&tg.BackButton&&tg.BackButton.onClick(()=>{if(!open.classList.contains("hidden"))closeBook();else if(curLand)showLands();else if(scC&&scView!=="main"&&!$("#vScene").classList.contains("hidden"))showScene(scC,"main");else if(curCountry)showPlanet()})}catch(_){}
+try{tg&&tg.BackButton&&tg.BackButton.onClick(()=>{if(!open.classList.contains("hidden"))closeBook();else if(scC===menPalace&&!$("#keyM").classList.contains("hidden"))keyClose();else if(scC===menPalace)sceneBack();else if(curLand)showLands();else if(scC&&scView!=="main"&&!$("#vScene").classList.contains("hidden"))showScene(scC,"main");else if(curCountry)showPlanet()})}catch(_){}
 open.addEventListener("click",e=>{if(e.target===open)closeBook()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!open.classList.contains("hidden"))closeBook()});
 
