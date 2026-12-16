@@ -45,8 +45,23 @@ button:focus-visible,.book:focus-visible{outline:2px solid var(--cream);outline-
 #stage.v .men .door-inscription{left:56%;font-size:calc(var(--u)*31)}
 #stage.v .handle-glow{top:59%}
 #stage.playing .door{visibility:hidden}
-#stage .door-fog{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 30% 65%,#f4dbc3,transparent 70%),radial-gradient(ellipse at 70% 42%,#ead4bf,transparent 74%)}
+#stage .door-fog{z-index:2;position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 30% 65%,#f4dbc3,transparent 70%),radial-gradient(ellipse at 70% 42%,#ead4bf,transparent 74%)}
 #stage.playing .door-fog{animation:doorFog 1.15s ease both}
+#stage .men-door-opening{z-index:1;display:none;position:absolute;left:59.1%;top:28.5%;width:14.7%;height:51.8%;background:#2e1a10;perspective:calc(var(--u)*720);pointer-events:none}
+#stage .men-door-opening::before{content:"";position:absolute;inset:0;background:url(map/entrance-landscape.jpg) 69.285% 59.129% / 680.272% 193.05% no-repeat;transform-origin:left center}
+#stage.v .men-door-opening{left:64.1%;top:22%;width:29.3%;height:42.6%}
+#stage.v .men-door-opening::before{background:url(map/entrance-portrait.jpg) 90.665% 38.328% / 341.297% 234.742% no-repeat}
+#stage.men-flight.playing .men-door-opening{display:block;animation:departure 1.35s linear both}
+#stage.men-flight.playing .men-door-opening::before{animation:swing-door .95s cubic-bezier(.35,.05,.3,1) both}
+#stage.men-flight.playing video{opacity:0}
+#stage.men-flight.flight-ready.playing video{animation:arrive 1.28s linear both}
+#stage.men-flight.playing .door-fog{background:radial-gradient(ellipse at 70% 55%,#f4dbc3 16%,#eacbae 38%,transparent 84%);animation:menFog 1.6s ease both}
+@keyframes swing-door{from{transform:rotateY(0)}to{transform:rotateY(76deg)}}
+@keyframes departure{0%,68%{opacity:1}100%{opacity:0}}
+@keyframes arrive{0%,55%{opacity:0}100%{opacity:1}}
+@keyframes menFog{0%,15%,100%{opacity:0}72%{opacity:.98}}
+@media(prefers-reduced-motion:reduce){#stage.men-flight.playing .men-door-opening,#stage.men-flight.playing .door-fog{display:none}#stage.men-flight.flight-ready.playing video{animation:none;opacity:1}}
+
 @keyframes doorFog{0%,100%{opacity:0}40%{opacity:.94}}
 .hint{position:absolute;left:50%;bottom:max(6vh,24px);transform:translateX(-50%);padding:6px 16px;border:1px solid #e8b77c60;border-radius:24px;background:#673c27e6;color:#ffe8c7;backdrop-filter:blur(4px);font-size:17px;white-space:nowrap}
 #men-map{overflow:auto;background:#181b15;text-align:center;padding:clamp(16px,4vw,36px);display:grid;justify-items:center;align-content:start;gap:14px}
@@ -475,6 +490,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 <section id="intro" class="scene">
   <div id="stage">
     <img id="poster" src="map/entrance-landscape.jpg" alt="Две двери ЗаМарочья, лампа и спящий кот">
+    <div class="men-door-opening" aria-hidden="true"></div>
     <video id="vid" playsinline preload="auto"></video>
     <button class="door women" id="women-door" aria-label="Для неё — Женское королевство"><span class="door-label">Женское<br>королевство</span><span class="door-inscription">Для неё</span><span class="handle-glow" aria-hidden="true"></span></button>
     <button class="door men" id="men-door" aria-label="Для него — Мужское королевство"><span class="door-label">Мужское<br>королевство</span><span class="door-inscription">Для<br>него</span><span class="handle-glow" aria-hidden="true"></span></button>
@@ -647,8 +663,12 @@ let gone=false;
 function play(kingdom){
   if(gone||intro.classList.contains("playing"))return;
   destination=kingdom;
+  const menFlight=kingdom==="men";
+  stage.classList.toggle("men-flight",menFlight);
+  stage.classList.remove("flight-ready");
   intro.classList.add("playing");stage.classList.add("playing");
-  vid.currentTime=0;
+  // At 4.3s both cuts are entirely past the light door.
+  vid.currentTime=menFlight?4.3:0;
   vid.muted=true;
   introVoice.currentTime=0;
   introVoice.muted=!ambOn;
@@ -691,13 +711,18 @@ function again(){
   introVoice.pause();
   gone=false;try{kintroSkip();kplayed=false;kwrap.classList.add("scroll");kwrap.classList.remove("unroll")}catch(_){}closeBook(true);tids.forEach(clearTimeout);tids=[];
   shine.classList.remove("on");shine.innerHTML="";lib.classList.remove("enter");
-  intro.classList.remove("hidden","playing","leaving");stage.classList.remove("playing");
+  intro.classList.remove("hidden","playing","leaving");stage.classList.remove("playing","men-flight","flight-ready");
   lib.classList.add("hidden");lib.setAttribute("aria-hidden","true");
   vid.pause();vid.currentTime=0;fit();
 }
 $("#women-door").addEventListener("click",()=>play("women"));
 $("#men-door").addEventListener("click",()=>play("men"));
 $("#men-back").addEventListener("click",()=>{again();$("#men-door").focus()});
+vid.addEventListener("timeupdate",()=>{
+  if(destination==="men"&&intro.classList.contains("playing")&&!vid.seeking&&vid.currentTime>=4.3){
+    stage.classList.add("flight-ready");
+  }
+});
 vid.addEventListener("ended",()=>toShelf());
 $("#skip").addEventListener("click",()=>toShelf(true));
 $("#again").addEventListener("click",again);
