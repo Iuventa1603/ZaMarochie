@@ -314,6 +314,14 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .men-palace .sspot.go b::before,.men-palace .sspot.go b::after{display:none}
 .men-palace .sspot.go.caption-below{width:44px;height:44px;justify-content:center}
 .men-palace .sspot.go.caption-below b{position:absolute;left:50%;top:calc(50% + var(--caption-offset));transform:translate(-50%,-50%);max-width:76vw}
+.craft-scene .sspot.go.caption-below b{left:calc(50% + var(--label-x,0px));top:calc(50% + var(--caption-offset) + var(--label-y,0px));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.craft-scene .sspot.go b:active{cursor:grabbing}
+.craft-overview .craft-scene .sspot.go b{max-width:26cqw;padding-inline:5px;font-size:clamp(11px,3.8cqw,15px)}
+#craft-status[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .craft-scene .sspot.go b{animation:craft-label-arrive .6s .35s ease-out both}
+  @keyframes craft-label-arrive{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+}
 .klbl{padding:3px 10px 4px;border-radius:6px;font-size:14px}
 .klbl.castle{font-size:16px;color:#5a2a10;background:linear-gradient(180deg,#fff1c9,#f0cf8a)}
 .klbl.hid{opacity:0!important;pointer-events:none}
@@ -637,8 +645,8 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
   }
   function show(place, source) {
     hideTooltip(activePin);
-    if (place.id === 'palace') {
-      root.dispatchEvent(new CustomEvent('tsarstvo:palace', {detail: {source}}));
+    if (place.id === 'palace' || place.id === 'radost') {
+      root.dispatchEvent(new CustomEvent('tsarstvo:scene', {detail: {source, place}}));
       return;
     }
     opener = source;
@@ -792,6 +800,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
       <p class="corner-audience"><strong>Для кого:</strong><span id="sAudience"></span></p>
       <p class="lead" id="sSub"></p>
       <p class="lead" id="castleWelcome" hidden>Ты в замке ЗаМарочья. Если хочешь узнать о проекте или посмотреть документы, прокрути страницу вниз до раздела «О проекте».</p>
+      <p class="lead" id="craft-status" tabindex="-1" hidden>Мужская сказка готовится.</p>
       <div class="lands" id="sCorners"></div>
       <footer id="castleInfo" hidden><h2>О проекте</h2>ИП Марченко Нина Александровна · ИНН 631815230109 · ОГРНИП 324460000021582 · <b>16+</b><br>Сказки — поддержка, а не медицинская услуга и не замена лечению.<br><a href="site/docs/politika.html" target="_blank" style="color:inherit">Политика конфиденциальности</a> · <a href="site/docs/soglasie.html" target="_blank" style="color:inherit">Согласие на обработку данных</a> · <a href="site/docs/oferta.html" target="_blank" style="color:inherit">Оферта</a> · <a href="site/docs/soglashenie.html" target="_blank" style="color:inherit">Пользовательское соглашение</a></footer>
     </div>
@@ -1161,17 +1170,37 @@ const menPalace = {id:"__menPalace", name:"Царские палаты", sub:"",
     return [id,{title,sound,backTo:palaceStops[index-1]?.[0],w:frame("w",16/9,wide),t:frame("t",9/16,tall)}];
   })
 )}};
-let palaceOpener;
+const craftStops = [
+  ["mechtagrad","Чертёж у окна", [26,53,64],[20,51,58],[49,68,88],[48,55,67]],
+  ["vdohnovensk","Заготовка на верстаке", [65,49,65],[71,50,64],[46,54,78],[47,50,58]],
+  ["blagodarsk","Гусли у тёплого окна", [49,54,66],[50,51,58],[52,60,78],[49,54,63]]
+];
+function craftScene(place){
+  const frame=(suffix,index,links)=>({img:`scenes/sloboda-${index}-${suffix}.jpg`,ratio:suffix==="w"?16/9:9/16,links});
+  const link=([x,y,captionY],label)=>[x,y,label,captionY];
+  const overview=(suffix,position)=>frame(suffix,1,Object.fromEntries(craftStops.map(stop=>[
+    stop[0],link(stop[position],place.corners.find(corner=>corner.id===stop[0]).title)
+  ])));
+  const views={main:{title:place.title,about:place.description,w:overview("w",2),t:overview("t",3)}};
+  craftStops.forEach(([id,label,,,wide,tall],index)=>{
+    const corner=place.corners.find(item=>item.id===id);
+    views[id]={title:corner.title,about:corner.topic,w:frame("w",index+2,{__craft:link(wide,label)}),
+      t:frame("t",index+2,{__craft:link(tall,label)})};
+  });
+  return {id:place.id,craft:true,scene:{views}};
+}
+const isMenScene=C=>C===menPalace||C?.craft===true;
+let menSceneOpener;
 let scC=null,scView="main";
-$("#tsarstvo").addEventListener("tsarstvo:palace", ({detail})=>{
-  palaceOpener=detail.source;
+$("#tsarstvo").addEventListener("tsarstvo:scene", ({detail})=>{
+  menSceneOpener=detail.source;
   menMap.classList.add("hidden");
   menMap.inert=true;
   menMap.setAttribute("aria-hidden","true");
   lib.classList.remove("hidden");
   lib.setAttribute("aria-hidden","false");
   $("#subs").hidden=true;
-  showScene(menPalace);
+  showScene(detail.place.id==="palace"?menPalace:craftScene(detail.place));
 });
 function returnToMenMap(){
   showPlanet();
@@ -1182,14 +1211,14 @@ function returnToMenMap(){
   menMap.classList.remove("hidden");
   menMap.inert=false;
   menMap.setAttribute("aria-hidden","false");
-  palaceOpener?.focus({preventScroll:true});
+  menSceneOpener?.focus({preventScroll:true});
 }
 function sceneBack(){
   if(scC&&scView!=="main")showScene(scC,scC.scene.views[scView].backTo||"main");
-  else if(scC===menPalace)returnToMenMap();
+  else if(isMenScene(scC))returnToMenMap();
   else showPlanet();
 }
-function scV(){const W=scC===menPalace ? !$("#tsarstvo").classList.contains("tm-portrait") : innerWidth>=900;const v=scC.scene.views[scView];return W?(v.w||v.t):(v.t||v.w)}
+function scV(){const W=isMenScene(scC) ? !$("#tsarstvo").classList.contains("tm-portrait") : innerWidth>=900;const v=scC.scene.views[scView];return W?(v.w||v.t):(v.t||v.w)}
 function fxHTML(list){let h="";
   for(const f of list||[]){const s=f.s||1,pos=`left:${f.x}%;top:${f.y}%`;
     if(f.k==="steam")for(let k=0;k<3;k++)h+=`<i class="st" style="${pos};--d:${k*1.2}s;--x:${(k-1)*8}px;--sc:${s}"></i>`;
@@ -1203,28 +1232,31 @@ function fxHTML(list){let h="";
     else if(f.k==="dust")for(let k=0;k<(f.n||12);k++)h+=`<i class="ds" style="left:${10+Math.random()*80}%;top:${10+Math.random()*70}%;--t:${10+Math.random()*8}s;--d:${-Math.random()*10}s;--x:${(Math.random()-.5)*80}px;--y:${-20-Math.random()*60}px"></i>`}
   return h}
 function showScene(C,view){
-  scC=C;scView=view||"main";const S=C.scene,VV=S.views[scView],V=scV(),wide=innerWidth>=900;
-  swrap.classList.toggle("men-palace",C===menPalace);
+  scC=C;scView=view||"main";
+  $("#vScene").classList.remove("craft-overview");
+  $("#craft-status").hidden=true;const S=C.scene,VV=S.views[scView],V=scV(),wide=innerWidth>=900;
+  swrap.classList.toggle("men-palace",isMenScene(C));
+  swrap.classList.toggle("craft-scene",!!C.craft);
   swrap.style.aspectRatio=String(V.ratio||1);swrap.style.setProperty("--ar",V.ratio||1);
   sstage.classList.remove("dive");sstage.style.transform="";sstage.style.transformOrigin="";
   simg.src=V.img;if(V.hi){const want=V.hi,im=new Image();im.onload=()=>{if(scC===C&&scV().hi===want)simg.src=want};setTimeout(()=>{im.src=want},1500)}
   const cities=LANDS.filter(l=>l.country===C.id),cls=x=>x>78?" r":x<20?" l":"";
   sspots.innerHTML=cities.filter(l=>V.spots&&V.spots[l.id]).map(l=>{const [x,y]=V.spots[l.id];return `<button class="sspot${cls(x)}" data-l="${esc(l.id)}" style="left:${x}%;top:${y}%"><i></i><b>${esc(l.name)}</b></button>`}).join("")+
     Object.entries(V.links||{}).map(([to,[x,y,t,captionY]])=>{
-      const separate=C===menPalace&&Number.isFinite(captionY);
+      const separate=isMenScene(C)&&Number.isFinite(captionY);
       const offset=separate?`;--caption-offset:${captionY-y}cqh`:"";
-      return `<button class="sspot go${cls(x)}${separate?" caption-below":""}" data-go="${esc(to)}" style="left:${x}%;top:${y}%${offset}"><i></i><b>${esc(t)} →</b></button>`;
+      return `<button class="sspot go${cls(x)}${separate?" caption-below":""}" data-go="${esc(to)}" style="left:${x}%;top:${y}%${offset}"><i></i><b>${esc(t)}${to==="__craft"?"":" →"}</b></button>`;
     }).join("");
   sfx.innerHTML=fxHTML(V.fx);
   $("#sName").textContent=VV.title||S.title||C.name;$("#sSub").textContent=VV.about||S.about||C.sub;$("#sAudience").textContent=C.audience||C.sub;
-  $("#scBack").hidden=scView==="main"&&C!==menPalace;
-  $("#scBack").textContent=C===menPalace&&scView!=="main"?"← Назад":VV.back||"← К карте королевства";
+  $("#scBack").hidden=scView==="main"&&!isMenScene(C);
+  $("#scBack").textContent=isMenScene(C)&&scView!=="main"?"← Назад":VV.back||"← К карте королевства";
   const isCastle=C.id==="__castle";
-  $("#sAudience").parentElement.hidden=isCastle||C===menPalace;
+  $("#sAudience").parentElement.hidden=isCastle||isMenScene(C);
   $("#sSub").hidden=C===menPalace;
   $("#castleWelcome").hidden=!isCastle;
   $("#castleInfo").hidden=!isCastle;
-  if(isCastle||C===menPalace)$("#sCorners").innerHTML="";else renderLands($("#sCorners"));
+  if(isCastle||isMenScene(C))$("#sCorners").innerHTML="";else renderLands($("#sCorners"));
   const first=$("#vScene").classList.contains("hidden");
   setView("vScene");swrap.classList.remove("enter","via");void swrap.offsetWidth;
   // подлёт: на компьютере сначала панорама окрестностей, из неё камера ныряет к месту
@@ -1232,9 +1264,15 @@ function showScene(C,view){
   if(first&&via&&scView==="main"&&!reduce){$("#svia").src=via.img;swrap.style.setProperty("--fx",via.focus[0]+"%");swrap.style.setProperty("--fy",via.focus[1]+"%");swrap.style.setProperty("--fz",via.zoom);swrap.classList.add("via")}
   else swrap.classList.add("enter");
   try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
-  if(C===menPalace){
+  if(isMenScene(C)){
     $("#mapReturn").hidden=true;
     $("#scBack").focus({preventScroll:true});
+  }
+  if(C.craft){
+    restoreCraftLabels();
+    if(scView==="main")$("#vScene").classList.add("craft-overview");
+  }
+  if(C===menPalace){
     const upcoming=palaceStops[palaceStops.findIndex(([id])=>id===scView)+1]?.[0];
     if(upcoming){const preload=new Image();preload.src=VV.t===V?S.views[upcoming].t.img:S.views[upcoming].w.img}
   }
@@ -1246,11 +1284,16 @@ function sceneDive(id,goto){const V=scV(),p=goto?(V.links||{})[goto]:V.spots[id]
   const country=scC,view=scView;
   const next=()=>{
     if(country!==scC||view!==scView||$("#vScene").classList.contains("hidden"))return;
-    if(goto==="__key")keyOpen();
+    if(goto==="__craft"){
+      const status=$("#craft-status");
+      status.hidden=false;
+      status.focus();
+    }
+    else if(goto==="__key")keyOpen();
     else if(goto)showScene(country,goto);
     else showLand(id);
   };
-  if(p&&!reduce){sstage.style.transformOrigin=`${p[0]}% ${p[1]}%`;sstage.style.transform="scale(2.6)";sstage.classList.add("dive");setTimeout(next,900)}else next()}
+  if(p&&!reduce&&goto!=="__craft"){sstage.style.transformOrigin=`${p[0]}% ${p[1]}%`;sstage.style.transform="scale(2.6)";sstage.classList.add("dive");setTimeout(next,900)}else next()}
 function keyOpen(){const m=$("#keyM");m.classList.remove("hidden");requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add("on")));
   try{tg&&tg.HapticFeedback&&tg.HapticFeedback.notificationOccurred("success")}catch(_){}
   sstage.classList.remove("dive");sstage.style.transform=""}
@@ -1258,7 +1301,59 @@ function keyClose(cb){const m=$("#keyM");m.classList.remove("on");setTimeout(()=
 $("#keyStay").addEventListener("click",()=>keyClose());
 $("#keyM").addEventListener("click",e=>{if(e.target.id==="keyM")keyClose()});
 $("#keyTake").addEventListener("click",()=>keyClose(()=>{ambStop();if(scC===menPalace)$("#subs").hidden=false;else showPlanet();setTimeout(()=>$("#subs").scrollIntoView({behavior:"smooth",block:"start"}),250)}));
-sspots.addEventListener("click",e=>{const b=e.target.closest(".sspot");if(!b)return;if(b.dataset.go)sceneDive(null,b.dataset.go);else sceneDive(b.dataset.l)});
+const craftLabelPositions=new Map();
+const craftLabelKey=button=>`${scV().img}:${button.dataset.go}`;
+function moveCraftLabel(label,[x,y]){
+  label.style.setProperty("--label-x",x+"cqw");
+  label.style.setProperty("--label-y",y+"cqh");
+}
+function restoreCraftLabels(){
+  for(const button of sspots.querySelectorAll(".sspot")){
+    const key=craftLabelKey(button);
+    let point=craftLabelPositions.get(key);
+    try{point||=JSON.parse(localStorage.getItem("zam-label:"+key))}catch(_){}
+    if(Array.isArray(point)&&point.length===2&&point.every(Number.isFinite))moveCraftLabel(button.querySelector("b"),point);
+  }
+}
+let labelDrag;
+sspots.addEventListener("pointerdown",event=>{
+  const button=event.target.closest(".craft-scene .sspot");
+  if(!button||event.button!==0||!event.isPrimary)return;
+  delete button.dataset.dragged;
+  const label=event.target.closest("b");
+  if(!label)return;
+  const frame=sspots.getBoundingClientRect(), box=label.getBoundingClientRect();
+  const x=parseFloat(label.style.getPropertyValue("--label-x"))||0;
+  const y=parseFloat(label.style.getPropertyValue("--label-y"))||0;
+  labelDrag={button,label,frame,box,x,y,startX:event.clientX,startY:event.clientY,id:event.pointerId};
+});
+sspots.addEventListener("pointermove",event=>{
+  const d=labelDrag;
+  if(d?.id!==event.pointerId||!d.label.isConnected)return;
+  const dx=event.clientX-d.startX,dy=event.clientY-d.startY;
+  if(!d.point&&Math.hypot(dx,dy)<6)return;
+  if(!d.point)d.label.setPointerCapture(event.pointerId);
+  const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
+  d.point=[
+    d.x+100*clamp(dx,d.frame.left+4-d.box.left,d.frame.right-4-d.box.right)/d.frame.width,
+    d.y+100*clamp(dy,d.frame.top+4-d.box.top,d.frame.bottom-4-d.box.bottom)/d.frame.height
+  ];
+  d.button.dataset.dragged="true";
+  moveCraftLabel(d.label,d.point);
+});
+function endCraftDrag(event){
+  const d=labelDrag;
+  if(d?.id!==event.pointerId)return;
+  labelDrag=null;
+  if(!d.point||!d.label.isConnected)return;
+  const key=craftLabelKey(d.button);
+  craftLabelPositions.set(key,d.point);
+  try{localStorage.setItem("zam-label:"+key,JSON.stringify(d.point))}catch(_){}
+}
+sspots.addEventListener("pointerup",endCraftDrag);
+sspots.addEventListener("pointercancel",endCraftDrag);
+sspots.addEventListener("click",e=>{const b=e.target.closest(".sspot");if(!b)return;
+  if(b.dataset.dragged){delete b.dataset.dragged;if(e.detail!==0)return;}if(b.dataset.go)sceneDive(null,b.dataset.go);else sceneDive(b.dataset.l)});
 $("#sCorners").addEventListener("click",e=>{const b=e.target.closest(".land");if(!b)return;const V=scV();if(V.spots&&V.spots[b.dataset.l]){swrap.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>sceneDive(b.dataset.l),450)}else showLand(b.dataset.l)});
 $("#scBack").addEventListener("click",sceneBack);
 function resizeScene(){
@@ -1666,7 +1761,7 @@ function closeBook(instant){
    .finished.catch(()=>{}).finally(()=>{f.remove();done()});
 }
 $("#close").addEventListener("click",()=>closeBook());
-try{tg&&tg.BackButton&&tg.BackButton.onClick(()=>{if(!open.classList.contains("hidden"))closeBook();else if(scC===menPalace&&!$("#keyM").classList.contains("hidden"))keyClose();else if(scC===menPalace)sceneBack();else if(curLand)showLands();else if(scC&&scView!=="main"&&!$("#vScene").classList.contains("hidden"))showScene(scC,"main");else if(curCountry)showPlanet()})}catch(_){}
+try{tg&&tg.BackButton&&tg.BackButton.onClick(()=>{if(!open.classList.contains("hidden"))closeBook();else if(scC===menPalace&&!$("#keyM").classList.contains("hidden"))keyClose();else if(isMenScene(scC))sceneBack();else if(curLand)showLands();else if(scC&&scView!=="main"&&!$("#vScene").classList.contains("hidden"))showScene(scC,"main");else if(curCountry)showPlanet()})}catch(_){}
 open.addEventListener("click",e=>{if(e.target===open)closeBook()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!open.classList.contains("hidden"))closeBook()});
 
