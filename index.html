@@ -724,13 +724,13 @@ function useKingdomCatalog(){
   const coords=([x,y,w,h])=>({x,y,r:w/2,ry:h/2});
   COUNTRIES=menPlaces.map(place=>{
     const base=womenCountries.find(country=>country.id===place.id);
-    const scene=place.id==="palace"?menPalace.scene:place.id==="mamino"?illustratedPlace(place,"fathers-terem",fatherStops).scene:place.id==="radost"?illustratedPlace(place,"sloboda",craftStops).scene:undefined;
+    const scene=place.id==="bez-obid"?forgeScene:place.id==="palace"?menPalace.scene:place.id==="mamino"?illustratedPlace(place,"fathers-terem",fatherStops).scene:place.id==="radost"?illustratedPlace(place,"sloboda",craftStops).scene:undefined;
     return {id:place.id,name:place.title,sub:place.description,audience:place.description,keys:place.searchTerms,
-      glyph:base?.glyph||"crown",color:"#855b38",zone:base?.zone||"in",map:coords(place.tall),mapw:coords(place.wide),scene,craft:!!scene&&place.id!=="palace"};
+      glyph:base?.glyph||"crown",color:"#855b38",zone:base?.zone||"in",map:coords(place.tall),mapw:coords(place.wide),scene,craft:place.id==="mamino"||place.id==="radost"};
   });
   LANDS=menPlaces.flatMap(place=>place.corners.map((corner,index)=>{
     const prior=womenLands.find(land=>land.id===corner.id);
-    const asset=place.id==="mamino"?"fathers-terem":place.id==="radost"?"sloboda":null;
+    const asset=place.id==="mamino"?"fathers-terem":place.id==="radost"?"sloboda":place.id==="bez-obid"?"forge":null;
     const hero=asset?{w:"scenes/"+asset+"-"+(index+2)+"-w.jpg",t:"scenes/"+asset+"-"+(index+2)+"-t.jpg"}:undefined;
     const soon=[...womenTales.filter(tale=>tale.land===corner.id).map(tale=>tale.t),...(prior?.soon||[])].map(maleTitle);
     return {id:corner.id,country:place.id,name:corner.title,sub:corner.audience,about:corner.topic,place:corner.setting,does:corner.purpose,hero,soon:[...new Set(soon)].filter(title=>!published.some(tale=>tale.land===corner.id&&tale.t===title))};
@@ -1094,7 +1094,21 @@ function illustratedPlace(place, asset, stops){
   });
   return {id:place.id,craft:true,scene:{views}};
 }
-const isMenScene=C=>menMode()&&(C?.id==="palace"||C?.craft===true);
+const forgeScene={views:{
+  main:{
+    about:"Вечером двери кузницы открыты. Изнутри виден свет догорающих углей.",
+    w:{img:"scenes/forge-0-w.jpg",ratio:16/9,links:{inside:[60,69,"Войти внутрь",78]}},
+    t:{img:"scenes/forge-0-t.jpg",ratio:9/16,links:{inside:[60,58,"Войти внутрь",65]}}
+  },
+  inside:{
+    backTo:"main",
+    back:"← На улицу",
+    about:"У горна стоит наковальня, под окном — ведро с водой, а на стене рядом с лампой — Полка перемирия. Выбери предмет, чтобы рассмотреть его и открыть полку со сказками.",
+    w:{img:"scenes/forge-1-w.jpg",ratio:16/9,spots:{ostyvaysk:[19,58],otpustinsk:[84,70],mirny:[73,37]}},
+    t:{img:"scenes/forge-1-t.jpg",ratio:9/16,spots:{ostyvaysk:[20,55],otpustinsk:[81,61],mirny:[73,45]}}
+  }
+}};
+const isMenScene=C=>menMode()&&!!C?.scene;
 let scC=null,scView="main";
 function returnToMenMap(){
   scC=null;
@@ -1128,6 +1142,7 @@ function showScene(C,view){
   swrap.classList.toggle("craft-scene",!!C.craft);
   swrap.style.aspectRatio=String(V.ratio||1);swrap.style.setProperty("--ar",V.ratio||1);
   sstage.classList.remove("dive");sstage.style.transform="";sstage.style.transformOrigin="";
+  simg.alt=C.scene===forgeScene?(scView==="main"?"Кузница с открытыми дверями, вид с улицы":"Внутри кузницы. Слева наковальня, справа ведро и полка с кружками"):"";
   simg.src=V.img;if(V.hi){const want=V.hi,im=new Image();im.onload=()=>{if(scC===C&&scV().hi===want)simg.src=want};setTimeout(()=>{im.src=want},1500)}
   const cities=LANDS.filter(l=>l.country===C.id),cls=x=>x>78?" r":x<20?" l":"";
   sspots.innerHTML=cities.filter(l=>V.spots&&V.spots[l.id]).map(l=>{const [x,y]=V.spots[l.id];return `<button class="sspot${cls(x)}" data-l="${esc(l.id)}" style="left:${x}%;top:${y}%"><i></i><b>${esc(l.name)}</b></button>`}).join("")+
@@ -1139,13 +1154,14 @@ function showScene(C,view){
   sfx.innerHTML=fxHTML(V.fx);
   $("#sName").textContent=VV.title||S.title||C.name;$("#sSub").textContent=VV.about||S.about||C.sub;$("#sAudience").textContent=C.audience||C.sub;
   $("#scBack").hidden=scView==="main";
-  $("#scBack").textContent=isMenScene(C)&&scView!=="main"?"← Назад":VV.back||"← К карте королевства";
+  $("#scBack").textContent=VV.back||(isMenScene(C)&&scView!=="main"?"← Назад":"← К карте королевства");
   const isCastle=C.id==="__castle";
   $("#sAudience").parentElement.hidden=isCastle||(isMenScene(C)&&scView!=="main");
   $("#sSub").hidden=false;
   $("#castleWelcome").hidden=!isCastle;
   $("#castleInfo").hidden=!isCastle;
-  if(isCastle||scView!=="main")$("#sCorners").innerHTML="";else renderLands($("#sCorners"));
+  if(isCastle||(C.scene===forgeScene?scView!=="inside":scView!=="main"))$("#sCorners").innerHTML="";
+  else renderLands($("#sCorners"));
   const first=$("#vScene").classList.contains("hidden");
   setView("vScene");swrap.classList.remove("enter","via");void swrap.offsetWidth;
   // подлёт: на компьютере сначала панорама окрестностей, из неё камера ныряет к месту
@@ -1562,11 +1578,33 @@ function showLand(id,instant){
   {const ts=T.filter(b=>b.land===L.id).map(b=>"«"+b.t+"»");$("#lAbout").textContent=ts.length?"Здесь лежат: "+ts.join(", ")+".":(L.soon&&L.soon.length?"Сказки этого уголка уже пишутся — они стоят на полке с пометкой «скоро».":"Сказки для этого уголка уже пишутся.")}
   curCountry=L.country;const C=COUNTRIES.find(x=>x.id===L.country);
   $("#toLands").textContent="← "+(C?C.name:"Все города");
-  {const H=L.hero,hb=$("#lhero");if(H){const wide=innerWidth>=900;$("#lheroImg").src=wide?H.w:H.t;$("#lheroImg").style.objectPosition=(wide?H.pos_w:H.pos_t)||"";hb.style.setProperty("--ar",wide?(H.w_ratio||1.7778):menMode()?9/16:.75);$("#lheroFx").innerHTML=fxHTML(wide?H.fx_w:H.fx_t);hb.classList.remove("hidden","in");void hb.offsetWidth;hb.classList.add("in");if(H.sound)setTimeout(()=>ambStart(H.sound),250)}else hb.classList.add("hidden")}
+  renderLandHero(L);
+  if(L.hero?.sound)setTimeout(()=>{if(curLand===id)ambStart(L.hero.sound)},250);
   renderShelves();setView("vLand");
   try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
 }
-function showLands(){curLand=null;const C=COUNTRIES.find(x=>x.id===curCountry);if(C&&C.scene&&scC&&scC.id===C.id){showScene(C,menMode()?"main":scView);return}if(curCountry)showCountry(curCountry);else showPlanet()}
+function renderLandHero(L,resizing=false){
+  const hero=L.hero,box=$("#lhero"),image=$("#lheroImg");
+  box.classList.toggle("hidden",!hero);
+  if(!hero)return;
+  const wide=innerWidth>=900;
+  const src=wide?hero.w:hero.t;
+  image.alt=menMode()?L.name:"";
+  if(resizing&&image.getAttribute("src")===src)return;
+  image.src=src;
+  image.style.objectPosition=(wide?hero.pos_w:hero.pos_t)||"";
+  box.style.setProperty("--ar",wide?(hero.w_ratio||16/9):menMode()?9/16:.75);
+  $("#lheroFx").innerHTML=fxHTML(wide?hero.fx_w:hero.fx_t);
+  box.classList.remove("in");
+  void box.offsetWidth;
+  box.classList.add("in");
+}
+addEventListener("resize",()=>{
+  if(!menMode()||$("#vLand").classList.contains("hidden"))return;
+  const land=LANDS.find(item=>item.id===curLand);
+  if(land)renderLandHero(land,true);
+});
+function showLands(){curLand=null;const C=COUNTRIES.find(x=>x.id===curCountry);if(C?.scene===forgeScene){showScene(C,"inside");return}if(C&&C.scene&&scC&&scC.id===C.id){showScene(C,menMode()?"main":scView);return}if(curCountry)showCountry(curCountry);else showPlanet()}
 $("#toLands").addEventListener("click",showLands);
 function renderShelves(){
   const per=innerWidth<620?4:8, H=innerWidth<620?236:298;
