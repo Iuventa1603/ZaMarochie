@@ -57,6 +57,10 @@
       R('href="https://zamarochie.ru/my-stories" target="_top">Моё королевство', 'href="https://zamarochie.ru/my-kingdom" target="_top">Моё царство');
       R('$(".kingdom-account").hidden=menMode();', '$(".kingdom-account").hidden=false;');
       R('$("#menMenu").hidden=!menMode();', '$("#menMenu").hidden=true;');
+      // The dedicated page uses the same flight gate, with its own door.
+      s = s.replace(/^  ?if\(QP\.get\("kingdom"\)==="men"&&!qTale&&!qLand\).*\n/m, "");
+      R('id="women-door"', 'id="women-door" hidden');
+      R('</head>', '<style>#women-door[hidden]{display:none}</style></head>');
     }
     R("</body>", '<script>document.querySelector(".kingdom-home")?.addEventListener("click", event => { event.preventDefault(); window.parent.postMessage("zamarochie:go-home", "https://zamarochie.ru"); });<\/script></body>');
     const map = '<div class="view" id="vPlanet">';
