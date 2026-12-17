@@ -232,7 +232,7 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 @keyframes breathe{to{transform:scale(1.035)}}
 .sspots{position:absolute;inset:0}
 .kingdom-account[hidden],.kingdom-menu[hidden],.men-info[hidden]{display:none}
-#library.men-kingdom .wrap{padding-top:max(72px,calc(env(safe-area-inset-top) + 60px))}
+#library:has(.kingdom-menu:not([hidden])) .wrap{padding-top:max(72px,calc(env(safe-area-inset-top) + 60px))}
 .kingdom-menu{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:20}
 #menMenuOpen{border-color:#f3d09a;background:linear-gradient(155deg,#efcb8f,#bd864d);color:#322014;font-weight:600;box-shadow:0 2px 8px #20110980}
 #menMenuOpen:hover{background:#f1ce96}
@@ -240,7 +240,10 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .kingdom-menu dialog{inset:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) auto auto;margin:0;max-width:min(400px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;border:1px solid #aa8056;border-radius:16px;background:#382617;color:#ffe9c3;padding:18px}
 .kingdom-menu dialog::backdrop{background:#17100bb0}
 .kingdom-menu nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kingdom-menu nav[hidden]{display:none}
 .kingdom-menu nav :is(a,button){min-height:44px;text-align:left}
+.kingdom-menu nav a{display:flex;align-items:center;text-decoration:none}
+#library:not(.men-kingdom) .kingdom-menu dialog{background:#102e30}
 .men-info article+article{margin-top:24px}
 .men-info p,.men-info details{margin-bottom:12px}
 .men-info summary{cursor:pointer}
@@ -535,7 +538,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
       <dialog id="menMenuDialog" aria-labelledby="menMenuTitle">
         <h2 id="menMenuTitle">Царство ЗаМарочье</h2>
         <form method="dialog"><button class="ghost" aria-label="Закрыть меню">Закрыть</button></form>
-        <nav aria-label="Навигация по царству">
+        <nav id="menMenuLinks" aria-label="Навигация по царству">
           <button class="ghost" type="button" data-section="map">Карта царства</button>
           <button class="ghost" type="button" data-section="library">Библиотека</button>
           <button class="ghost" type="button" data-section="subs">Подписка</button>
@@ -545,6 +548,17 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
           <button class="ghost" type="button" data-section="faq">Частые вопросы</button>
           <button class="ghost" type="button" data-section="contacts">Контакты и документы</button>
           <button class="ghost" type="button" data-section="account">Личный кабинет</button>
+        </nav>
+        <nav id="womenMenuLinks" aria-label="Навигация по королевству" hidden>
+          <button class="ghost" type="button" data-women-section="map">Карта королевства</button>
+          <a class="ghost" href="https://zamarochie.ru/#skazki" target="_top">Послушать отрывки</a>
+          <button class="ghost" type="button" data-women-section="subs">Библиотека и подписка</button>
+          <a class="ghost" href="https://zamarochie.ru/my-stories" target="_top">Личный кабинет</a>
+          <a class="ghost" href="https://zamarochie.ru/#kak-slushat" target="_top">Как слушать сказку</a>
+          <a class="ghost" href="https://zamarochie.ru/#avtory" target="_top">Об авторах</a>
+          <a class="ghost" href="https://zamarochie.ru/#kak" target="_top">Как это работает</a>
+          <a class="ghost" href="https://zamarochie.ru/#voprosy" target="_top">Частые вопросы</a>
+          <a class="ghost" href="https://zamarochie.ru/#dokumenty" target="_top">Документы</a>
         </nav>
       </dialog>
     </div>
@@ -935,7 +949,11 @@ function toShelf(fast){
   showPlanet();
   renderPlanet();
   $("#subs").hidden=menMode();
-  $("#menMenu").hidden=!menMode();
+  $("#menMenu").hidden=false;
+  $("#menMenuOpen").textContent=menMode()?"✦ Меню царства":"✦ Меню";
+  $("#menMenuTitle").textContent=menMode()?"Царство ЗаМарочье":"Путеводитель по ЗаМарочью";
+  $("#menMenuLinks").hidden=!menMode();
+  $("#womenMenuLinks").hidden=menMode();
   for(const id of ["#menSubscription","#menInfo","#menAccount"])$(id).hidden=true;
   $(".kingdom-account").hidden=menMode();
 
@@ -990,6 +1008,16 @@ $("#again").addEventListener("click",again);
 
 const menMenuDialog=$("#menMenuDialog");
 $("#menMenuOpen").addEventListener("click",()=>menMenuDialog.showModal());
+$("#womenMenuLinks").addEventListener("click",event=>{
+  const section=event.target.closest("[data-women-section]")?.dataset.womenSection;
+  menMenuDialog.close();
+  if(!section)return;
+  showPlanet();
+  if(section==="subs"){
+    $("#subs").hidden=false;
+    $("#subs").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+});
 const menSections={subs:"#menSubscription",how:"#menHow",method:"#menMethod",authors:"#menAuthors",faq:"#menFaq",contacts:"#menContacts",account:"#menAccount"};
 function openMenSection(section){
   if(!menMode())return;
