@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сказки-медитации</title>
-<link rel="icon" type="image/jpeg" href="zamarochie-logo-final.jpg?v=20261218">
+<link rel="icon" type="image/jpeg" href="zamarochie-logo-final.jpg?v=original">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
@@ -461,7 +461,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 .gsnd{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:80;width:46px;height:46px;border-radius:50%;border:1px solid rgba(246,220,176,.45);background:rgba(28,26,51,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff6e6;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
 .gsnd.off{opacity:.8}
 
-:root{--kingdom-seal:url('https://zamarochie-kingdom-web.website.yandexcloud.net/zamarochie-logo-final-transparent.png?v=20261218')}
+:root{--kingdom-seal:url('https://zamarochie-kingdom-web.website.yandexcloud.net/zamarochie-logo-final.jpg?v=original')}
 .shelves .book,.cover,.fly{background-color:color-mix(in srgb,var(--c) 72%,#958777);background-image:linear-gradient(90deg,#0002,transparent 25%,#fff1 70%,#0002)}
 .shelves .book::before,.cover::before{content:'';position:absolute;left:50%;right:auto;transform:translateX(-50%);background:var(--kingdom-seal) center/contain no-repeat;pointer-events:none}
 .shelves .book::before{top:12px;width:min(60%,28px);height:auto;aspect-ratio:1}.shelves .book::after{height:1px;left:24%;right:24%;bottom:12px;background:currentColor;opacity:.34}
@@ -472,9 +472,8 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 #library .top{margin-inline:calc((100% - 100vw)/2);padding-inline:max(12px,env(safe-area-inset-left));justify-content:flex-end;column-gap:10px;row-gap:8px;flex-wrap:wrap}
 #library{--brand-ink:#503124;--brand-gold:#e5c789}
 .map-brand{position:relative;display:grid;place-items:center;flex:0 0 100%;min-height:96px;padding-inline:clamp(54px,11vw,108px);text-align:center}
-.map-brand img{background:#102e30;border:1px solid #b88d51;border-radius:50%;position:absolute;left:0;top:50%;transform:translateY(-50%);display:block;width:clamp(68px,7vw,87px);height:auto;filter:drop-shadow(0 1px 3px #20160e)}
+.map-brand img{position:absolute;left:0;top:50%;transform:translateY(-50%);display:block;width:clamp(68px,7vw,87px);height:auto;filter:drop-shadow(0 1px 3px #20160e)}
 .map-brand span,.welcome .zname{color:var(--brand-ink);text-shadow:0 1px 0 var(--brand-gold);-webkit-text-stroke:.2px currentColor}
-#library.men-kingdom .map-brand img{background:#382617}
 #library.day .map-brand span{color:var(--cream);text-shadow:0 1px 3px #15120f}
 #library.day .welcome .zname{color:var(--gold,#e9c48a);text-shadow:none}
 .map-brand span{font:400 clamp(13px,2.4vw,27px)/1.22 Kalissa;white-space:nowrap}
@@ -484,7 +483,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 @media (max-width:420px){#library .top{gap:6px}#library .top .ghost{padding-inline:8px;font-size:14px}}
 @media(max-width:640px){
   .map-brand{padding-inline:0;gap:8px}
-  .map-brand img{position:static;width:clamp(92px,25vw,114px);transform:none;margin-inline:auto;padding:3px;background:#102e30;border:1px solid #b88d51;border-radius:50%;filter:none;box-shadow:0 2px 6px #50312433}
+  .map-brand img{position:static;width:clamp(92px,25vw,114px);transform:none;margin-inline:auto;filter:none;box-shadow:0 2px 6px #50312433}
   .map-brand span{font-size:clamp(14px,4.4vw,25px);line-height:1.2}
   .brand-mobile-break{display:initial}
 }
@@ -525,7 +524,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
   <canvas id="dust"></canvas>
   <div class="wrap">
     <div class="top">
-      <div class="map-brand"><img src="https://zamarochie-kingdom-web.website.yandexcloud.net/zamarochie-logo-final-transparent.png?v=20261218" alt="Логотип ЗаМарочья" width="56" height="56"><span>Авторские сказки-медитации<br class="brand-mobile-break"> врача-психотерапевта Марченко Н.А.<br>и психолога Фигурновой Д.В.</span></div>
+      <div class="map-brand"><img src="https://zamarochie-kingdom-web.website.yandexcloud.net/zamarochie-logo-final.jpg?v=original" alt="Логотип ЗаМарочья" width="56" height="56"><span>Авторские сказки-медитации<br class="brand-mobile-break"> врача-психотерапевта Марченко Н.А.<br>и психолога Фигурновой Д.В.</span></div>
       <button class="ghost mode" id="mode" aria-label="Переключить свет: день или ночь"><svg viewBox="0 0 24 24" id="modeI"></svg><span id="modeT"></span></button>
       <button class="ghost" id="again">Пролететь ещё раз</button>
       <a class="ghost kingdom-account" href="https://zamarochie.ru/my-stories" target="_top">Моё королевство</a>
