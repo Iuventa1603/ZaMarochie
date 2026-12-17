@@ -231,8 +231,12 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 @keyframes breathe{to{transform:scale(1.035)}}
 .sspots{position:absolute;inset:0}
 .kingdom-account[hidden],.kingdom-menu[hidden],.men-info[hidden]{display:none}
-.kingdom-menu{position:sticky;top:8px;z-index:20;display:flex;justify-content:flex-end;margin-bottom:12px}
-.kingdom-menu dialog{margin:12px 12px auto auto;max-width:min(400px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;border:1px solid #aa8056;border-radius:16px;background:#382617;color:#ffe9c3;padding:18px}
+#library.men-kingdom .wrap{padding-top:max(72px,calc(env(safe-area-inset-top) + 60px))}
+.kingdom-menu{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:20}
+#menMenuOpen{border-color:#f3d09a;background:linear-gradient(155deg,#efcb8f,#bd864d);color:#322014;font-weight:600;box-shadow:0 2px 8px #20110980}
+#menMenuOpen:hover{background:#f1ce96}
+#menMenuOpen:focus-visible{outline:2px solid #fff0d3;outline-offset:3px}
+.kingdom-menu dialog{inset:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) auto auto;margin:0;max-width:min(400px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;border:1px solid #aa8056;border-radius:16px;background:#382617;color:#ffe9c3;padding:18px}
 .kingdom-menu dialog::backdrop{background:#17100bb0}
 .kingdom-menu nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
 .kingdom-menu nav :is(a,button){min-height:44px;text-align:left}
