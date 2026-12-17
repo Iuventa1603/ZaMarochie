@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - '.github/workflows/publish-public-kingdom.yml'
+      - 'site/blocks/docs/nina-*-scroll.webp'
+      - 'flight-*-v2.mp4'
       - 'catalog.json'
       - 'map/**'
       - 'scenes/**'
@@ -48,6 +51,8 @@ jobs:
           endpoint = 'https://storage.yandexcloud.net/zamarochie-kingdom-web/'
           tracked = set(subprocess.check_output(['git','ls-files','-z']).decode().rstrip('\0').split('\0'))
           public = {'index.html','catalog.json','site/index.html','bonche.woff','callysto.woff','kalissa.woff','flight-720.mp4','flight-v.mp4','poster.jpg','poster-v.jpg','zamarochie-logo-final-transparent.png','zamarochie-logo-final.jpg','intro-horizontal.mp3','intro-vertical.mp3','site/docs/oferta.html','site/docs/politika.html','site/docs/soglasie.html','site/docs/soglashenie.html'}
+          public.update(tracked.intersection(f'site/blocks/docs/nina-{number}-scroll.webp' for number in range(2009, 2019)))
+          public.update(tracked.intersection(f'flight-{door}-{layout}-v2.mp4' for door in ('women', 'men') for layout in ('wide', 'portrait')))
           public.update(p for p in tracked if re.fullmatch(r'(map|scenes)/[a-zA-Z0-9_.-]+[.](webp|jpg|png)',p))
           catalog = json.loads(Path('catalog.json').read_text())
           for tale in catalog['tales']:
