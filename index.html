@@ -316,7 +316,6 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .craft-scene .sspot.go.caption-below b{left:calc(50% + var(--label-x,0px));top:calc(50% + var(--caption-offset) + var(--label-y,0px));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .craft-scene .sspot.go b:active{cursor:grabbing}
 .craft-overview .craft-scene .sspot.go b{max-width:26cqw;padding-inline:5px;font-size:clamp(11px,3.8cqw,15px)}
-#craft-status[hidden]{display:none}
 @media (prefers-reduced-motion:no-preference){
   .craft-scene .sspot.go b{animation:craft-label-arrive .6s .35s ease-out both}
   @keyframes craft-label-arrive{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
@@ -498,6 +497,16 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 .corner-copy .lhero{margin-top:16px}.corner-copy .lhero.hidden{display:none}.corner-purpose{margin-top:clamp(22px,5vw,42px);padding-top:18px;border-top:1px solid var(--line)}.corner-purpose h2,.corner-purpose p{font-weight:700;color:var(--fg)}
 </style>
 <link rel="preload" as="image" href="map/sketch-tall.jpg" media="(max-width: 899px)"><link rel="preload" as="image" href="map/kingdom-1024.webp" media="(max-width: 899px)"><link rel="preload" as="image" href="map/sketch-wide.jpg" media="(min-width: 900px)"><link rel="preload" as="image" href="map/kingdom-wide-1600.webp" media="(min-width: 900px)">
+<style>
+#library.men-kingdom{background:#302116;--fg:#fff1d2;--fg2:#efdbb9;--fg3:#d4bb97;--line:#aa8056;--panel:#4a3425;--brand-ink:#f3d9ae;--brand-gold:#e5c789}
+#library.men-kingdom.day{background:radial-gradient(ellipse at 30% 0%,#674a31,#39271b 72%)}
+#library.men-kingdom .map-return,#library.men-kingdom .klbl,#library.men-kingdom .khint{background:#382617;color:#ffe9c3;border-color:#a88b62}
+#library.men-kingdom .kwrap{--mw:min(100vw,45svh);aspect-ratio:9/16}
+#library.men-kingdom .kwrap.wide{--mw:min(100vw,138svh);aspect-ratio:16/9}
+#library.men-kingdom .ksketch{filter:grayscale(1) sepia(.65) brightness(1.25) contrast(.78)}
+#library.men-kingdom .kmap{mask-image:none;-webkit-mask-image:none}
+#library.men-kingdom .kwrap:not(.zoomed) .kmap,#library.men-kingdom .kscroll{touch-action:pan-y}
+</style>
 </head>
 <body>
 
@@ -514,276 +523,6 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
   <button class="corner" id="skip" hidden>Пропустить заставку</button>
 </section>
 
-<section id="men-map" class="scene hidden" aria-hidden="true" inert>
-<style>
-#men-map{overflow:auto;background:#201810;color:#ffe9c3}
-.tm{--gold:#e5b970;width:min(100%,1400px);margin:auto;padding:16px clamp(10px,2vw,28px) 28px;color:#ffe9c3;font:17px/1.45 Bonche,Georgia,serif}
-.tm *{box-sizing:border-box}.tm h1,.tm h2,.tm h3,.tm p{margin:0}.tm h1{font-size:clamp(28px,5vw,52px);line-height:1.16}.tm h2{font-size:24px}
-.tm-header{display:grid;gap:8px;margin-bottom:12px}.tm-header>button{justify-self:start}
-.tm button,.tm input{font:inherit;color:inherit;border:1px solid #a87d45;border-radius:12px;background:#392619;padding:7px 12px}
-.tm button{cursor:pointer;min-height:44px}.tm button:is(:hover,:focus-visible),.tm input:focus-visible{outline:2px solid #ffe6aa;outline-offset:2px}
-.tm-controls{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.tm-viewport{overflow:auto;height:min(75svh,810px);min-height:240px;background:#302519;border:1px solid #8e6335;border-radius:14px;overscroll-behavior:contain}
-.tm-world{position:relative;width:100%;margin-inline:auto;isolation:isolate}
-.tm-viewport{touch-action:pan-x pan-y}
-.tm-pin span{display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:var(--label-width,120px);padding:3px 6px;border-radius:6px;background:#332111f2;color:#fff4db;font:14px/1.12 Bonche,Georgia,serif;text-align:center;pointer-events:none}
-.tm-world.zoomed .tm-pin span{display:block}
-.tm-world.zoomed .tm-pin[hidden]{display:none}
-.tm-dialog footer{margin-top:16px}
-.tm-world img{display:block;width:100%;height:auto;pointer-events:none}
-.tm .tm-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:var(--hit-w);height:var(--hit-h);min-width:36px;min-height:36px;padding:0;border:2px solid transparent;border-radius:50%;background:transparent;box-shadow:none;touch-action:manipulation}
-.tm .tm-pin:is(:hover,:focus-visible){z-index:2;border-color:#ffe8b6;background:#ffe8b632;box-shadow:0 0 16px #f7ce7480;outline:none}
-.tm-map-shell{position:relative}
-.tm-scroll-rollers{display:none;position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden;border-radius:14px}
-.tm-reveal .tm-scroll-rollers{display:block}
-.tm-reveal .tm-viewport{animation:tm-unroll-wide 1.65s cubic-bezier(.45,.03,.21,1) both}
-.tm-reveal.tm-portrait .tm-viewport{animation-name:tm-unroll-tall}
-.tm-scroll-rollers i{position:absolute;top:0;bottom:0;left:50%;width:26px;transform:translateX(-50%);border-radius:8px;background:linear-gradient(90deg,#956633,#f8e4b7 40%,#c49355 78%,#795022);box-shadow:0 0 14px #23100699;animation:tm-roller-left 1.65s cubic-bezier(.45,.03,.21,1) both}
-.tm-scroll-rollers i+i{animation-name:tm-roller-right}
-.tm-portrait .tm-scroll-rollers i{inset:50% 0 auto;width:auto;height:22px;transform:translateY(-50%);background:linear-gradient(#956633,#f8e4b7 40%,#c49355 78%,#795022);animation-name:tm-roller-top}
-.tm-portrait .tm-scroll-rollers i+i{animation-name:tm-roller-bottom}
-@keyframes tm-unroll-wide{from{clip-path:inset(0 49%)}to{clip-path:inset(0)}}
-@keyframes tm-unroll-tall{from{clip-path:inset(49% 0)}to{clip-path:inset(0)}}
-@keyframes tm-roller-left{to{left:0;opacity:0}}
-@keyframes tm-roller-right{to{left:100%;opacity:0}}
-@keyframes tm-roller-top{to{top:0;opacity:0}}
-@keyframes tm-roller-bottom{to{top:100%;opacity:0}}
-@media(prefers-reduced-motion:reduce){.tm-reveal .tm-viewport{animation:none}.tm-reveal .tm-scroll-rollers{display:none}}
-
-.tm-tooltip{position:absolute;z-index:5;max-width:min(235px,calc(100% - 16px));width:max-content;padding:6px 10px;border-radius:8px;background:#332111f5;color:#fff4db;font:15px/1.2 Bonche,Georgia,serif;text-align:center;overflow-wrap:break-word;pointer-events:none;box-shadow:0 2px 6px #0008}
-.tm-list{margin-block:16px;display:grid;gap:10px}.tm-search{display:grid;gap:4px;width:min(100%,460px)}
-.tm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:7px}
-.tm-grid button{text-align:left}.tm-dialog{width:min(95vw,620px);max-height:85svh;overflow:auto;background:#302116;color:#ffe9c3;border:1px solid var(--gold);border-radius:16px;padding:20px;margin:auto}
-.tm-dialog::backdrop{background:#160f0cbb}.tm-dialog header{display:flex;align-items:start;gap:12px;justify-content:space-between}.tm-dialog p{margin-top:8px}
-.tm-corners{display:grid;gap:8px;margin-top:12px}.tm-corners details{border:1px solid #8e6335;border-radius:10px;padding:8px 10px}.tm-corners summary{cursor:pointer}
-@media(min-width:850px){.tm:not(.tm-bot) .tm-viewport{height:min(75svh,790px)}}
-</style>
-<div id="tsarstvo" class="tm">
-  <header class="tm-header"><button id="men-back" type="button">← К дверям</button>
-    <h1 tabindex="-1">Царство ЗаМарочье</h1>
-    <p>Приблизьте карту, чтобы увидеть все локации.</p>
-    <label class="tm-search">Поиск по локациям<input type="search" enterkeyhint="search" placeholder="Например, сон или работа" aria-controls="tm-results"></label>
-  </header>
-  <div class="tm-controls" aria-label="Управление картой">
-    <button type="button" data-zoom="minus" aria-label="Отдалить карту">−</button>
-    <button type="button" data-zoom="plus" aria-label="Приблизить карту">+</button>
-    <button type="button" data-zoom="reset">Вся карта</button>
-  </div>
-  <div class="tm-map-shell">
-  <div class="tm-viewport" tabindex="0" aria-label="Карта царства, прокручивается при приближении">
-    <div class="tm-world"><img alt="Кремль ЗаМарочья и город на двух берегах реки" loading="lazy"></div>
-  </div>
-    <div class="tm-scroll-rollers" aria-hidden="true"><i></i><i></i></div>
-    <div class="tm-tooltip" aria-hidden="true" hidden></div>
-  </div>
-  <div class="tm-list">
-    <h2 tabindex="-1">Места царства</h2>
-    <div class="tm-grid" id="tm-results"></div>
-    <p class="tm-empty" role="status" hidden>По этому запросу места не найдены.</p>
-  </div>
-  <dialog class="tm-dialog" aria-labelledby="tm-title">
-    <header><h2 id="tm-title"></h2><form method="dialog"><button aria-label="Закрыть место">×</button></form></header>
-    <p class="tm-description"></p>
-    <div class="tm-corners"></div>
-    <footer><form method="dialog"><button type="submit">← Назад в королевство</button></form></footer>
-  </dialog>
-</div>
-<script>
-(() => {
-  const places = [{"id": "son", "title": "Башня доброго сна", "description": "Если день закончился, а голова всё ещё работает, загляни сюда. Здесь сказки для тех, кому трудно заснуть, кто просыпается ночью или тревожно спит.", "wide": [26.4, 25.5, 6.6, 20.8], "tall": [27.5, 27.7, 12, 17.1], "corners": [{"id": "zasypaysk", "title": "Спальный полог", "topic": "устал за напряжённый день, хочется расслабиться и уснуть"}, {"id": "nochnye-mysli", "title": "Звёздное окно", "topic": "поток мыслей не останавливается даже ночью"}, {"id": "sladkie-sny", "title": "Лоскутное одеяло", "topic": "тревожные сны, кошмары, беспокойный сон"}], "searchTerms": "сон и бессонница сон спать уснуть засыпать бессонница ночь просыпаюсь кошмар сны усталость утром башня тихого сна"}, {"id": "otdyh", "title": "Приют чужестранца", "description": "Когда долго держался, а теперь даже отдых даётся с трудом. Здесь можно сбавить ход, снять напряжение и дать себе передышку.", "wide": [69.3, 67.1, 10.5, 12.5], "tall": [72.3, 68.6, 19.8, 8.5], "corners": [{"id": "vydohovo", "title": "Деревянный настил", "topic": "Тем, у кого тело будто всё время сжато: мышцы ноют от напряжения, движения скованы, а даже лёжа трудно расслабиться"}, {"id": "podzaryadsk", "title": "Свёрнутый парус", "topic": "сил не осталось, всё на пределе, выгорание"}, {"id": "tihiy-vecher", "title": "Крытый причал", "topic": "Тем, кто вечером всё ещё прокручивает рабочие разговоры, домашние дела и список на завтра и из-за этого не может отдохнуть"}], "searchTerms": "стресс, напряжение, выгорание стресс устала усталость выгорание напряжение отдых расслабиться работа перегрузка пристань отдыха"}, {"id": "spokoystvie", "title": "Тихое озеро", "description": "Если мысли всё время забегают вперёд, страшно потерять контроль или тревога накатывает внезапно. Здесь можно переждать волну и почувствовать опору.", "wide": [12.3, 15.4, 21, 17], "tall": [13.7, 14, 25, 13.5], "corners": [{"id": "otleglo", "title": "Зеркальная гладь", "topic": "постоянная тревога, всё держу под контролем, накручиваю себя"}, {"id": "bez-paniki", "title": "Терем на воде", "topic": "панические атаки, внезапный страх"}, {"id": "hrabrov", "title": "Кувшинки храбрости", "topic": "страхи и фобии, «боюсь, что случится плохое»"}], "searchTerms": "тревога, паника, страхи тревога тревожно паника страх боюсь волнение беспокойство нервы контроль озеро спокойствия"}, {"id": "bez-obid", "title": "Кузница, где остывает гнев", "description": "Если вспыхиваешь с пол-оборота, носишь старую обиду или разговор давно превратился в спор. Здесь можно понять, что задело, и решить, как ответить.", "wide": [20, 46.6, 11.5, 16], "tall": [12.6, 47.5, 22.2, 12.7], "corners": [{"id": "ostyvaysk", "title": "Наковальня гнева", "topic": "злость, раздражение, вспышки гнева"}, {"id": "otpustinsk", "title": "Ведро старой обиды", "topic": "обиды, не могу простить"}, {"id": "mirny", "title": "Полка перемирия", "topic": "Тем, у кого затянулся конфликт с партнёром, родными, соседями или коллегами"}], "searchTerms": "обиды, злость, раздражение обида обижаюсь злость злюсь раздражение бесит гнев ненавижу простить обидел"}, {"id": "proshchenie", "title": "Площадь прощения себя", "description": "Когда снова прокручиваешь свой поступок и выносишь себе один и тот же приговор. Здесь сказки о вине, стыде и возможности простить себя.", "wide": [34, 53.8, 9.3, 15], "tall": [32.4, 52.8, 20.1, 12.1], "corners": [{"id": "prostigorsk", "title": "Золотые весы", "topic": "вина, самобичевание, «я всё испортил»"}, {"id": "bez-styda", "title": "Скамья снятых масок", "topic": "стыд, «со мной что-то не так»"}, {"id": "staryy-kolodets", "title": "Молчаливый цветок", "topic": "сожаления о прошлом, «если бы тогда…»"}], "searchTerms": "вина, стыд, самобичевание вина виновата стыд стыдно простить прощение самобичевание ругаю себя корю"}, {"id": "svetlye-dni", "title": "Холм, где возвращается радость", "description": "Если дни проходят на автопилоте и трудно вспомнить, чего тебе хочется. Здесь можно начать с малого и заметить то, что ещё отзывается.", "wide": [83.3, 13.2, 12.8, 16], "tall": [86.2, 12.9, 21.2, 15], "corners": [{"id": "svetleevo", "title": "Тропа птичьих следов", "topic": "Тем, кому в последнее время часто грустно, хочется плакать или особенно не хватает тепла и поддержки"}, {"id": "solnechny", "title": "Вертушка первого желания", "topic": "Тем, кто живёт по привычке, делает необходимое и уже с трудом вспоминает, чего хочется для себя"}], "searchTerms": "грусть, апатия, хандра грусть грустно тоска апатия хандра пусто нет сил плакать уныние печаль депрессия"}, {"id": "lyubov-k-sebe", "title": "Мастерская уверенности", "description": "Когда сравниваешь себя с другими или боишься взяться за дело, пока не уверен, что справишься идеально. Здесь сказки о достоинстве и праве на ошибку.", "wide": [37, 32.4, 12.3, 12.5], "tall": [42.8, 31.8, 20.1, 9.8], "corners": [{"id": "neidealsk", "title": "Верстак с зарубкой", "topic": "перфекционизм, самокритика, страх ошибки"}, {"id": "smelovo", "title": "Зеркало-глядельце", "topic": "сравниваю себя с другими, «что обо мне подумают»"}, {"id": "sama-sebe-tsenna", "title": "Ларец драгоценностей", "topic": "низкая самооценка, «я недостаточно хорош»"}], "searchTerms": "неуверенность, самооценка, сравнение неуверенность самооценка сравниваю некрасивая недостаточно хорошая любить себя критика зеркало"}, {"id": "granitsy", "title": "Царская застава", "description": "Если трудно отказать, а чужие просьбы занимают всё твоё время. Здесь можно найти свои слова для «нет» и вернуть себе место для собственной жизни.", "wide": [46, 62.2, 12.3, 15], "tall": [49.3, 62.5, 24.5, 12], "corners": [{"id": "netushki", "title": "Засов своего слова", "topic": "не умею отказывать, угождаю всем, мной пользуются"}, {"id": "moyo-prostranstvo", "title": "Сторожка дозорного", "topic": "нет времени и места для себя, растворяюсь в других"}], "searchTerms": "не умею говорить «нет» нет отказать границы используют пользуются давят навязывают неудобно отказывать манипуляция ворота личных границ"}, {"id": "dvoe", "title": "Мост согласия", "description": "Когда отдалились друг от друга, разговоры заканчиваются ссорой или стало трудно доверять. Здесь сказки о том, как услышать друг друга и снова почувствовать близость.", "wide": [47, 75.2, 21, 10.5], "tall": [45, 74.9, 23.5, 12], "corners": [{"id": "zaodno", "title": "Два кирпича", "topic": "отдалились друг от друга, нет близости"}, {"id": "mirilovo", "title": "Фонарь беседы", "topic": "ссоры, конфликты в паре"}, {"id": "doverinsk", "title": "Мешочек с золотыми монетами", "topic": "ревность, измена, недоверие"}], "searchTerms": "отношения в паре муж жена партнер ссоры пара брак ревность близость отношения отдалились мост для двоих"}, {"id": "vstrechi", "title": "Сад знакомств", "description": "Если хочется встретить близкого человека, но знакомиться страшно или отношения повторяют старый сценарий. Здесь можно понять, какой встречи ты сам хочешь.", "wide": [70.9, 87.6, 13, 16.9], "tall": [73.7, 88.5, 36, 13], "corners": [{"id": "polovinkino", "title": "Беседка первой встречи", "topic": "не могу встретить своего человека, я один"}, {"id": "svidanie", "title": "Калитка второй попытки", "topic": "страх отношений, неудачные свидания, повторяю одни и те же ошибки"}], "searchTerms": "поиск любви любовь мужчина знакомство свидание одна одинока найти пару замуж половинка отношения начать сквер знакомств"}, {"id": "utesheniye", "title": "Маяк надежды", "description": "После расставания, развода или смерти близкого может быть трудно представить, как жить дальше. Здесь есть место горю, памяти и тому, что приходит со временем.", "wide": [92.3, 64.7, 7.9, 22], "tall": [91, 72, 11.6, 17], "corners": [{"id": "svetlaya-pamyat", "title": "Книга памяти", "topic": "смерть близкого, горе, тоска"}, {"id": "otbolelo", "title": "Лампада, зажжённая заново", "topic": "расставание, развод, не могу отпустить"}], "searchTerms": "расставание, развод, утрата расставание развод утрата потеря умер смерть горе бросил ушел расстались скучаю берег утешения"}, {"id": "rodnaya-storona", "title": "Родовая палата", "description": "Если старые слова родителей всё ещё звучат в голове или родные вмешиваются в твои решения. Здесь можно разобраться, что из семейной истории ты хочешь взять с собой.", "wide": [66.2, 28.5, 10, 19], "tall": [64.8, 30.5, 18.4, 12.8], "corners": [{"id": "rodniki", "title": "Свеча рода", "topic": "сложные отношения с родителями, обиды на маму или папу"}, {"id": "poladinsk", "title": "Старое веретено", "topic": "Тем, кого утомляют споры с родителями, братьями и сёстрами или роднёй партнёра, особенно когда близкие вмешиваются в личные решения"}], "searchTerms": "родители, родня, семья родители мама папа свекровь родня семья родственники конфликт теща палата семейных историй"}, {"id": "detstvo", "title": "Балаган скомороха", "description": "Если детская обида до сих пор даёт о себе знать или давно не было той лёгкости, с которой ты играл в детстве. Здесь можно встретиться с мальчиком, которым ты был.", "wide": [73.3, 39.6, 13.0, 18.3], "tall": [83, 45.1, 25, 12.5], "corners": [{"id": "dvor-detstva", "title": "Короб детских сокровищ", "topic": "Тем, кто соскучился по ярким чувствам детства и радости от простых вещей"}, {"id": "detinets", "title": "Помост забытого мальчика", "topic": "детские обиды и травмы, «меня не любили»"}], "searchTerms": "внутренний ребёнок, детские обиды детство ребенок внутренний детские обиды мама папа в детстве игрушки травма театр детства"}, {"id": "mamino", "title": "Отцовский терем", "description": "Для тех, кто хочет стать отцом, ждёт рождения ребёнка или привыкает к первому году вместе. Здесь есть место и радости, и тревоге, и усталости.", "wide": [58.9, 49.5, 11.6, 16.4], "tall": [60.7, 54.8, 23, 11.7], "corners": [{"id": "rostok", "title": "Саженец наследия", "topic": "хочу малыша, а беременность у пары не наступает"}, {"id": "ozhidansk", "title": "Угол опоры", "topic": "беременность партнёрши, тревога в ожидании родов"}, {"id": "mayachny", "title": "Печь-лежанка", "topic": "первые месяцы после родов, отцу тяжело"}, {"id": "pervotsvet", "title": "Люлька наследника", "topic": "первый год с малышом, усталость, «я ничего не успеваю»"}], "searchTerms": "дом отцовства печь лежанка мечта о малыше, беременность, роды, первый год беременность роды малыш младенец декрет кормление мама грудное первый год забеременеть беременность не наступает не получается забеременеть хочу ребёнка хочу малыша бесплодие эко зачатие планирование тесты"}, {"id": "roditeli", "title": "Выходная ярмарка", "description": "Когда трудно сохранить спокойствие рядом с маленьким ребёнком или достучаться до подростка. Здесь сказки об отцовском терпении и связи, которую можно восстановить.", "wide": [89, 31.2, 17, 17], "tall": [88.1, 32, 22.5, 11.8], "corners": [{"id": "podrastaysk", "title": "Карусель терпения", "topic": "Для родителей малышей и детей до подросткового возраста, которым трудно сохранять спокойствие, когда ребёнок капризничает или у него истерика, а взрослый сам срывается"}, {"id": "terpenie", "title": "Качели вверх-вниз", "topic": "Для родителей подростков, которым трудно сохранять контакт, когда ребёнок замыкается, грубит или уходит от разговора"}], "searchTerms": "родителям о детях и подростках дети ребенок воспитание подросток сын дочь школа истерики капризы родитель гулянье отцов и детей"}, {"id": "druzya", "title": "Трактир для своих", "description": "Если не с кем поговорить по душам, непросто знакомиться или разговоры с людьми стали сплошным напряжением. Здесь можно найти свой способ быть среди других.", "wide": [45.8, 44.5, 12, 16], "tall": [51.5, 48.2, 20.9, 11.3], "corners": [{"id": "vstrechino", "title": "Большой самовар", "topic": "одиночество, «меня никто не понимает»"}, {"id": "razgovorsk", "title": "Стакан кваса", "topic": "стеснительность, трудно общаться и знакомиться"}, {"id": "poladyevo", "title": "Стол перемирия", "topic": "конфликты с людьми, на работе, в коллективе"}], "searchTerms": "одиночество, дружба, общение друзья подруга дружба одиночество общение компания поговорить некому знакомые трактир «свой круг»"}, {"id": "perekrestok", "title": "Развилка судьбы", "description": "Когда предстоит переезд, закончился привычный этап или пора выбрать новое направление. Здесь можно остановиться и решить, куда ты хочешь идти.", "wide": [35.2, 90.5, 14, 12.4], "tall": [33.7, 83.5, 21.2, 12.5], "corners": [{"id": "pereputye", "title": "Указатель выбора", "topic": "сложный выбор, «не знаю, чего хочу»"}, {"id": "novoselye", "title": "Избушка «Три пути»", "topic": "переезд, эмиграция, новое место"}, {"id": "novolunie", "title": "Бочка в дорогу", "topic": "перемены, возрастные кризисы, «всё меняется»"}], "searchTerms": "выбор, перемены, новый этап выбор перемены решение переезд новая работа развилка не знаю что выбрать этап страшно менять перекрёсток перемен"}, {"id": "nachinaniya", "title": "Корабль первого шага", "description": "Если хочется сменить работу, начать своё дело или взяться за то, что давно откладывал. Здесь сказки о первом шаге, который можно сделать уже сейчас.", "wide": [18.1, 68.6, 25, 24], "tall": [20, 69.9, 37, 16], "corners": [{"id": "prizvanyevo", "title": "Карта своего пути", "topic": "Тем, кого перестала радовать нынешняя работа и кто ищет новое направление или хочет попробовать работать на себя, но пока теряется в вариантах"}, {"id": "bodryy-rodnik", "title": "Расписной парус", "topic": "Для тех, кто хочет начать, но всё откладывает. Собраться, поверить в себя и шаг за шагом двигаться вперёд"}], "searchTerms": "прокрастинация, мотивация, своё дело прокрастинация откладываю лень мотивация начать дело бизнес цель собраться причал первого шага"}, {"id": "izobilie", "title": "Торговые ряды", "description": "Когда тревожат долги, кредиты и страх нехватки денег. И когда деньги есть, а потратить что-то на себя всё равно трудно.", "wide": [30.9, 42.4, 18, 11.3], "tall": [29, 42.5, 28, 8.1], "corners": [{"id": "izobilsk", "title": "Лавка охотника", "topic": "страх нехватки денег, долги, кредиты, ипотека"}, {"id": "dostatok", "title": "Оружейная лавка", "topic": "не умею тратить на себя, «мне не положено»"}], "searchTerms": "деньги, страх нехватки деньги денег нехватка долги зарплата бедность достаток изобилие кредит богатство финансы"}, {"id": "volny-kray", "title": "Тропа свободы от привычек", "description": "Если телефон, сигареты или покупки всё чаще забирают время, силы или деньги. Здесь можно заметить привычный поворот и попробовать выбрать иначе.", "wide": [9.2, 36.8, 13.5, 22], "tall": [9.7, 28, 16.4, 16.7], "corners": [{"id": "brosaysk", "title": "Серебряные оковы", "topic": "курение и другие вредные привычки"}, {"id": "oflaynovo", "title": "Дупло на дереве", "topic": "залипаю в телефоне и соцсетях"}, {"id": "hvatilovo", "title": "Дырявые лапти", "topic": "импульсивные покупки, «хочу ещё»"}], "searchTerms": "вредные привычки, телефон, траты привычка курить сладкое телефон соцсети залипаю траты шопинг алкоголь бросить"}, {"id": "radost", "title": "Ремесленная слобода", "description": "Когда хочется снова делать что-то с удовольствием, вернуть вкус к жизни или заметить радость в обычном дне. Здесь встречаются творчество и любопытство.", "wide": [53, 34.8, 19.5, 9.6], "tall": [56, 40.5, 27, 6.8], "corners": [{"id": "mechtagrad", "title": "Дом Зодчего", "topic": "Для тех, у кого дни стали похожи друг на друга и кому хочется вернуть вкус к жизни"}, {"id": "vdohnovensk", "title": "Мастерская резчика", "topic": "нет вдохновения, хочется творить"}, {"id": "blagodarsk", "title": "Дом гусляра", "topic": "разучился радоваться мелочам"}], "searchTerms": "вдохновение, творчество, мечты вдохновение творчество мечта мечты радость скука рисовать писать идеи благодарность зодчий резчик гусляр гусли"}, {"id": "telo", "title": "Банька «У царя»", "description": "Если трудно принять своё тело, еда стала способом справляться с переживаниями или нужно больше опоры в жизни с болью. Здесь сказки о бережном отношении к себе.", "wide": [81.3, 56.7, 13, 14.4], "tall": [86.7, 55.8, 22.4, 9.4], "corners": [{"id": "vmerovo", "title": "Кадка меры", "topic": "Тем, кто тянется к еде, когда устал, тревожится или грустит, замечает, что съел больше, чем хотел, и потом себя ругает"}, {"id": "zerkalsk", "title": "Берёзовый веник", "topic": "не нравится своё тело и внешность"}, {"id": "tselebsk", "title": "Парная здорового тела", "topic": "психосоматика, жить с болезнью, боль"}], "searchTerms": "тело, еда, внешность, здоровье тело еда вес похудеть переедаю внешность здоровье болезнь фигура аппетит бани у скалы"}, {"id": "palace", "title": "Царские палаты", "description": "Здесь собраны варианты подписки на сказки ЗаМарочья.", "wide": [59.7, 12.6, 10.8, 13.3], "tall": [66.4, 15, 12.6, 7.8], "corners": [], "searchTerms": "замок кремль дворец библиотека"}];
-  const root = document.getElementById('tsarstvo');
-  const find = (selector) => root.querySelector(selector);
-  const viewport = find('.tm-viewport');
-  const shell = find('.tm-map-shell');
-  const tooltip = find('.tm-tooltip');
-  const world = find('.tm-world');
-  const image = find('.tm-world img');
-  const list = find('.tm-grid');
-  const results = find('.tm-list');
-  const controls = find('.tm-controls');
-  const dialog = find('dialog');
-  const mobile = matchMedia('(max-width: 700px), (orientation: portrait)');
-  const channel = new URLSearchParams(location.search).get('channel');
-  const bot = channel === 'bot' || Boolean(window.Telegram?.WebApp?.initData);
-  root.classList.toggle('tm-bot', bot);
-  let zoom = 1;
-  let portrait;
-  let opener;
-  let activePin;
-  function placeTooltip() {
-    if (!activePin || zoom > 1 || activePin.hidden) { tooltip.hidden = true; return; }
-    const frame = viewport.getBoundingClientRect();
-    const origin = shell.getBoundingClientRect();
-    const pin = activePin.getBoundingClientRect();
-    if (pin.right < frame.left || pin.left > frame.right || pin.bottom < frame.top || pin.top > frame.bottom) {
-      tooltip.hidden = true;
-      return;
-    }
-    tooltip.hidden = false;
-    const width = tooltip.offsetWidth;
-    const height = tooltip.offsetHeight;
-    const pad = 8;
-    const x = Math.max(frame.left + pad, Math.min(pin.left + (pin.width - width) / 2, frame.right - width - pad));
-    const above = pin.top - height - pad;
-    const below = pin.bottom + pad;
-    const preferred = above >= frame.top + pad ? above : below;
-    const y = Math.max(frame.top + pad, Math.min(preferred, frame.bottom - height - pad));
-    tooltip.style.left = (x - origin.left) + 'px';
-    tooltip.style.top = (y - origin.top) + 'px';
-  }
-  function showTooltip(pin, title) {
-    activePin = pin;
-    tooltip.textContent = title;
-    placeTooltip();
-  }
-  function hideTooltip(pin) {
-    if (activePin !== pin) return;
-    activePin = null;
-    tooltip.hidden = true;
-  }
-  viewport.addEventListener('scroll', placeTooltip, {passive:true});
-  new ResizeObserver(placeTooltip).observe(viewport);
-  function button(label, onClick) {
-    const node = document.createElement('button');
-    node.type = 'button';
-    node.textContent = label;
-    node.addEventListener('click', onClick);
-    return node;
-  }
-  function show(place, source) {
-    hideTooltip(activePin);
-    if (['palace', 'radost', 'mamino'].includes(place.id)) {
-      root.dispatchEvent(new CustomEvent('tsarstvo:scene', {detail: {source, place}}));
-      return;
-    }
-    opener = source;
-    find('#tm-title').textContent = place.title;
-    find('.tm-description').textContent = place.description;
-    find('.tm-corners').replaceChildren(...place.corners.map(corner => {
-      const details = document.createElement('details');
-      const heading = document.createElement('summary');
-      heading.textContent = corner.title;
-      const topic = document.createElement('p');
-      topic.textContent = corner.topic;
-      const status = document.createElement('p');
-      status.textContent = 'Мужская сказка готовится.';
-      details.append(heading, topic, status);
-      return details;
-    }));
-    if (!dialog.open) dialog.showModal();
-  }
-  dialog.addEventListener('close', () => opener?.focus({preventScroll:true}));
-  const pins = places.map(place => {
-    const pin = button('', () => show(place, pin));
-    pin.className = 'tm-pin';
-    pin.setAttribute('aria-label', place.title);
-    const label = document.createElement('span');
-    label.textContent = place.title;
-    label.setAttribute('aria-hidden', 'true');
-    pin.append(label);
-    pin.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') showTooltip(pin, place.title); });
-    pin.addEventListener('pointerleave', () => hideTooltip(pin));
-    pin.addEventListener('focus', () => { if (pin.matches(':focus-visible')) showTooltip(pin, place.title); });
-    pin.addEventListener('blur', () => hideTooltip(pin));
-    world.append(pin);
-    return pin;
-  });
-  const cards = places.map(place => {
-    const card = button(place.title, () => show(place, card));
-    list.append(card);
-    return {card, search:[place.title,place.description,place.searchTerms,...place.corners.flatMap(c=>[c.title,c.topic])].join(' ').toLowerCase().replaceAll('ё','е')};
-  });
-  find('.tm-search input').addEventListener('keydown', event => {
-    if (event.key !== 'Enter') return;
-    find('.tm-list h2').focus();
-  });
-  find('.tm-search input').addEventListener('input', event => {
-    const term = event.target.value.trim().toLowerCase().replaceAll('ё','е');
-    const query = term.split(/\s+/);
-    if (term && results.nextElementSibling !== controls) controls.before(results);
-    else if (!term && results.previousElementSibling !== shell) shell.after(results);
-    let count = 0;
-    for (const [index, {card,search}] of cards.entries()) {
-      card.hidden = !query.every(word => search.includes(word));
-      pins[index].hidden = card.hidden;
-      if (!card.hidden) count++;
-    }
-    find('.tm-empty').hidden = count > 0;
-  });
-  function resizeMap() {
-    const next = channel !== 'wide' && (bot || mobile.matches);
-    if (next === portrait) return;
-    portrait = next;
-    root.classList.toggle("tm-portrait", portrait);
-    image.src = portrait ? 'map/tsarstvo-portrait.jpg' : 'map/tsarstvo-wide.jpg';
-    image.width = portrait ? 1890 : 3360;
-    image.height = portrait ? 3360 : 1890;
-    places.forEach((place,i) => {
-      const [x,y,width,height] = portrait ? place.tall : place.wide;
-      pins[i].style.setProperty('--x', x+'%');
-      pins[i].style.setProperty('--y', y+'%');
-      pins[i].style.setProperty('--hit-w', width+'%');
-      pins[i].style.setProperty('--hit-h', height+'%');
-    });
-  }
-  mobile.addEventListener('change',()=>{resizeMap();root.dispatchEvent(new Event('tsarstvo:resize'))});
-  resizeMap();
-  let revealRequest = 0;
-  async function revealMap() {
-    const request = ++revealRequest;
-    root.classList.remove('tm-reveal');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    try { await image.decode(); } catch { return; }
-    if (request !== revealRequest || !viewport.getClientRects().length) return;
-    viewport.getBoundingClientRect();
-    root.classList.add('tm-reveal');
-  }
-  viewport.addEventListener('animationend', event => {
-    if (event.target === viewport) root.classList.remove('tm-reveal');
-  });
-  root.addEventListener('tsarstvo:enter', revealMap);
-  if (!root.closest('#men-map')) revealMap();
-  function setZoom(next, x = viewport.clientWidth/2, y = viewport.clientHeight/2) {
-    const centerX = (viewport.scrollLeft + x) / world.offsetWidth;
-    const centerY = (viewport.scrollTop + y) / world.offsetHeight;
-    zoom = next;
-    world.style.width = (zoom*100)+'%';
-    world.classList.toggle('zoomed', zoom > 1);
-    if (zoom === 1) viewport.scrollTo(0,0);
-    else viewport.scrollTo(centerX*world.offsetWidth-x,centerY*world.offsetHeight-y);
-    find('[data-zoom="minus"]').disabled = zoom === 1;
-    find('[data-zoom="plus"]').disabled = zoom === 3;
-    placeTooltip();
-  }
-  find('[data-zoom="plus"]').addEventListener('click', () => setZoom(Math.min(3,zoom+.5)));
-  find('[data-zoom="minus"]').addEventListener('click', () => setZoom(Math.max(1,zoom-.5)));
-  find('[data-zoom="reset"]').addEventListener('click', () => setZoom(1));
-  find('[data-zoom="minus"]').disabled = true;
-  const zoomBy = (factor, x, y) => {
-    const bounds = viewport.getBoundingClientRect();
-    setZoom(Math.max(1, Math.min(3, zoom * factor)), x - bounds.left, y - bounds.top);
-  };
-  viewport.addEventListener('wheel', event => {
-    if (!event.ctrlKey && !event.metaKey) return;
-    event.preventDefault();
-    zoomBy(Math.exp(-event.deltaY * .012), event.clientX, event.clientY);
-  }, {passive:false});
-  let pinchDistance = 0;
-  viewport.addEventListener('touchmove', event => {
-    if (event.touches.length !== 2 || !event.cancelable) return;
-    event.preventDefault();
-    const [a, b] = event.touches;
-    const distance = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
-    if (pinchDistance && distance) zoomBy(distance / pinchDistance, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
-    pinchDistance = distance;
-  }, {passive:false});
-  for (const type of ['touchend', 'touchcancel']) {
-    viewport.addEventListener(type, () => { pinchDistance = 0; }, {passive:true});
-  }
-})();
-</script>
-</section>
-
 <button class="gsnd" id="gsnd" type="button" aria-label="Выключить звук" aria-pressed="false">🔊</button>
 <section id="library" class="scene hidden" aria-hidden="true">
   <canvas id="dust"></canvas>
@@ -796,7 +535,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
     </div>
     <button class="back map-return" id="mapReturn" type="button" hidden>↶ Вернуться в королевство</button>
     <div class="view" id="vPlanet">
-      <h1 class="welcome" tabindex="-1">Королевство <span class="zname">ЗаМарочье</span></h1>
+      <h1 class="welcome" tabindex="-1"><span id="kingdomTitle">Королевство </span><span class="zname">ЗаМарочье</span></h1>
       <p class="psub">куда отправимся сегодня?</p>
       <form class="ksearch" id="ksearch" autocomplete="off">
         <input id="kq" type="search" enterkeyhint="search" placeholder="Что тебя тревожит? Например: не могу уснуть" aria-label="Что тебя тревожит?">
@@ -816,7 +555,8 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
         <div class="khint">Приблизь — и появятся названия мест</div><div class="kctl"><button id="kin" aria-label="Приблизить">+</button><button id="kout" aria-label="Отдалить">−</button><button id="kfit" aria-label="Показать всё королевство">⤢</button></div>
       </div>
       <p class="phint">Приближай карту пальцами, двигай её и касайся мест. Замок наверху — Королевская библиотека.</p>
-      <p class="lead">Здесь у&nbsp;каждой заморочки есть своё место. Бессонница живёт в&nbsp;Башне Сладкого Сна, старые обиды несут на&nbsp;Мельницу «Всё Перемелется», а&nbsp;тех, кто устал быть сильной, ждёт Долина Отдыха. Найди место, где живёт то, что тревожит тебя сейчас, и&nbsp;загляни в&nbsp;его уголки: в&nbsp;каждом на&nbsp;полке ждёт сказка, которая распутает этот узелок, пока ты слушаешь.</p>
+      <p class="lead" id="menKingdomLead" hidden>Трудно уснуть — загляни в Башню доброго сна. Не отпускает обида — отправляйся в Кузницу, где остывает гнев. Устал и хочешь передохнуть — тебя ждёт Приют чужестранца. Выбери место на карте или в списке, затем загляни в его уголки и на книжные полки.</p>
+      <p class="lead" id="kingdomLead">Здесь у&nbsp;каждой заморочки есть своё место. Бессонница живёт в&nbsp;Башне Сладкого Сна, старые обиды несут на&nbsp;Мельницу «Всё Перемелется», а&nbsp;тех, кто устал быть сильной, ждёт Долина Отдыха. Найди место, где живёт то, что тревожит тебя сейчас, и&nbsp;загляни в&nbsp;его уголки: в&nbsp;каждом на&nbsp;полке ждёт сказка, которая распутает этот узелок, пока ты слушаешь.</p>
       <h2 class="zone ztitle">Или выбери из списка</h2>
       <h3 class="zone">В стенах королевства</h3>
       <div class="lands" id="zIn"></div>
@@ -841,7 +581,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
       <p class="corner-audience"><strong>Для кого:</strong><span id="sAudience"></span></p>
       <p class="lead" id="sSub"></p>
       <p class="lead" id="castleWelcome" hidden>Ты в замке ЗаМарочья. Если хочешь узнать о проекте или посмотреть документы, прокрути страницу вниз до раздела «О проекте».</p>
-      <p class="lead" id="craft-status" tabindex="-1" hidden>Мужская сказка готовится.</p>
+
       <div class="lands" id="sCorners"></div>
       <footer id="castleInfo" hidden><h2>О проекте</h2>ИП Марченко Нина Александровна · ИНН 631815230109 · ОГРНИП 324460000021582 · <b>16+</b><br>Сказки — поддержка, а не медицинская услуга и не замена лечению.<br><a href="site/docs/politika.html" target="_blank" style="color:inherit">Политика конфиденциальности</a> · <a href="site/docs/soglasie.html" target="_blank" style="color:inherit">Согласие на обработку данных</a> · <a href="site/docs/oferta.html" target="_blank" style="color:inherit">Оферта</a> · <a href="site/docs/soglashenie.html" target="_blank" style="color:inherit">Пользовательское соглашение</a></footer>
     </div>
@@ -905,11 +645,106 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 <audio id="aud" preload="none"></audio>
 <script>
 {
+const menPlaces = [
+  {"id":"son","title":"Башня доброго сна","description":"Если день закончился, а голова всё ещё работает, загляни сюда. Здесь сказки для тех, кому трудно заснуть, кто просыпается ночью или тревожно спит.","wide":[26.4,25.5,6.6,20.8],"tall":[27.5,27.7,12,17.1],"corners":[{"id":"zasypaysk","title":"Спальный полог","topic":"устал за напряжённый день, хочется расслабиться и уснуть","audience":"Если после напряжённого дня трудно расслабиться и уснуть.","purpose":"Под спальным пологом можно мысленно отложить дела и спокойно завершить день.","setting":"За льняным пологом стоит кровать, на которую падает свет маленькой лампы."},{"id":"nochnye-mysli","title":"Звёздное окно","topic":"поток мыслей не останавливается даже ночью","audience":"Если ночью мысли продолжают крутиться.","purpose":"У звёздного окна можно дать каждой мысли место и отложить решение до утра.","setting":"В глубине башни есть окно, из которого видны звёзды над крышами."},{"id":"sladkie-sny","title":"Лоскутное одеяло","topic":"тревожные сны, кошмары, беспокойный сон","audience":"Если сон беспокойный или снятся кошмары.","purpose":"Лоскутное одеяло напоминает об ощущении уюта, к которому можно вернуться после тревожного сна.","setting":"На кровати лежит тёплое одеяло из разноцветных лоскутов."}],"searchTerms":"сон и бессонница сон спать уснуть засыпать бессонница ночь просыпаюсь кошмар сны усталость утром башня тихого сна"},
+  {"id":"otdyh","title":"Приют чужестранца","description":"Когда долго держался, а теперь даже отдых даётся с трудом. Здесь можно сбавить ход, снять напряжение и дать себе передышку.","wide":[69.3,67.1,10.5,12.5],"tall":[72.3,68.6,19.8,8.5],"corners":[{"id":"vydohovo","title":"Деревянный настил","topic":"Тем, у кого тело будто всё время сжато: мышцы ноют от напряжения, движения скованы, а даже лёжа трудно расслабиться","audience":"Если напряжение осталось в плечах, спине или челюсти.","purpose":"На деревянном настиле можно заметить, как тело держит напряжение, и постепенно дать себе отдохнуть.","setting":"У воды тянется настил из широких сосновых досок."},{"id":"podzaryadsk","title":"Свёрнутый парус","topic":"сил не осталось, всё на пределе, выгорание","audience":"Если сил почти не осталось и всё держится на усилии.","purpose":"У свёрнутого паруса можно отложить часть нагрузки и заметить, какой отдых сейчас нужен.","setting":"У стены приюта лежит аккуратно свёрнутый парус."},{"id":"tihiy-vecher","title":"Крытый причал","topic":"Тем, кто вечером всё ещё прокручивает рабочие разговоры, домашние дела и список на завтра и из-за этого не может отдохнуть","audience":"Если вечером трудно перестать прокручивать дела и разговоры.","purpose":"Под крышей причала можно мысленно оставить работу до завтра и провести вечер в своём темпе.","setting":"Под крышей причала слышно, как вода плещется у опор."}],"searchTerms":"стресс, напряжение, выгорание стресс устала усталость выгорание напряжение отдых расслабиться работа перегрузка пристань отдыха"},
+  {"id":"spokoystvie","title":"Тихое озеро","description":"Если мысли всё время забегают вперёд, страшно потерять контроль или тревога накатывает внезапно. Здесь можно переждать волну и почувствовать опору.","wide":[12.3,15.4,21,17],"tall":[13.7,14,25,13.5],"corners":[{"id":"otleglo","title":"Зеркальная гладь","topic":"постоянная тревога, всё держу под контролем, накручиваю себя","audience":"Если хочется контролировать всё и тревога не отпускает.","purpose":"Зеркальная гладь помогает перевести внимание с тревожных догадок на то, что происходит сейчас.","setting":"В тихом заливе на воде отражаются небо и деревья."},{"id":"bez-paniki","title":"Терем на воде","topic":"панические атаки, внезапный страх","audience":"Если знакомы внезапные приступы сильного страха.","purpose":"У терема на воде можно мысленно найти опору и переждать волну тревоги.","setting":"Деревянный терем стоит у самой воды. К входу ведёт мостик."},{"id":"hrabrov","title":"Кувшинки храбрости","topic":"страхи и фобии, «боюсь, что случится плохое»","audience":"Если страх мешает делать то, что тебе важно.","purpose":"У кувшинок можно присмотреться к страху и выбрать небольшой посильный шаг.","setting":"У берега между круглыми листьями раскрываются кувшинки."}],"searchTerms":"тревога, паника, страхи тревога тревожно паника страх боюсь волнение беспокойство нервы контроль озеро спокойствия"},
+  {"id":"bez-obid","title":"Кузница, где остывает гнев","description":"Если вспыхиваешь с пол-оборота, носишь старую обиду или разговор давно превратился в спор. Здесь можно понять, что задело, и решить, как ответить.","wide":[20,46.6,11.5,16],"tall":[12.6,47.5,22.2,12.7],"corners":[{"id":"ostyvaysk","title":"Наковальня гнева","topic":"злость, раздражение, вспышки гнева","audience":"Если трудно справляться с раздражением или вспышками гнева.","purpose":"У наковальни можно заметить гнев, дать ему остыть и решить, как ответить.","setting":"Тяжёлая наковальня стоит у горна на дубовой колоде."},{"id":"otpustinsk","title":"Ведро старой обиды","topic":"обиды, не могу простить","audience":"Если старую обиду приходится снова и снова переживать.","purpose":"У ведра можно дать место обиде и подумать, что поможет меньше носить её с собой.","setting":"У окна кузницы стоит деревянное ведро с водой."},{"id":"mirny","title":"Полка перемирия","topic":"Тем, у кого затянулся конфликт с партнёром, родными, соседями или коллегами","audience":"Если конфликт с близкими или коллегами затянулся.","purpose":"У полки перемирия можно обдумать разговор, в котором получится услышать друг друга.","setting":"На деревянной полке рядом стоят две глиняные кружки."}],"searchTerms":"обиды, злость, раздражение обида обижаюсь злость злюсь раздражение бесит гнев ненавижу простить обидел"},
+  {"id":"proshchenie","title":"Площадь прощания себя","description":"Когда снова прокручиваешь свой поступок и выносишь себе один и тот же приговор. Здесь сказки о вине, стыде и возможности простить себя.","wide":[34,53.8,9.3,15],"tall":[32.4,52.8,20.1,12.1],"corners":[{"id":"prostigorsk","title":"Золотые весы","topic":"вина, самобичевание, «я всё испортил»","audience":"Если винишь себя за ошибку и продолжаешь себя ругать.","purpose":"Золотые весы помогают соразмерить ответственность и вспомнить обстоятельства, в которых ты действовал.","setting":"Посреди площади стоят весы с золотыми чашами."},{"id":"bez-styda","title":"Скамья снятых масок","topic":"стыд, «со мной что-то не так»","audience":"Если кажется, что тебя примут, только пока ты скрываешь часть себя.","purpose":"На скамье можно мысленно снять привычную маску и отнестись к себе мягче.","setting":"У стены стоит скамья, на которой можно оставить маску."},{"id":"staryy-kolodets","title":"Молчаливый цветок","topic":"сожаления о прошлом, «если бы тогда…»","audience":"Если часто возвращаешься к мысли «если бы я тогда поступил иначе».","purpose":"У молчаливого цветка можно признать сожаление и подумать о том, что доступно тебе сегодня.","setting":"На краю площади растёт один тихий цветок."}],"searchTerms":"вина, стыд, самобичевание вина виновата стыд стыдно простить прощение самобичевание ругаю себя корю"},
+  {"id":"svetlye-dni","title":"Холм, где возвращается радость","description":"Если дни проходят на автопилоте и трудно вспомнить, чего тебе хочется. Здесь можно начать с малого и заметить то, что ещё отзывается.","wide":[83.3,13.2,12.8,16],"tall":[86.2,12.9,21.2,15],"corners":[{"id":"svetleevo","title":"Тропа птичьих следов","topic":"Тем, кому в последнее время часто грустно, хочется плакать или особенно не хватает тепла и поддержки","audience":"Если в последнее время часто грустно и хочется поддержки.","purpose":"На тропе можно замечать небольшие вещи, которые приносят тепло даже в тяжёлый день.","setting":"На тропе по склону видны мелкие птичьи следы."},{"id":"solnechny","title":"Вертушка первого желания","topic":"Тем, кто живёт по привычке, делает необходимое и уже с трудом вспоминает, чего хочется для себя","audience":"Если все дни заняты делами и трудно вспомнить, чего хочется самому.","purpose":"У вертушки можно прислушаться к себе и выбрать одно небольшое желание.","setting":"На вершине холма ветром крутит простую вертушку."}],"searchTerms":"грусть, апатия, хандра грусть грустно тоска апатия хандра пусто нет сил плакать уныние печаль депрессия"},
+  {"id":"lyubov-k-sebe","title":"Мастерская уверенности","description":"Когда сравниваешь себя с другими или боишься взяться за дело, пока не уверен, что справишься идеально. Здесь сказки о достоинстве и праве на ошибку.","wide":[37,32.4,12.3,12.5],"tall":[42.8,31.8,20.1,9.8],"corners":[{"id":"neidealsk","title":"Верстак с зарубкой","topic":"перфекционизм, самокритика, страх ошибки","audience":"Если страх ошибки мешает начать или закончить дело.","purpose":"Зарубка на верстаке напоминает, что следы ошибок остаются даже на вещи, сделанной с умением.","setting":"На старом верстаке видны зарубки от прежних работ."},{"id":"smelovo","title":"Зеркало-глядельце","topic":"сравниваю себя с другими, «что обо мне подумают»","audience":"Если постоянно сравниваешь себя с другими или думаешь об их оценке.","purpose":"У зеркала можно присмотреться к своим качествам и желаниям.","setting":"Рядом с верстаком висит небольшое зеркало в деревянной раме."},{"id":"sama-sebe-tsenna","title":"Ларец драгоценностей","topic":"низкая самооценка, «я недостаточно хорош»","audience":"Если часто кажется, что ты недостаточно хорош.","purpose":"У ларца можно вспомнить, какие свои качества ты ценишь и на что уже умеешь опираться.","setting":"Под крышкой ларца лежат камни и небольшие украшения."}],"searchTerms":"неуверенность, самооценка, сравнение неуверенность самооценка сравниваю некрасивая недостаточно хорошая любить себя критика зеркало"},
+  {"id":"granitsy","title":"Царская застава","description":"Если трудно отказать, а чужие просьбы занимают всё твоё время. Здесь можно найти свои слова для «нет» и вернуть себе место для собственной жизни.","wide":[46,62.2,12.3,15],"tall":[49.3,62.5,24.5,12],"corners":[{"id":"netushki","title":"Засов своего слова","topic":"не умею отказывать, угождаю всем, мной пользуются","audience":"Если соглашаешься из вежливости, а после злишься на себя.","purpose":"У засова можно подобрать слова для спокойного и ясного отказа.","setting":"В створке ворот есть засов, который можно открыть изнутри."},{"id":"moyo-prostranstvo","title":"Сторожка дозорного","topic":"нет времени и места для себя, растворяюсь в других","audience":"Если на свои дела и отдых почти не остаётся места.","purpose":"В сторожке можно подумать, какое время и пространство хочется оставить себе.","setting":"Из окна сторожки видна дорога к воротам."}],"searchTerms":"не умею говорить «нет» нет отказать границы используют пользуются давят навязывают неудобно отказывать манипуляция ворота личных границ"},
+  {"id":"dvoe","title":"Мост согласия","description":"Когда отдалились друг от друга, разговоры заканчиваются ссорой или стало трудно доверять. Здесь сказки о том, как услышать друг друга и снова почувствовать близость.","wide":[47,75.2,21,10.5],"tall":[45,74.9,23.5,12],"corners":[{"id":"zaodno","title":"Два кирпича","topic":"отдалились друг от друга, нет близости","audience":"Если вы с партнёршей или партнёром отдалились.","purpose":"Два кирпича напоминают, что близость можно восстанавливать небольшими шагами с обеих сторон.","setting":"Два кирпича лежат рядом на каменных перилах моста."},{"id":"mirilovo","title":"Фонарь беседы","topic":"ссоры, конфликты в паре","audience":"Если разговоры в паре часто превращаются в ссоры.","purpose":"У фонаря можно примерить слова, с которыми проще сказать о важном и выслушать ответ.","setting":"В середине моста горит небольшой фонарь."},{"id":"doverinsk","title":"Мешочек с золотыми монетами","topic":"ревность, измена, недоверие","audience":"Если ревность или пережитая измена мешают доверять.","purpose":"У мешочка можно обдумать, из чего складывается доверие и какие договорённости нужны сейчас.","setting":"У перил лежит холщовый мешочек с монетами."}],"searchTerms":"отношения в паре муж жена партнер ссоры пара брак ревность близость отношения отдалились мост для двоих"},
+  {"id":"vstrechi","title":"Сад знакомств","description":"Если хочется встретить близкого человека, но знакомиться страшно или отношения повторяют старый сценарий. Здесь можно понять, какой встречи ты сам хочешь.","wide":[70.9,87.6,13,16.9],"tall":[73.7,88.5,36,13],"corners":[{"id":"polovinkino","title":"Беседка первой встречи","topic":"не могу встретить своего человека, я один","audience":"Если хочется близких отношений, а встреча с подходящим человеком пока не случилась.","purpose":"В беседке можно понять, какой встречи ты ждёшь и где готов сделать шаг навстречу.","setting":"К беседке среди деревьев ведёт садовая дорожка."},{"id":"svidanie","title":"Калитка второй попытки","topic":"страх отношений, неудачные свидания, повторяю одни и те же ошибки","audience":"Если прошлые свидания отбили желание знакомиться.","purpose":"У калитки можно вспомнить свой опыт и решить, что хотелось бы попробовать по-другому.","setting":"Калитка открывается на тропинку, огибающую сад."}],"searchTerms":"поиск любви любовь мужчина знакомство свидание одна одинока найти пару замуж половинка отношения начать сквер знакомств"},
+  {"id":"utesheniye","title":"Маяк надежды","description":"После расставания, развода или смерти близкого может быть трудно представить, как жить дальше. Здесь есть место горю, памяти и тому, что приходит со временем.","wide":[92.3,64.7,7.9,22],"tall":[91,72,11.6,17],"corners":[{"id":"svetlaya-pamyat","title":"Книга памяти","topic":"смерть близкого, горе, тоска","audience":"Если ты переживаешь смерть близкого человека.","purpose":"Книга памяти оставляет место и для тоски, и для дорогих воспоминаний.","setting":"У окна маяка лежит книга, в которую можно записать воспоминания."},{"id":"otbolelo","title":"Лампада, зажжённая заново","topic":"расставание, развод, не могу отпустить","audience":"Если после расставания или развода трудно отпустить прошлое.","purpose":"У лампады можно признать значимость ушедшего и заметить то, что помогает жить дальше.","setting":"На полке у стены горит вновь зажжённая лампада."}],"searchTerms":"расставание, развод, утрата расставание развод утрата потеря умер смерть горе бросил ушел расстались скучаю берег утешения"},
+  {"id":"rodnaya-storona","title":"Родовая палата","description":"Если старые слова родителей всё ещё звучат в голове или родные вмешиваются в твои решения. Здесь можно разобраться, что из семейной истории ты хочешь взять с собой.","wide":[66.2,28.5,10,19],"tall":[64.8,30.5,18.4,12.8],"corners":[{"id":"rodniki","title":"Свеча рода","topic":"сложные отношения с родителями, обиды на маму или папу","audience":"Если в отношениях с мамой или папой до сих пор много обиды.","purpose":"У свечи рода можно разобраться, что из семейного опыта ценно для тебя сейчас.","setting":"В палате горит свеча, возле которой собираются родные."},{"id":"poladinsk","title":"Старое веретено","topic":"Тем, кого утомляют споры с родителями, братьями и сёстрами или роднёй партнёра, особенно когда близкие вмешиваются в личные решения","audience":"Если родные вмешиваются в твои решения или разговоры с ними утомляют.","purpose":"У веретена можно подумать, как поддерживать связь с близкими и принимать решения самому.","setting":"На столе лежит старое веретено с ниткой."}],"searchTerms":"родители, родня, семья родители мама папа свекровь родня семья родственники конфликт теща палата семейных историй"},
+  {"id":"detstvo","title":"Балаган скомороха","description":"Если детская обида до сих пор даёт о себе знать или давно не было той лёгкости, с которой ты играл в детстве. Здесь можно встретиться с мальчиком, которым ты был.","wide":[73.3,39.6,13.0,18.3],"tall":[83,45.1,25,12.5],"corners":[{"id":"dvor-detstva","title":"Короб детских сокровищ","topic":"Тем, кто соскучился по ярким чувствам детства и радости от простых вещей","audience":"Если соскучился по детской радости от простых вещей.","purpose":"В коробе сокровищ можно отыскать воспоминания об играх и маленьких открытиях.","setting":"В коробе хранятся игрушки и другие маленькие находки."},{"id":"detinets","title":"Помост забытого мальчика","topic":"детские обиды и травмы, «меня не любили»","audience":"Если старые детские обиды по-прежнему отзываются.","purpose":"У помоста можно вспомнить себя мальчиком и подумать, какой поддержки ему тогда не хватало.","setting":"На низкий деревянный помост ведут несколько ступеней."}],"searchTerms":"внутренний ребёнок, детские обиды детство ребенок внутренний детские обиды мама папа в детстве игрушки травма театр детства"},
+  {"id":"mamino","title":"Отцовский терем","description":"Для тех, кто хочет стать отцом, ждёт рождения ребёнка или привыкает к первому году вместе. Здесь есть место и радости, и тревоге, и усталости.","wide":[58.9,49.5,11.6,16.4],"tall":[60.7,54.8,23,11.7],"corners":[{"id":"rostok","title":"Саженец наследия","topic":"хочу малыша, а беременность у пары не наступает","audience":"Если вы хотите ребёнка и ожидание беременности даётся тяжело.","purpose":"У саженца можно дать место надежде и усталости, которые сопровождают ожидание.","setting":"На крыльце стоит молодой саженец яблони, подвязанный к колышку."},{"id":"ozhidansk","title":"Угол опоры","topic":"беременность партнёрши, тревога в ожидании родов","audience":"Если ждёшь рождения ребёнка и тревожишься за семью.","purpose":"В углу опоры можно понять, что ты готов сделать сейчас и у кого можешь попросить поддержки.","setting":"У окна стоит широкое деревянное кресло с мягкой подушкой."},{"id":"mayachny","title":"Печь-лежанка","topic":"первые месяцы после родов, отцу тяжело","audience":"Если после рождения ребёнка у тебя самого почти не осталось сил.","purpose":"У печи можно признать свою усталость и подумать, с кем разделить заботы.","setting":"Вдоль тёплой печи устроена лежанка, на ней лежит свёрнутое покрывало."},{"id":"pervotsvet","title":"Люлька наследника","topic":"первый год с малышом, усталость, «я ничего не успеваю»","audience":"Если первый год с малышом полон тревог и кажется, что ты ничего не успеваешь.","purpose":"У люльки можно заметить маленькие успехи и найти место для передышки.","setting":"У окна стоит резная люлька, куда заглядывает свет из сада."}],"searchTerms":"дом отцовства печь лежанка мечта о малыше, беременность, роды, первый год беременность роды малыш младенец декрет кормление мама грудное первый год забеременеть беременность не наступает не получается забеременеть хочу ребёнка хочу малыша бесплодие эко зачатие планирование тесты"},
+  {"id":"roditeli","title":"Выходная ярмарка","description":"Когда трудно сохранить спокойствие рядом с маленьким ребёнком или достучаться до подростка. Здесь сказки об отцовском терпении и связи, которую можно восстановить.","wide":[89,31.2,17,17],"tall":[88.1,32,22.5,11.8],"corners":[{"id":"podrastaysk","title":"Карусель терпения","topic":"Для родителей малышей и детей до подросткового возраста, которым трудно сохранять спокойствие, когда ребёнок капризничает или у него истерика, а взрослый сам срывается","audience":"Если трудно сохранять спокойствие, когда ребёнок капризничает или плачет.","purpose":"У карусели можно подумать, как сделать паузу в трудный момент и вернуться к разговору.","setting":"На ярмарочной карусели по кругу идут расписные лошадки."},{"id":"terpenie","title":"Качели вверх-вниз","topic":"Для родителей подростков, которым трудно сохранять контакт, когда ребёнок замыкается, грубит или уходит от разговора","audience":"Если подросток замыкается, грубит или уходит от разговора.","purpose":"На качелях можно посмотреть на разговор с обеих сторон и выбрать момент, когда тебя скорее услышат.","setting":"Качели поднимаются над ярмарочными рядами и снова опускаются."}],"searchTerms":"родителям о детях и подростках дети ребенок воспитание подросток сын дочь школа истерики капризы родитель гулянье отцов и детей"},
+  {"id":"druzya","title":"Трактир для своих","description":"Если не с кем поговорить по душам, непросто знакомиться или разговоры с людьми стали сплошным напряжением. Здесь можно найти свой способ быть среди других.","wide":[45.8,44.5,12,16],"tall":[51.5,48.2,20.9,11.3],"corners":[{"id":"vstrechino","title":"Большой самовар","topic":"одиночество, «меня никто не понимает»","audience":"Если не хватает компании и ощущения, что тебя понимают.","purpose":"У самовара можно подумать, с кем хотелось бы восстановить связь или познакомиться.","setting":"На общем столе у окна стоит большой самовар."},{"id":"razgovorsk","title":"Стакан кваса","topic":"стеснительность, трудно общаться и знакомиться","audience":"Если стесняешься первым заговорить или познакомиться.","purpose":"За стаканом кваса можно мысленно попробовать простой способ начать разговор.","setting":"На стойке трактира стоит стакан кваса."},{"id":"poladyevo","title":"Стол перемирия","topic":"конфликты с людьми, на работе, в коллективе","audience":"Если сложно ладить с коллегами или другими людьми в общей компании.","purpose":"За столом перемирия можно отделить сам спор от отношений и обдумать следующий разговор.","setting":"В стороне от шумного зала стоит стол, за которым удобно поговорить."}],"searchTerms":"одиночество, дружба, общение друзья подруга дружба одиночество общение компания поговорить некому знакомые трактир «свой круг»"},
+  {"id":"perekrestok","title":"Развилка судьбы","description":"Когда предстоит переезд, закончился привычный этап или пора выбрать новое направление. Здесь можно остановиться и решить, куда ты хочешь идти.","wide":[35.2,90.5,14,12.4],"tall":[33.7,83.5,21.2,12.5],"corners":[{"id":"pereputye","title":"Указатель выбора","topic":"сложный выбор, «не знаю, чего хочу»","audience":"Если предстоит сложный выбор и трудно понять, чего хочешь.","purpose":"У указателя можно посмотреть на варианты и спросить себя, что для тебя важнее всего.","setting":"На развилке стоит указатель с несколькими стрелками."},{"id":"novoselye","title":"Избушка «Три пути»","topic":"переезд, эмиграция, новое место","audience":"Если ты переехал или только собираешься жить в новом месте.","purpose":"В избушке можно подумать, какие привычки помогут почувствовать себя дома и найти новые связи.","setting":"У дороги стоит избушка с тремя тропинками от крыльца."},{"id":"novolunie","title":"Бочка в дорогу","topic":"перемены, возрастные кризисы, «всё меняется»","audience":"Если жизнь меняется и привычные ориентиры исчезают.","purpose":"У бочки можно решить, что взять с собой в новый этап и что пора оставить.","setting":"У выхода с развилки стоит бочка с припасами в дорогу."}],"searchTerms":"выбор, перемены, новый этап выбор перемены решение переезд новая работа развилка не знаю что выбрать этап страшно менять перекрёсток перемен"},
+  {"id":"nachinaniya","title":"Корабль первого шага","description":"Если хочется сменить работу, начать своё дело или взяться за то, что давно откладывал. Здесь сказки о первом шаге, который можно сделать уже сейчас.","wide":[18.1,68.6,25,24],"tall":[20,69.9,37,16],"corners":[{"id":"prizvanyevo","title":"Карта своего пути","topic":"Тем, кого перестала радовать нынешняя работа и кто ищет новое направление или хочет попробовать работать на себя, но пока теряется в вариантах","audience":"Если нынешняя работа перестала радовать и хочется найти своё направление.","purpose":"Карта своего пути помогает собрать то, что ты умеешь и любишь делать.","setting":"На столе в каюте разложена карта с несколькими маршрутами."},{"id":"bodryy-rodnik","title":"Расписной парус","topic":"Для тех, кто хочет начать, но всё откладывает. Собраться, поверить в себя и шаг за шагом двигаться вперёд","audience":"Если давно хочешь начать дело, но всё откладываешь.","purpose":"У расписного паруса можно выбрать первый небольшой шаг, который получится сделать сегодня.","setting":"На мачте развёрнут расписной парус."}],"searchTerms":"прокрастинация, мотивация, своё дело прокрастинация откладываю лень мотивация начать дело бизнес цель собраться причал первого шага"},
+  {"id":"izobilie","title":"Торговые ряды","description":"Когда тревожат долги, кредиты и страх нехватки денег. И когда деньги есть, а потратить что-то на себя всё равно трудно.","wide":[30.9,42.4,18,11.3],"tall":[29,42.5,28,8.1],"corners":[{"id":"izobilsk","title":"Лавка охотника","topic":"страх нехватки денег, долги, кредиты, ипотека","audience":"Если тревожат долги, кредиты или мысль, что денег не хватит.","purpose":"В лавке можно разобраться, какие денежные тревоги требуют решения, а какие возвращаются по привычке.","setting":"В лавке разложены дорожные сумки, ремни и припасы."},{"id":"dostatok","title":"Оружейная лавка","topic":"не умею тратить на себя, «мне не положено»","audience":"Если трудно позволить себе даже посильную покупку.","purpose":"В лавке можно подумать, по каким признакам ты отличаешь полезную для себя трату от лишней.","setting":"В витрине лежат сделанные мастером вещи, у каждой своя цена."}],"searchTerms":"деньги, страх нехватки деньги денег нехватка долги зарплата бедность достаток изобилие кредит богатство финансы"},
+  {"id":"volny-kray","title":"Тропа свободы от привычек","description":"Если телефон, сигареты или покупки всё чаще забирают время, силы или деньги. Здесь можно заметить привычный поворот и попробовать выбрать иначе.","wide":[9.2,36.8,13.5,22],"tall":[9.7,28,16.4,16.7],"corners":[{"id":"brosaysk","title":"Серебряные оковы","topic":"курение и другие вредные привычки","audience":"Если хочешь отказаться от курения или другой привычки, которая тяготит.","purpose":"У серебряных оков можно заметить, в какие моменты тяга сильнее, и выбрать доступную замену.","setting":"У начала тропы лежат раскрытые серебряные оковы."},{"id":"oflaynovo","title":"Дупло на дереве","topic":"залипаю в телефоне и соцсетях","audience":"Если телефон и соцсети забирают больше времени, чем хотелось бы.","purpose":"У дупла можно представить короткую паузу без экрана и решить, чем её заполнить.","setting":"В старом дереве у тропы можно заметить дупло."},{"id":"hvatilovo","title":"Дырявые лапти","topic":"импульсивные покупки, «хочу ещё»","audience":"Если часто покупаешь сгоряча и потом жалеешь.","purpose":"У дырявых лаптей можно прислушаться к желанию купить вещь и сделать паузу перед решением.","setting":"У дороги оставлены изношенные лапти."}],"searchTerms":"вредные привычки, телефон, траты привычка курить сладкое телефон соцсети залипаю траты шопинг алкоголь бросить"},
+  {"id":"radost","title":"Ремесленная слобода","description":"Когда хочется снова делать что-то с удовольствием, вернуть вкус к жизни или заметить радость в обычном дне. Здесь встречаются творчество и любопытство.","wide":[53,34.8,19.5,9.6],"tall":[56,40.5,27,6.8],"corners":[{"id":"mechtagrad","title":"Дом Зодчего","topic":"Для тех, у кого дни стали похожи друг на друга и кому хочется вернуть вкус к жизни","audience":"Если дни стали похожи друг на друга и хочется перемен.","purpose":"В Доме Зодчего можно представить, какой небольшой переменой оживить свой день.","setting":"У окна в Доме Зодчего разложен чертёж."},{"id":"vdohnovensk","title":"Мастерская резчика","topic":"нет вдохновения, хочется творить","audience":"Если хочется творить, а вдохновение пропало.","purpose":"В мастерской можно вернуться к любимому делу через небольшую пробу.","setting":"У резчика на верстаке лежит деревянная заготовка."},{"id":"blagodarsk","title":"Дом гусляра","topic":"разучился радоваться мелочам","audience":"Если за заботами бывает трудно замечать хорошее.","purpose":"В Доме гусляра можно вспомнить несколько приятных моментов, которые легко пропустить.","setting":"Рядом с окном в Доме гусляра стоят гусли."}],"searchTerms":"вдохновение, творчество, мечты вдохновение творчество мечта мечты радость скука рисовать писать идеи благодарность зодчий резчик гусляр гусли"},
+  {"id":"telo","title":"Банька «У царя»","description":"Если трудно принять своё тело, еда стала способом справляться с переживаниями или нужно больше опоры в жизни с болью. Здесь сказки о бережном отношении к себе.","wide":[81.3,56.7,13,14.4],"tall":[86.7,55.8,22.4,9.4],"corners":[{"id":"vmerovo","title":"Кадка меры","topic":"Тем, кто тянется к еде, когда устал, тревожится или грустит, замечает, что съел больше, чем хотел, и потом себя ругает","audience":"Если за едой часто ищешь утешение после усталости или тревоги.","purpose":"У кадки меры можно заметить, когда тебе хочется еды, а когда нужен отдых или поддержка.","setting":"У стены баньки стоит деревянная кадка."},{"id":"zerkalsk","title":"Берёзовый веник","topic":"не нравится своё тело и внешность","audience":"Если трудно спокойно смотреть на своё тело или принимать внешность.","purpose":"У берёзового веника можно обратить внимание на ощущения в теле и позаботиться о нём.","setting":"У лавки лежит берёзовый веник."},{"id":"tselebsk","title":"Парная здорового тела","topic":"психосоматика, жить с болезнью, боль","audience":"Если непросто жить с болезнью, болью или дискомфортом.","purpose":"В парной можно подумать, что даёт телу передышку и на какую помощь можно опереться.","setting":"В тёплой парной есть широкая деревянная полка."}],"searchTerms":"тело, еда, внешность, здоровье тело еда вес похудеть переедаю внешность здоровье болезнь фигура аппетит бани у скалы"},
+  {"id":"palace","title":"Царские палаты","description":"Здесь собраны варианты подписки на сказки ЗаМарочья.","wide":[59.7,12.6,10.8,13.3],"tall":[66.4,15,12.6,7.8],"corners":[],"searchTerms":"замок кремль дворец библиотека"}
+];
+const menTaleTitles = {
+  "Королева, которая считала подушки": "Король, который считал подушки",
+  "Балерина, которая перекраивала сны": "Танцовщик, который перекраивал сны",
+  "Колыбельная для взрослой девочки": "Колыбельная для взрослого мальчика",
+  "Канатоходка карнавала": "Канатоходец карнавала",
+  "Девушка, которая разучилась сутулиться": "Юноша, который разучился сутулиться",
+  "Колодец, из которого черпали все, кроме хозяйки": "Колодец, из которого черпали все, кроме хозяина",
+  "Лодочница, которая отпустила вёсла": "Лодочник, который отпустил вёсла",
+  "Девушка, которая кормила свой страх с ладони": "Юноша, который кормил свой страх с ладони",
+  "Кузнечиха, которая закаляла гнев": "Кузнец, который закалял гнев",
+  "Девушка, которая собирала свои ошибки, как листья": "Юноша, который собирал свои ошибки, как листья",
+  "Суд над самой строгой судьёй": "Суд над самым строгим судьёй",
+  "Королевна в веснушках": "Королевич в веснушках",
+  "Дорога, по которой я не пошла": "Дорога, по которой я не пошёл",
+  "Девушка, собиравшая жёлтый цвет": "Юноша, собиравший жёлтый цвет",
+  "Королева без короны": "Король без короны",
+  "Кружевница, оставившая дырочку": "Кружевник, оставивший дырочку",
+  "Девушка, которая жила в чужих глазах": "Юноша, который жил в чужих глазах",
+  "Привратница, которая научилась говорить „нет“": "Привратник, который научился говорить „нет“",
+  "Девушка, растворившаяся в чужих делах": "Юноша, растворившийся в чужих делах",
+  "Фонарщица, которая мирила поссорившихся": "Фонарщик, который мирил поссорившихся",
+  "Девушка, которая перестала ждать у окна": "Юноша, который перестал ждать у окна",
+  "Платье, из которого я выросла": "Костюм, из которого я вырос",
+  "Маленькая я в первом ряду": "Маленький я в первом ряду",
+  "Девочка, которой разрешили баловаться": "Мальчик, которому разрешили баловаться",
+  "Очаг, который грел маму": "Очаг, который грел папу",
+  "Маму тоже нужно укрыть": "Папу тоже нужно укрыть",
+  "Мама, которая не успевала — и всё успела": "Папа, который не успевал — и всё успел",
+  "Мама, которой можно ошибаться": "Папа, которому можно ошибаться",
+  "Девушка, которая боялась сказать „привет“": "Юноша, который боялся сказать „привет“",
+  "Трактирщица, которая мирила гостей": "Трактирщик, который мирил гостей",
+  "Девушка, у которой было сто умений": "Юноша, у которого было сто умений",
+  "Купчиха, считавшая каждую копейку": "Купец, считавший каждую копейку",
+  "Подарок, который я купила себе": "Подарок, который я купил себе",
+  "Лента для самой себя": "Лента для самого себя",
+  "Девушка, которая разучилась смотреть на небо": "Юноша, который разучился смотреть на небо",
+  "Пир, где наелась одним кусочком": "Пир, где наелся одним кусочком",
+  "Маяк, который зажгла ты": "Маяк, который зажёг ты",
+  "Пельмешек для императрицы": "Пельмешек для императора",
+  "Девочка из корзины": "Мальчик из корзины"
+};
 let T=[],LANDS=[],COUNTRIES=[],KING={};
+let womenCatalog;
+const menMode=()=>lib.classList.contains("men-kingdom");
+function useKingdomCatalog(){
+  if(!womenCatalog)return;
+  ({T,LANDS,COUNTRIES,KING}=womenCatalog);
+  if(!menMode())return;
+  const womenLands=LANDS,womenCountries=COUNTRIES,womenTales=T;
+  const published=womenCatalog.menTales;
+  const maleTitle=title=>menTaleTitles[title]||title;
+  const coords=([x,y,w,h])=>({x,y,r:w/2,ry:h/2});
+  COUNTRIES=menPlaces.map(place=>{
+    const base=womenCountries.find(country=>country.id===place.id);
+    const scene=place.id==="palace"?menPalace.scene:place.id==="mamino"?illustratedPlace(place,"fathers-terem",fatherStops).scene:place.id==="radost"?illustratedPlace(place,"sloboda",craftStops).scene:undefined;
+    return {id:place.id,name:place.title,sub:place.description,audience:place.description,keys:place.searchTerms,
+      glyph:base?.glyph||"crown",color:"#855b38",zone:base?.zone||"in",map:coords(place.tall),mapw:coords(place.wide),scene,craft:!!scene&&place.id!=="palace"};
+  });
+  LANDS=menPlaces.flatMap(place=>place.corners.map((corner,index)=>{
+    const prior=womenLands.find(land=>land.id===corner.id);
+    const asset=place.id==="mamino"?"fathers-terem":place.id==="radost"?"sloboda":null;
+    const hero=asset?{w:"scenes/"+asset+"-"+(index+2)+"-w.jpg",t:"scenes/"+asset+"-"+(index+2)+"-t.jpg"}:undefined;
+    const soon=[...womenTales.filter(tale=>tale.land===corner.id).map(tale=>tale.t),...(prior?.soon||[])].map(maleTitle);
+    return {id:corner.id,country:place.id,name:corner.title,sub:corner.audience,about:corner.topic,place:corner.setting,does:corner.purpose,hero,soon:[...new Set(soon)].filter(title=>!published.some(tale=>tale.land===corner.id&&tale.t===title))};
+  }));
+  T=published;
+  KING={};
+}
 /* каталог земель и сказок — один файл для Телеграма, Макса и сайта */
 const catalogReady=fetch("catalog.json",{cache:"no-cache"}).then(r=>r.json()).then(c=>{
   COUNTRIES=c.countries||[];KING=c.kingdom||{};LANDS=c.cities||c.lands||[];
-  T=(c.tales||[]).map(x=>({t:x.title,land:x.city||x.land,a:x.preview||"",tag:x.tag,who:x.who,d:x.duration||"",when:x.when,c:x.color,x:x.ink,h:x.height||.9,w:x.width||58}));
+  const book=x=>({t:x.title,land:x.city||x.land,a:x.preview||"",tag:x.tag,who:x.who,d:x.duration||"",when:x.when,c:x.color,x:x.ink,h:x.height||.9,w:x.width||58});
+  T=(c.tales||[]).map(book);
+  womenCatalog={T,LANDS,COUNTRIES,KING,menTales:(c.menTales||[]).map(book)};
+  useKingdomCatalog();
 }).catch(e=>{console.log("Каталог не загрузился",e)});
 const $=s=>document.querySelector(s);
 const tg=window.Telegram&&window.Telegram.WebApp;
@@ -921,7 +756,6 @@ if(tg){try{tg.ready();tg.expand()}catch(e){}}
 const introVoice=$("#introVoice");
 const intro=$("#intro"),stage=$("#stage"),vid=$("#vid"),lib=$("#library"),open=$("#open");
 
-const menMap=$("#men-map");
 let destination="women", V=null;
 function fit(){
   const W=innerWidth,H=innerHeight,nv=W<H;
@@ -966,15 +800,26 @@ function toShelf(fast){
   $("#skip").hidden=true;
   const q=fast===true;
   if(q){introVoice.pause();vid.pause()}
-  if(destination==="men"){
+  lib.classList.toggle("men-kingdom",destination==="men");
+  useKingdomCatalog();
+  $("#kingdomTitle").textContent=menMode()?"Царство ":"Королевство ";
+  $("#kingdomLead").hidden=menMode();
+  $("#menKingdomLead").hidden=!menMode();
+  $("#kfound").classList.add("hidden");
+  $("#kq").value="";
+  showPlanet();
+  renderPlanet();
+  $("#subs").hidden=menMode();
+  if(menMode()){
+    lib.classList.remove("hidden");
+    lib.setAttribute("aria-hidden","false");
+    lib.scrollTop=0;
     intro.classList.add("hidden");
     intro.inert=true;
-    menMap.classList.remove("hidden");
-    menMap.inert=false;
-    menMap.setAttribute("aria-hidden","false");
-    menMap.querySelector("h1").focus({preventScroll:true});
-    menMap.scrollTop=0;
-    if(!q)$("#tsarstvo").dispatchEvent(new Event("tsarstvo:enter"));
+    $("#vPlanet .welcome").focus({preventScroll:true});
+    startDust();
+    kwrap.scrollIntoView({block:"start",behavior:"instant"});
+    Promise.all([kimg.decode(),$("#ksketch").decode()]).then(()=>{if(menMode())kintro()}).catch(()=>{if(menMode())kintroSkip()});
     return;
   }
   sparkle();
@@ -989,9 +834,8 @@ function again(){
   destination="women";
   $("#skip").hidden=true;
   intro.inert=false;
-  menMap.classList.add("hidden");
-  menMap.inert=true;
-  menMap.setAttribute("aria-hidden","true");
+  lib.classList.remove("men-kingdom");
+  useKingdomCatalog();
   introVoice.pause();
   gone=false;try{kintroSkip();kplayed=false;kwrap.classList.add("scroll");kwrap.classList.remove("unroll")}catch(_){}closeBook(true);tids.forEach(clearTimeout);tids=[];
   shine.classList.remove("on");shine.innerHTML="";lib.classList.remove("enter");
@@ -1001,7 +845,7 @@ function again(){
 }
 $("#women-door").addEventListener("click",()=>play("women"));
 $("#men-door").addEventListener("click",()=>play("men"));
-$("#men-back").addEventListener("click",()=>{again();$("#men-door").focus()});
+
 vid.addEventListener("timeupdate",()=>{
   if(destination==="men"&&intro.classList.contains("playing")&&!vid.seeking&&vid.currentTime>=4.3){
     stage.classList.add("flight-ready");
@@ -1038,27 +882,28 @@ const MAXZ=6;
 function kbox(){return {w:kmap.clientWidth,h:kmap.clientHeight}}
 function kclamp(){const {w,h}=kbox();const W=KW*ks,H=KH*ks;
   kx=W<=w?(w-W)/2:Math.min(0,Math.max(w-W,kx));ky=H<=h?(h-H)/2:Math.min(0,Math.max(h-H,ky))}
-function kapply(){kclamp();kworld.style.transform=`translate(${kx}px,${ky}px) scale(${ks})`;kworld.style.setProperty("--inv",(1/ks).toFixed(4));kwrap.classList.toggle("near",KW*ks>=(kwide?1700:720));klayLater();
-  if(ks/kfitS>1.5&&!kimg.dataset.hi){kimg.dataset.hi=1;const want=kwide?"map/kingdom-wide-4800.webp":"map/kingdom-4096.webp";const im=new Image();im.onload=()=>{if(kimg.dataset.hi==="1")kimg.src=want};im.src=want}}
+function kapply(){kclamp();kwrap.classList.toggle("zoomed",ks>kfitS*1.01);kworld.style.transform=`translate(${kx}px,${ky}px) scale(${ks})`;kworld.style.setProperty("--inv",(1/ks).toFixed(4));kwrap.classList.toggle("near",menMode()?ks>=kfitS*1.5:KW*ks>=(kwide?1700:720));klayLater();
+  if(!menMode()&&ks/kfitS>1.5&&!kimg.dataset.hi){kimg.dataset.hi=1;const want=kwide?"map/kingdom-wide-4800.webp":"map/kingdom-4096.webp";const im=new Image();im.onload=()=>{if(kimg.dataset.hi==="1")kimg.src=want};im.src=want}}
 function kfit(){const {w,h}=kbox();if(!w||!h)return;kfitS=Math.min(w/KW,h/KH);ks=kfitS;kx=0;ky=0;kapply()}
 function kzoomAt(f,px,py){const n=Math.min(kfitS*MAXZ,Math.max(kfitS,ks*f));const r=n/ks;kx=px-(px-kx)*r;ky=py-(py-ky)*r;ks=n;kapply()}
 function kfly(s2,cx,cy,ms=650,done){ // cx,cy — точка карты (0..1000, 0..1500), которую ставим в центр
   cancelAnimationFrame(kanim);const {w,h}=kbox();const s0=ks,x0=kx,y0=ky;s2=Math.min(kfitS*MAXZ,Math.max(kfitS,s2));
-  const x1=w/2-cx*s2,y1=h/2-cy*s2,t0=performance.now();if(reduce)ms=1;
-  const step=t=>{let p=Math.min(1,(t-t0)/ms);p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;ks=s0+(s2-s0)*p;kx=x0+(x1-x0)*p;ky=y0+(y1-y0)*p;kapply();if(p<1)kanim=requestAnimationFrame(step);else done&&done()};
+  const x1=w/2-cx*s2,y1=h/2-cy*s2;let t0;if(reduce)ms=1;
+  const step=t=>{t0??=t;let p=Math.min(1,Math.max(0,(t-t0)/ms));p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;ks=s0+(s2-s0)*p;kx=x0+(x1-x0)*p;ky=y0+(y1-y0)*p;kapply();if(p<1)kanim=requestAnimationFrame(step);else done&&done()};
   kanim=requestAnimationFrame(step)}
+const menMapImage=()=>kwide?"map/tsarstvo-wide.jpg":"map/tsarstvo-portrait.jpg";
 function kmode(){
-  kwide=innerWidth>=900;KW=kwide?1600:1000;KH=kwide?900:1500;
-  kwrap.classList.toggle("wide",kwide);$("#ksketch").src=kwide?"map/sketch-wide.jpg":"map/sketch-tall.jpg";kworld.style.width=KW+"px";kworld.style.height=KH+"px";khot.setAttribute("viewBox",`0 0 ${KW} ${KH}`);
-  delete kimg.dataset.hi;kimg.src=kwide?"map/kingdom-wide-1600.webp":"map/kingdom-1024.webp";
+  kwide=innerWidth>=900;KW=kwide?1600:menMode()?900:1000;KH=kwide?900:menMode()?1600:1500;
+  kwrap.classList.toggle("wide",kwide);$("#ksketch").src=menMode()?menMapImage():kwide?"map/sketch-wide.jpg":"map/sketch-tall.jpg";kworld.style.width=KW+"px";kworld.style.height=KH+"px";khot.setAttribute("viewBox",`0 0 ${KW} ${KH}`);
+  delete kimg.dataset.hi;kimg.src=menMode()?menMapImage():kwide?"map/kingdom-wide-1600.webp":"map/kingdom-1024.webp";
 }
 function renderMap(){
   kmode();
   const C0=(kwide?KING.castlew:KING.castle)||{x:53,y:6,r:13};
   const X=p=>p.x*KW/100,Y=p=>p.y*KH/100,Rr=p=>p.r*KW/100;
-  khot.innerHTML=`<circle class="hot" data-c="__castle" cx="${X(C0)}" cy="${Y(C0)}" r="${Rr(C0)}"/>`+COUNTRIES.filter(kpos).map(C=>{const p=kpos(C);return `<circle class="hot" data-c="${esc(C.id)}" cx="${X(p)}" cy="${Y(p)}" r="${Rr(p)}"><title>${esc(C.name)}</title></circle>`}).join("");
+  khot.innerHTML=(menMode()?"":`<circle class="hot" data-c="__castle" cx="${X(C0)}" cy="${Y(C0)}" r="${Rr(C0)}"/>`)+COUNTRIES.filter(kpos).map(C=>{const p=kpos(C);return `<ellipse class="hot" data-c="${esc(C.id)}" cx="${X(p)}" cy="${Y(p)}" rx="${Rr(p)}" ry="${p.ry?p.ry*KH/100:Rr(p)}"><title>${esc(C.name)}</title></ellipse>`}).join("");
   const top=(p,k)=>(Y(p)+Rr(p)*k)/KH*100;
-  klbls.innerHTML=`<div class="klbl castle" style="left:${C0.x}%;top:${top(C0,.75)}%"><span>Замок · Королевская библиотека</span></div>`+COUNTRIES.filter(kpos).map(C=>{const p=kpos(C);return `<div class="klbl" data-p="${talesIn(C.id).length*100+p.r}" style="left:${p.x}%;top:${top(p,.62)}%">${esc(C.name)}</div>`}).join("");
+  klbls.innerHTML=(menMode()?"":`<div class="klbl castle" style="left:${C0.x}%;top:${top(C0,.75)}%"><span>Замок · Королевская библиотека</span></div>`)+COUNTRIES.filter(kpos).map(C=>{const p=kpos(C);return `<div class="klbl" data-p="${talesIn(C.id).length*100+p.r}" style="left:${p.x}%;top:${top(p,.62)}%">${esc(C.name)}</div>`}).join("");
   requestAnimationFrame(kfit);
 }
 function kopen(id){
@@ -1083,7 +928,7 @@ function kup(e){if(!kp.has(e.pointerId))return;kp.delete(e.pointerId);try{kmap.r
   kmap.classList.remove("drag");kpan=null;kpinch=null;
   if(e.type==="pointerup"&&ktap&&ktap.moved<8&&performance.now()-ktap.t<500){
     const now=performance.now(),el=document.elementFromPoint(e.clientX,e.clientY),hot=el&&el.closest&&el.closest(".hot");
-    if(hot){kopen(hot.dataset.c)}
+    if(hot&&!kwrap.classList.contains("scroll")){kopen(hot.dataset.c)}
     else if(now-klastTap<320){const r=kmap.getBoundingClientRect();cancelAnimationFrame(kanim);kzoomAt(2,e.clientX-r.left,e.clientY-r.top);klastTap=0}
     else klastTap=now}
   ktap=null}
@@ -1112,7 +957,7 @@ $("#ksearch").addEventListener("submit",e=>{e.preventDefault();const q=$("#kq").
     best=COUNTRIES.find(c=>c.id===(LANDS.find(l=>l.id===T[alt].land)||{}).country)||best}
   else if(ready.length){ti=ready[0].i;f.innerHTML=`Похоже, тебе сюда: <b>${esc(best.name)}</b><button id="kgo">Зайти</button><br>Здесь уже ждёт ${tl(ti)}`}
   else{ti=alt!==null?alt:(relax>=0?relax:null);
-    f.innerHTML=`Нашла: <b>${esc(best.name)}</b><button id="kgo">Посмотреть</button><br>Сказки для этого места ещё пишутся.`+(ti!==null?(alt!==null?` А пока может откликнуться `:` А пока помочь выдохнуть может `)+tl(ti):` Загляни в Королевскую библиотеку — там всё, что уже готово.`)}
+    f.innerHTML=`Нашла: <b>${esc(best.name)}</b><button id="kgo">Посмотреть</button><br>Сказки для этого места ещё пишутся.`+(ti!==null?(alt!==null?` А пока может откликнуться `:` А пока помочь выдохнуть может `)+tl(ti):menMode()?"":` Загляни в Королевскую библиотеку — там всё, что уже готово.`)}
   if(ti!==null)$("#kt").onclick=()=>kOpenTale(ti);
   $("#kgo").onclick=()=>showCountry(best.id);
   kintroSkip();
@@ -1164,7 +1009,9 @@ function ksound(){if(!actx)return;try{actx.resume();const t0=actx.currentTime+.0
 let kwcRAF=null;
 function kwater(){const cv=$("#kwc"),sk=$("#ksketch");if(!cv||!sk.naturalWidth)return;
   const r=kwrap.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);
-  cv.width=W;cv.height=H;const g=cv.getContext("2d");g.drawImage(sk,0,0,W,H);cv.style.display="block";cv.style.opacity="1";
+  cv.width=W;cv.height=H;const g=cv.getContext("2d");
+  if(menMode())g.filter="grayscale(1) sepia(.65) brightness(1.25) contrast(.78)";
+  g.drawImage(sk,0,0,W,H);g.filter="none";cv.style.display="block";cv.style.opacity="1";
   // пятна: идут снизу вверх, у каждого своё время, размер и «рваный» край
   const B=[],N=kwide?190:150,D=6200;
   for(let i=0;i<N;i++){const y=1-(i/N)*1.08+(Math.random()-.5)*.34;B.push({x:Math.random()*W,y:Math.max(-.05,Math.min(1.05,y))*H,
@@ -1195,7 +1042,7 @@ function kintroSkip(){kplayed=true;clearTimeout(kintroT);clearTimeout(kwT);cance
 function kcheck(){if(kplayed||lib.classList.contains("hidden")||$("#vPlanet").classList.contains("hidden"))return;const r=kwrap.getBoundingClientRect(),vh=innerHeight;const vis=Math.min(r.bottom,vh)-Math.max(r.top,0);if(r.height&&vis/Math.min(r.height,vh)>.45)setTimeout(kintro,200)}
 new IntersectionObserver(()=>kcheck(),{threshold:[0,.25,.45,.6,.8]}).observe(kwrap);
 lib.addEventListener("scroll",kcheck,{passive:true});addEventListener("scroll",kcheck,{passive:true});setInterval(kcheck,700);
-$("#kscroll").addEventListener("pointerdown",e=>{e.stopPropagation();kintroSkip()});
+$("#kscroll").addEventListener("click",e=>{e.stopPropagation();kintroSkip()});
 try{tg&&tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(_){}
 
 
@@ -1208,11 +1055,18 @@ const palaceStops = [
   ["library", "Государева книжная палата", "Подойти к царскому сундуку", "biblioteka", [50,69,94], [50,67,80]],
   ["chest", "Царский сундук", "Взять ключ от всех сказок", "sunduk", [50,53,64], [50,56,65]]
 ];
+const palaceCopy={
+  main:"В кремлёвском дворе начинается путь в Царские палаты. Здесь можно осмотреться и подойти ко входу.",
+  gallery:"Парадные сени ведут к лестнице и Книжной палате.",
+  door:"За резной дверью — Книжная палата. Здесь можно остановиться на пороге перед входом.",
+  library:"Здесь собраны сказки царства. У царского сундука можно узнать о ключе к библиотеке.",
+  chest:"В сундуке хранится ключ, который открывает доступ к сказкам библиотеки."
+};
 const menPalace = {id:"__menPalace", name:"Царские палаты", sub:"", scene:{views:Object.fromEntries(
   palaceStops.map(([id,title,label,sound,wide,tall],index)=>{
     const target=palaceStops[index+1]?.[0]||"__key";
     const frame=(suffix,ratio,[x,y,captionY])=>({img:`scenes/tsar-palace-${index+1}-${suffix}.jpg`,ratio,links:{[target]:[x,y,label,captionY]}});
-    return [id,{title,sound,backTo:palaceStops[index-1]?.[0],w:frame("w",16/9,wide),t:frame("t",9/16,tall)}];
+    return [id,{title,sound,about:palaceCopy[id],backTo:palaceStops[index-1]?.[0],w:frame("w",16/9,wide),t:frame("t",9/16,tall)}];
   })
 )}};
 const craftStops = [
@@ -1235,44 +1089,25 @@ function illustratedPlace(place, asset, stops){
   const views={main:{title:place.title,about:place.description,w:overview("w",2),t:overview("t",3)}};
   stops.forEach(([id,label,,,wide,tall],index)=>{
     const corner=place.corners.find(item=>item.id===id);
-    views[id]={title:corner.title,about:corner.topic,w:frame("w",index+2,{__craft:link(wide,label)}),
+    views[id]={title:corner.title,about:corner.purpose,w:frame("w",index+2,{__craft:link(wide,label)}),
       t:frame("t",index+2,{__craft:link(tall,label)})};
   });
   return {id:place.id,craft:true,scene:{views}};
 }
-const isMenScene=C=>C===menPalace||C?.craft===true;
-let menSceneOpener;
+const isMenScene=C=>menMode()&&(C?.id==="palace"||C?.craft===true);
 let scC=null,scView="main";
-$("#tsarstvo").addEventListener("tsarstvo:scene", ({detail})=>{
-  menSceneOpener=detail.source;
-  menMap.classList.add("hidden");
-  menMap.inert=true;
-  menMap.setAttribute("aria-hidden","true");
-  lib.classList.remove("hidden");
-  lib.setAttribute("aria-hidden","false");
-  $("#subs").hidden=true;
-  const place=detail.place;
-  if(place.id==="palace")showScene(menPalace);
-  else if(place.id==="mamino")showScene(illustratedPlace(place,"fathers-terem",fatherStops));
-  else showScene(illustratedPlace(place,"sloboda",craftStops));
-});
 function returnToMenMap(){
-  showPlanet();
   scC=null;
-  lib.classList.add("hidden");
-  lib.setAttribute("aria-hidden","true");
-  $("#subs").hidden=false;
-  menMap.classList.remove("hidden");
-  menMap.inert=false;
-  menMap.setAttribute("aria-hidden","false");
-  menSceneOpener?.focus({preventScroll:true});
+  $("#subs").hidden=true;
+  showPlanet();
+  $("#vPlanet .welcome").focus({preventScroll:true});
 }
 function sceneBack(){
   if(scC&&scView!=="main")showScene(scC,scC.scene.views[scView].backTo||"main");
   else if(isMenScene(scC))returnToMenMap();
   else showPlanet();
 }
-function scV(){const W=isMenScene(scC) ? !$("#tsarstvo").classList.contains("tm-portrait") : innerWidth>=900;const v=scC.scene.views[scView];return W?(v.w||v.t):(v.t||v.w)}
+function scV(){const W=innerWidth>=900;const v=scC.scene.views[scView];return W?(v.w||v.t):(v.t||v.w)}
 function fxHTML(list){let h="";
   for(const f of list||[]){const s=f.s||1,pos=`left:${f.x}%;top:${f.y}%`;
     if(f.k==="steam")for(let k=0;k<3;k++)h+=`<i class="st" style="${pos};--d:${k*1.2}s;--x:${(k-1)*8}px;--sc:${s}"></i>`;
@@ -1288,7 +1123,7 @@ function fxHTML(list){let h="";
 function showScene(C,view){
   scC=C;scView=view||"main";
   $("#vScene").classList.remove("craft-overview");
-  $("#craft-status").hidden=true;const S=C.scene,VV=S.views[scView],V=scV(),wide=innerWidth>=900;
+  const S=C.scene,VV=S.views[scView],V=scV(),wide=innerWidth>=900;
   swrap.classList.toggle("men-palace",isMenScene(C));
   swrap.classList.toggle("craft-scene",!!C.craft);
   swrap.style.aspectRatio=String(V.ratio||1);swrap.style.setProperty("--ar",V.ratio||1);
@@ -1306,11 +1141,11 @@ function showScene(C,view){
   $("#scBack").hidden=scView==="main";
   $("#scBack").textContent=isMenScene(C)&&scView!=="main"?"← Назад":VV.back||"← К карте королевства";
   const isCastle=C.id==="__castle";
-  $("#sAudience").parentElement.hidden=isCastle||isMenScene(C);
-  $("#sSub").hidden=C===menPalace;
+  $("#sAudience").parentElement.hidden=isCastle||(isMenScene(C)&&scView!=="main");
+  $("#sSub").hidden=false;
   $("#castleWelcome").hidden=!isCastle;
   $("#castleInfo").hidden=!isCastle;
-  if(isCastle||isMenScene(C))$("#sCorners").innerHTML="";else renderLands($("#sCorners"));
+  if(isCastle||scView!=="main")$("#sCorners").innerHTML="";else renderLands($("#sCorners"));
   const first=$("#vScene").classList.contains("hidden");
   setView("vScene");swrap.classList.remove("enter","via");void swrap.offsetWidth;
   // подлёт: на компьютере сначала панорама окрестностей, из неё камера ныряет к месту
@@ -1326,7 +1161,7 @@ function showScene(C,view){
     restoreCraftLabels();
     if(scView==="main")$("#vScene").classList.add("craft-overview");
   }
-  if(C===menPalace){
+  if(C?.id==="palace"){
     const upcoming=palaceStops[palaceStops.findIndex(([id])=>id===scView)+1]?.[0];
     if(upcoming){const preload=new Image();preload.src=VV.t===V?S.views[upcoming].t.img:S.views[upcoming].w.img}
   }
@@ -1338,24 +1173,20 @@ function sceneDive(id,goto){const V=scV(),p=goto?(V.links||{})[goto]:V.spots[id]
   const country=scC,view=scView;
   const next=()=>{
     if(country!==scC||view!==scView||$("#vScene").classList.contains("hidden"))return;
-    if(goto==="__craft"){
-      const status=$("#craft-status");
-      status.hidden=false;
-      status.focus();
-    }
+    if(goto==="__craft")showLand(scView);
     else if(goto==="__key")keyOpen();
     else if(goto)showScene(country,goto);
     else showLand(id);
   };
   if(p&&!reduce&&goto!=="__craft"){sstage.style.transformOrigin=`${p[0]}% ${p[1]}%`;sstage.style.transform="scale(2.6)";sstage.classList.add("dive");setTimeout(next,900)}else next()}
-function keyOpen(){$("#keyMenBack").hidden=scC!==menPalace;const m=$("#keyM");m.classList.remove("hidden");requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add("on")));
+function keyOpen(){$("#keyMenBack").hidden=scC?.id!=="palace";const m=$("#keyM");m.classList.remove("hidden");requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add("on")));
   try{tg&&tg.HapticFeedback&&tg.HapticFeedback.notificationOccurred("success")}catch(_){}
   sstage.classList.remove("dive");sstage.style.transform=""}
 function keyClose(cb){const m=$("#keyM");m.classList.remove("on");setTimeout(()=>{m.classList.add("hidden");cb&&cb()},500)}
 $("#keyMenBack").addEventListener("click",()=>keyClose(returnToMenMap));
 $("#keyStay").addEventListener("click",()=>keyClose());
 $("#keyM").addEventListener("click",e=>{if(e.target.id==="keyM")keyClose()});
-$("#keyTake").addEventListener("click",()=>keyClose(()=>{ambStop();if(scC===menPalace)$("#subs").hidden=false;else showPlanet();setTimeout(()=>$("#subs").scrollIntoView({behavior:"smooth",block:"start"}),250)}));
+$("#keyTake").addEventListener("click",()=>keyClose(()=>{ambStop();if(scC?.id==="palace")$("#subs").hidden=false;else showPlanet();setTimeout(()=>$("#subs").scrollIntoView({behavior:"smooth",block:"start"}),250)}));
 const craftLabelPositions=new Map();
 const craftLabelKey=button=>`${scV().img}:${button.dataset.go}`;
 function moveCraftLabel(label,[x,y]){
@@ -1417,7 +1248,7 @@ function resizeScene(){
   if(src!==V.img&&src!==V.hi)showScene(scC,scView);
 }
 addEventListener("resize",resizeScene);
-$("#tsarstvo").addEventListener("tsarstvo:resize",resizeScene);
+
 
 
 
@@ -1694,7 +1525,7 @@ $("#ssnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
 $("#gsnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
 sndBtn();
 
-function setView(id){$("#mapReturn").textContent="↶ Вернуться в королевство";$("#mapReturn").hidden=id==="vPlanet";if(id!=="vScene"&&id!=="vLand")ambStop();for(const v of ["vPlanet","vCountry","vScene","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
+function setView(id){$("#mapReturn").textContent=menMode()?"← Назад в королевство":"↶ Вернуться в королевство";$("#mapReturn").hidden=id==="vPlanet";if(id!=="vScene"&&id!=="vLand")ambStop();for(const v of ["vPlanet","vCountry","vScene","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
 function showCountry(id){
   const C=COUNTRIES.find(x=>x.id===id);if(!C)return;curCountry=id;curLand=null;
   if(C.scene){showScene(C,"main");return}
@@ -1704,7 +1535,7 @@ function showCountry(id){
 }
 function showPlanet(){curCountry=null;curLand=null;setView("vPlanet");try{if(tg&&tg.BackButton&&open.classList.contains("hidden"))tg.BackButton.hide()}catch(_){}}
 $("#mapReturn").addEventListener("click",()=>{
-  if(isMenScene(scC)&&!$("#vScene").classList.contains("hidden"))return returnToMenMap();
+  if(menMode())return returnToMenMap();
   showPlanet();
   lib.scrollTo({top:0,behavior:"instant"});
   cancelAnimationFrame(kanim);
@@ -1724,18 +1555,18 @@ landsEl.addEventListener("click",e=>{const b=e.target.closest(".land");if(b)show
 function showLand(id,instant){
   const L=LANDS.find(x=>x.id===id);if(!L)return;
   curLand=id;
-  $("#lName").textContent=L.name;$("#lSub").textContent=L.sub+".";
+  $("#lName").textContent=L.name;$("#lSub").textContent=L.sub.replace(/[.!?]?$/,".");
   $("#lPlaceText").textContent=L.place||"";
   $("#lPlaceText").hidden=!L.place;
   $("#lPurposeText").textContent=L.does||"";
   {const ts=T.filter(b=>b.land===L.id).map(b=>"«"+b.t+"»");$("#lAbout").textContent=ts.length?"Здесь лежат: "+ts.join(", ")+".":(L.soon&&L.soon.length?"Сказки этого уголка уже пишутся — они стоят на полке с пометкой «скоро».":"Сказки для этого уголка уже пишутся.")}
   curCountry=L.country;const C=COUNTRIES.find(x=>x.id===L.country);
   $("#toLands").textContent="← "+(C?C.name:"Все города");
-  {const H=L.hero,hb=$("#lhero");if(H){const wide=innerWidth>=900;$("#lheroImg").src=wide?H.w:H.t;$("#lheroImg").style.objectPosition=(wide?H.pos_w:H.pos_t)||"";hb.style.setProperty("--ar",wide?(H.w_ratio||1.7778):.75);$("#lheroFx").innerHTML=fxHTML(wide?H.fx_w:H.fx_t);hb.classList.remove("hidden","in");void hb.offsetWidth;hb.classList.add("in");if(H.sound)setTimeout(()=>ambStart(H.sound),250)}else hb.classList.add("hidden")}
+  {const H=L.hero,hb=$("#lhero");if(H){const wide=innerWidth>=900;$("#lheroImg").src=wide?H.w:H.t;$("#lheroImg").style.objectPosition=(wide?H.pos_w:H.pos_t)||"";hb.style.setProperty("--ar",wide?(H.w_ratio||1.7778):menMode()?9/16:.75);$("#lheroFx").innerHTML=fxHTML(wide?H.fx_w:H.fx_t);hb.classList.remove("hidden","in");void hb.offsetWidth;hb.classList.add("in");if(H.sound)setTimeout(()=>ambStart(H.sound),250)}else hb.classList.add("hidden")}
   renderShelves();setView("vLand");
   try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
 }
-function showLands(){curLand=null;const C=COUNTRIES.find(x=>x.id===curCountry);if(C&&C.scene&&scC&&scC.id===C.id){showScene(C,scView);return}if(curCountry)showCountry(curCountry);else showPlanet()}
+function showLands(){curLand=null;const C=COUNTRIES.find(x=>x.id===curCountry);if(C&&C.scene&&scC&&scC.id===C.id){showScene(C,menMode()?"main":scView);return}if(curCountry)showCountry(curCountry);else showPlanet()}
 $("#toLands").addEventListener("click",showLands);
 function renderShelves(){
   const per=innerWidth<620?4:8, H=innerWidth<620?236:298;
@@ -1817,7 +1648,7 @@ function closeBook(instant){
    .finished.catch(()=>{}).finally(()=>{f.remove();done()});
 }
 $("#close").addEventListener("click",()=>closeBook());
-try{tg&&tg.BackButton&&tg.BackButton.onClick(()=>{if(!open.classList.contains("hidden"))closeBook();else if(scC===menPalace&&!$("#keyM").classList.contains("hidden"))keyClose();else if(isMenScene(scC))sceneBack();else if(curLand)showLands();else if(scC&&scView!=="main"&&!$("#vScene").classList.contains("hidden"))showScene(scC,"main");else if(curCountry)showPlanet()})}catch(_){}
+try{tg&&tg.BackButton&&tg.BackButton.onClick(()=>{if(!open.classList.contains("hidden"))closeBook();else if(scC?.id==="palace"&&!$("#keyM").classList.contains("hidden"))keyClose();else if(curLand)showLands();else if(isMenScene(scC))sceneBack();else if(scC&&scView!=="main"&&!$("#vScene").classList.contains("hidden"))showScene(scC,"main");else if(curCountry)showPlanet()})}catch(_){}
 open.addEventListener("click",e=>{if(e.target===open)closeBook()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!open.classList.contains("hidden"))closeBook()});
 
