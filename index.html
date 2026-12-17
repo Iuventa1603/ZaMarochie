@@ -890,7 +890,7 @@ function fit(){
     V=nv;stage.classList.toggle("v",V);
     $("#poster").src=V?"map/entrance-portrait-clean.jpg":"map/entrance-landscape-clean.jpg";
     vid.poster=V?"map/entrance-portrait-clean.jpg":"map/entrance-landscape-clean.jpg";
-    introVoice.src=V?"intro-vertical.mp3":"intro-horizontal.mp3";
+    introVoice.src=V?"intro-vertical.mp3?v=flight-cut":"intro-horizontal.mp3?v=flight-cut";
   }
   const r=V?941/1671:1672/941;
   const w=Math.min(W,H*r),h=w/r;
@@ -906,7 +906,7 @@ function play(kingdom){
   stage.classList.remove("flight-ready");
   intro.classList.add("playing");stage.classList.add("playing");
   $("#skip").hidden=false;
-  vid.src=`flight-${kingdom}-${V?"portrait":"wide"}-v2.mp4`;
+  vid.src=`flight-${kingdom}-${V?"portrait":"wide"}-v2.mp4?v=flight-cut`;
   introVoice.currentTime=0;
   introVoice.muted=!ambOn;
   introVoice.play().catch(()=>{});
@@ -939,7 +939,8 @@ function toShelf(fast){
 
   $("#mapReturn").textContent=menMode()?"↶ Вернуться в царство":"↶ Вернуться в королевство";
   $("#scBack").textContent=menMode()?"← К карте царства":"← К карте королевства";
-  if(menMode()){
+  if(menMode()||!q){
+    const request=flightRequest;
     lib.classList.remove("hidden");
     lib.setAttribute("aria-hidden","false");
     lib.scrollTop=0;
@@ -948,16 +949,18 @@ function toShelf(fast){
     $("#vPlanet .welcome").focus({preventScroll:true});
     startDust();
     kwrap.scrollIntoView({block:"start",behavior:"instant"});
-    Promise.all([kimg.decode(),$("#ksketch").decode()]).then(()=>{if(menMode())kintro()}).catch(()=>{if(menMode())kintroSkip()});
+    Promise.all([kimg.decode(),$("#ksketch").decode()])
+      .then(()=>{if(request===flightRequest)kintro()})
+      .catch(()=>{if(request===flightRequest)kintroSkip()});
     return;
   }
   sparkle();
   intro.classList.add("leaving");
   requestAnimationFrame(()=>shine.classList.add("on"));
-  tids.push(setTimeout(()=>{lib.classList.add("enter");lib.classList.remove("hidden");lib.scrollTop=0;lib.setAttribute("aria-hidden","false");startDust();if(!q)kintro()},q?450:0));
-  tids.push(setTimeout(()=>{intro.classList.add("hidden");shine.classList.remove("on")},q?900:1900));
-  tids.push(setTimeout(()=>{try{vid.pause()}catch(e){};shine.innerHTML=""},q?2300:3300));
-  tids.push(setTimeout(()=>lib.classList.remove("enter"),q?3200:4300));
+  tids.push(setTimeout(()=>{lib.classList.add("enter");lib.classList.remove("hidden");lib.scrollTop=0;lib.setAttribute("aria-hidden","false");startDust()},450));
+  tids.push(setTimeout(()=>{intro.classList.add("hidden");shine.classList.remove("on")},900));
+  tids.push(setTimeout(()=>{try{vid.pause()}catch(e){};shine.innerHTML=""},2300));
+  tids.push(setTimeout(()=>lib.classList.remove("enter"),3200));
 }
 function again(){
   flightRequest++;
