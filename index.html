@@ -502,7 +502,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 
 <section id="intro" class="scene">
   <div id="stage">
-    <img id="poster" src="map/entrance-landscape.jpg" alt="Две двери ЗаМарочья, лампа и спящий кот">
+    <img id="poster" src="map/entrance-landscape-clean.jpg" alt="Две двери ЗаМарочья, лампа и спящий кот">
     <div class="men-door-opening" aria-hidden="true"></div>
     <video id="vid" playsinline preload="auto"></video>
     <button class="door women" id="women-door" aria-label="Для неё"><span class="door-inscription">Для неё</span><span class="handle-glow" aria-hidden="true"></span></button>
@@ -883,8 +883,8 @@ function fit(){
   const W=innerWidth,H=innerHeight,nv=W<H;
   if(nv!==V&&!intro.classList.contains("playing")){
     V=nv;stage.classList.toggle("v",V);
-    $("#poster").src=V?"map/entrance-portrait.jpg":"map/entrance-landscape.jpg";
-    vid.poster=V?"map/entrance-portrait.jpg":"map/entrance-landscape.jpg";
+    $("#poster").src=V?"map/entrance-portrait-clean.jpg":"map/entrance-landscape-clean.jpg";
+    vid.poster=V?"map/entrance-portrait-clean.jpg":"map/entrance-landscape-clean.jpg";
     vid.src=V?"flight-v.mp4":"flight-720.mp4";
     introVoice.src=V?"intro-vertical.mp3":"intro-horizontal.mp3";
   }
