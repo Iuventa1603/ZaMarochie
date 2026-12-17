@@ -471,19 +471,20 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
 
 #library .top{margin-inline:calc((100% - 100vw)/2);padding-inline:max(12px,env(safe-area-inset-left));justify-content:flex-end;column-gap:10px;row-gap:8px;flex-wrap:wrap}
 #library{--brand-ink:#503124;--brand-gold:#e5c789}
-.map-brand{position:relative;display:grid;place-items:center;flex:0 0 100%;min-height:96px;padding-inline:clamp(54px,11vw,108px);text-align:center}
-.map-brand img{position:absolute;left:0;top:50%;transform:translateY(-50%);display:block;width:clamp(68px,7vw,87px);height:auto;filter:drop-shadow(0 1px 3px #20160e)}
+.map-brand{position:relative;display:grid;place-items:center;flex:0 0 100%;min-height:clamp(108px,11vw,140px);padding-inline:clamp(110px,13vw,144px);text-align:center}
+.map-brand img{position:absolute;left:0;top:50%;transform:translateY(-50%);display:block;width:clamp(102px,10.5vw,131px);height:auto;filter:drop-shadow(0 1px 3px #20160e)}
 .map-brand span,.welcome .zname{color:var(--brand-ink);text-shadow:0 1px 0 var(--brand-gold);-webkit-text-stroke:.2px currentColor}
+#library:not(.men-kingdom) .map-brand img{background:radial-gradient(circle at 42% 32%,#245052,#0c292c 78%);border-radius:50%;box-shadow:0 2px 9px #0f282d45}
 #library.day .map-brand span{color:var(--cream);text-shadow:0 1px 3px #15120f}
 #library.day .welcome .zname{color:var(--gold,#e9c48a);text-shadow:none}
-.map-brand span{font:400 clamp(13px,2.4vw,27px)/1.22 Kalissa;white-space:nowrap}
+.map-brand span{font:400 clamp(13px,2.4vw,27px)/1.22 Kalissa;text-wrap:balance}
 .brand-mobile-break{display:none}
 #vPlanet .welcome{font-size:clamp(27px,6.8vw,43px)}
 @media (max-width:760px){#library .top{justify-content:center}}
 @media (max-width:420px){#library .top{gap:6px}#library .top .ghost{padding-inline:8px;font-size:14px}}
 @media(max-width:640px){
   .map-brand{padding-inline:0;gap:8px}
-  .map-brand img{position:static;width:clamp(92px,25vw,114px);transform:none;margin-inline:auto;filter:drop-shadow(0 1px 3px #20160e)}
+  .map-brand img{position:static;width:clamp(138px,37.5vw,171px);transform:none;margin-inline:auto;filter:drop-shadow(0 1px 3px #20160e)}
   .map-brand span{font-size:clamp(14px,4.4vw,25px);line-height:1.2}
   .brand-mobile-break{display:initial}
 }
