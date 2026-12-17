@@ -53,6 +53,7 @@
   const params = new URLSearchParams(location.search);
   if (window.parent !== window && params.get("layout") === "top-menu") {
     R('$("#menMenu").hidden=false;', '$("#menMenu").hidden=true;');
+    R('function setMode(){', 'function setMode(){window.parent.postMessage(day?"zamarochie:map-day":"zamarochie:map-night","https://zamarochie.ru");');
     if (params.get("kingdom") === "men") {
       R("<title>Сказки-медитации</title>", "<title>Царство ЗаМарочье</title>");
       R('href="https://zamarochie.ru/my-stories" target="_top">Моё королевство', 'href="https://zamarochie.ru/my-kingdom" target="_top">Моё царство');
