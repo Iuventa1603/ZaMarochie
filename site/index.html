@@ -50,7 +50,14 @@
     R('</head>', '<style>#library .map-return{top:calc(max(10px,env(safe-area-inset-top)) + 52px)}</style></head>');
   }
 
-  if (window.parent !== window && new URLSearchParams(location.search).get("layout") === "top-menu") {
+  const params = new URLSearchParams(location.search);
+  if (window.parent !== window && params.get("layout") === "top-menu") {
+    if (params.get("kingdom") === "men") {
+      R("<title>Сказки-медитации</title>", "<title>Царство ЗаМарочье</title>");
+      R('href="https://zamarochie.ru/my-stories" target="_top">Моё королевство', 'href="https://zamarochie.ru/my-kingdom" target="_top">Моё царство');
+      R('$(".kingdom-account").hidden=menMode();', '$(".kingdom-account").hidden=false;');
+      R('$("#menMenu").hidden=!menMode();', '$("#menMenu").hidden=true;');
+    }
     R("</body>", '<script>document.querySelector(".kingdom-home")?.addEventListener("click", event => { event.preventDefault(); window.parent.postMessage("zamarochie:go-home", "https://zamarochie.ru"); });<\/script></body>');
     const map = '<div class="view" id="vPlanet">';
     R(map, map + '<a class="kingdom-home" href="https://zamarochie.ru/" target="_top">← На главную</a>');
