@@ -32,15 +32,13 @@ button:focus-visible,.book:focus-visible{outline:2px solid var(--cream);outline-
 #stage.playing video{opacity:1}
 #stage .door{position:absolute;top:13%;height:68%;width:19%;border:0;background:none;color:var(--cream);padding:0}
 .door.women{left:24.6%}.door.men{left:56.2%}
-.door-label{position:absolute;inset:3% 0 auto;height:13%;display:grid;place-content:center;font:calc(var(--u)*43)/1.02 Bonche,Georgia,serif;text-shadow:0 2px 3px #241003}
 .door-inscription{position:absolute;left:50%;top:46.5%;transform:translate(-50%,-50%);white-space:nowrap;font:calc(var(--u)*34)/1 Kalissa,Georgia,serif}
-.women .door-inscription{color:#542b15;-webkit-text-stroke:.025em currentColor;text-shadow:0 1px 1px #ffcf95a0}
-.men .door-inscription{left:54%;top:45.8%;font-size:calc(var(--u)*27);line-height:.92;color:#ffe0a6;text-shadow:0 1px 3px #44200d}
+.women .door-inscription{color:#542b15;-webkit-text-stroke:.039em currentColor;text-shadow:0 1px 1px #ffcf95a0}
+.men .door-inscription{left:54%;top:45.8%;font-size:calc(var(--u)*27);line-height:.92;color:#ffe0a6;-webkit-text-stroke:.025em currentColor;text-shadow:0 1px 3px #44200d}
 .handle-glow{position:absolute;left:77%;top:61%;width:24%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd68cc9,transparent 65%);opacity:.65}
 .door:is(:hover,:focus-visible) .handle-glow{opacity:1}
 #stage.v .door{top:10%;width:35%;height:55%}
 #stage.v .women{left:8%}#stage.v .men{left:59%}
-#stage.v .door-label{top:1.4%;height:14%;font-size:calc(var(--u)*44)}
 #stage.v .door-inscription{top:45.8%;font-size:calc(var(--u)*35)}
 #stage.v .men .door-inscription{left:56%;font-size:calc(var(--u)*31)}
 #stage.v .handle-glow{top:59%}
@@ -63,7 +61,7 @@ button:focus-visible,.book:focus-visible{outline:2px solid var(--cream);outline-
 @media(prefers-reduced-motion:reduce){#stage.men-flight.playing .men-door-opening,#stage.men-flight.playing .door-fog{display:none}#stage.men-flight.flight-ready.playing video{animation:none;opacity:1}}
 
 @keyframes doorFog{0%,100%{opacity:0}40%{opacity:.94}}
-.hint{position:absolute;left:50%;bottom:max(6vh,24px);transform:translateX(-50%);padding:6px 16px;border:1px solid #e8b77c60;border-radius:24px;background:#673c27e6;color:#ffe8c7;backdrop-filter:blur(4px);font-size:17px;white-space:nowrap}
+.hint{position:absolute;left:50%;bottom:max(2vh,12px);transform:translateX(-50%);padding:6px 16px;border:1px solid #e8b77c60;border-radius:24px;background:#673c27e6;color:#ffe8c7;backdrop-filter:blur(4px);font-size:17px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){#stage.playing .door-fog{animation:none}}
 .corner{position:absolute;right:max(3vw,14px);bottom:max(3vh,14px);min-height:44px;padding:8px 18px;border:1px solid rgba(246,220,176,.45);border-radius:30px;background:rgba(20,14,10,.45);font-size:15px}
 #intro.playing .hint{opacity:0}
@@ -449,7 +447,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
  .page.r{border-radius:0 0 8px 8px;background:#f7ecd8}
  .cover{inset:0;border-radius:8px}
  #open.on .cover{transform:rotateX(90deg);opacity:0;transition:transform .7s,opacity .7s}
- .hint{font-size:15px;bottom:84px}
+ .hint{font-size:15px;bottom:calc(max(3vh,14px) + 50px)}
 }
 @media(prefers-reduced-motion:reduce){.handle{animation:none}.book,.cover{transition:none}}
 
@@ -507,8 +505,8 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
     <img id="poster" src="map/entrance-landscape.jpg" alt="Две двери ЗаМарочья, лампа и спящий кот">
     <div class="men-door-opening" aria-hidden="true"></div>
     <video id="vid" playsinline preload="auto"></video>
-    <button class="door women" id="women-door" aria-label="Для неё — Женское королевство"><span class="door-label">Женское<br>королевство</span><span class="door-inscription">Для неё</span><span class="handle-glow" aria-hidden="true"></span></button>
-    <button class="door men" id="men-door" aria-label="Для него — Мужское королевство"><span class="door-label">Мужское<br>королевство</span><span class="door-inscription">Для<br>него</span><span class="handle-glow" aria-hidden="true"></span></button>
+    <button class="door women" id="women-door" aria-label="Для неё"><span class="door-inscription">Для неё</span><span class="handle-glow" aria-hidden="true"></span></button>
+    <button class="door men" id="men-door" aria-label="Для него"><span class="door-inscription">Для<br>него</span><span class="handle-glow" aria-hidden="true"></span></button>
     <div class="door-fog" aria-hidden="true"></div>
   </div>
   <div class="hint">Чтобы войти, нажми на ручку двери</div>
