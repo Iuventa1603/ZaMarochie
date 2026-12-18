@@ -684,7 +684,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
       <h2 id="menAccountTitle" tabindex="-1">Моё царство</h2>
       <p class="lead">Зарегистрируйся в группе «Моё царство» или войди со своей учётной записью ЗаМарочья.</p>
       <a class="ghost" href="https://zamarochie.ru/members/signup/group/ae5yegthqxnmuky-moe-carstvo" target="_top">Создать кабинет царства</a>
-      <a class="ghost" href="https://zamarochie.ru/my-kingdom" target="_top">Войти в кабинет</a>
+      <a class="ghost" href="https://zamarochie.ru/kabinet-tsarstva" target="_top">Войти в кабинет</a>
     </section>
     <p class="note">Книги с точкой наверху уже можно послушать. Оплата пока не подключена.</p>
   </div>
@@ -947,7 +947,7 @@ function toShelf(fast){
   $("#menMenu").hidden=false;
   const landing=menMode()?"https://zamarochie.ru/tsarstvo":"https://zamarochie.ru/";
   $("#kingdomMenuMap").textContent=menMode()?"Карта царства":"Карта королевства";
-  $("#kingdomMenuAccount").href=menMode()?"https://zamarochie.ru/my-kingdom":"https://zamarochie.ru/my-stories";
+  $("#kingdomMenuAccount").href=menMode()?"https://zamarochie.ru/kabinet-tsarstva":"https://zamarochie.ru/my-stories";
   for(const link of $("#kingdomMenuLinks").querySelectorAll("[data-menu-path]")){
     link.href=landing+link.dataset.menuPath;
   }
