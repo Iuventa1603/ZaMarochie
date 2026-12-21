@@ -895,8 +895,24 @@ const introVoice=$("#introVoice");
 const intro=$("#intro"),stage=$("#stage"),vid=$("#vid"),lib=$("#library"),open=$("#open");
 
 let destination="women", V=null;
+let embeddedSize;
+const allowedHosts = new Set(["https://zamarochie.ru", "https://sweetly-organic-geranium.tilda.ws"]);
+const hostOrigin = document.referrer ? new URL(document.referrer).origin : "";
+if (window.parent !== window && allowedHosts.has(hostOrigin)) {
+  window.addEventListener("message", event => {
+    if (event.source !== window.parent || event.origin !== hostOrigin || event.data?.type !== "zamarochie:frame-size") return;
+    const {width, height} = event.data;
+    if (!Number.isFinite(width) || !Number.isFinite(height) || width < 200 || height < 200) return;
+    embeddedSize = {width, height};
+    fit();
+  });
+}
+
 function fit(){
-  const W=innerWidth,H=innerHeight,nv=W<H;
+  const W=Math.min(intro.clientWidth, embeddedSize?.width ?? Infinity);
+  const H=Math.min(intro.clientHeight, embeddedSize?.height ?? Infinity);
+  if (!W || !H) return;
+  const nv=W<H;
   if(nv!==V&&!intro.classList.contains("playing")){
     V=nv;stage.classList.toggle("v",V);
     $("#poster").src=V?"map/entrance-portrait-clean.jpg":"map/entrance-landscape-clean.jpg";
@@ -913,6 +929,9 @@ let gone=false, flightRequest=0;
 function play(kingdom){
   if(gone||intro.classList.contains("playing"))return;
   destination=kingdom;
+  if (window.parent !== window && allowedHosts.has(hostOrigin)) {
+    window.parent.postMessage({type:"zamarochie:world", world:kingdom}, hostOrigin);
+  }
   const request=++flightRequest;
   stage.classList.remove("flight-ready");
   intro.classList.add("playing");stage.classList.add("playing");
