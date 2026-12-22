@@ -1016,16 +1016,25 @@ function again(){
   lib.classList.add("hidden");lib.setAttribute("aria-hidden","true");
   vid.pause();vid.removeAttribute("src");vid.load();fit();
 }
-// The site menu belongs to the host page. Keep its map entrance on the same world.
-if(window.parent!==window&&new URLSearchParams(location.search).get("layout")==="top-menu"){
-  const tsarstvo=new URLSearchParams(location.search).get("kingdom")==="men";
-  const otherDoor=$(tsarstvo?"#women-door":"#men-door");
-  otherDoor.style.display="none";
-  otherDoor.inert=true;
-  document.title=tsarstvo?"Царство ЗаМарочье":"Королевство ЗаМарочье";
+// Tilda pages keep independent menus. Both doors remain visible; cross-world
+// navigation loads the matching host page, not another map behind this menu.
+const embeddedWorld=window.parent!==window&&new URLSearchParams(location.search).get("layout")==="top-menu"
+  ?(new URLSearchParams(location.search).get("kingdom")==="men"?"men":"women"):null;
+if(embeddedWorld){
+  document.title=embeddedWorld==="men"?"Царство ЗаМарочье":"Королевство ЗаМарочье";
+  // Override even the cached website adapter that previously hid the other door.
+  for(const id of ["#women-door","#men-door"]){
+    const door=$(id);door.style.setProperty("display","block","important");door.inert=false;
+  }
 }
-$("#women-door").addEventListener("click",()=>play("women"));
-$("#men-door").addEventListener("click",()=>play("men"));
+function enterViaDoor(world){
+  if(!embeddedWorld||embeddedWorld===world){play(world);return}
+  const page=world==="men"?"https://zamarochie.ru/tsarstvo#rec6988715901":"https://zamarochie.ru/#rec6562302801";
+  try{sessionStorage.setItem("zm-cross-world-entry",JSON.stringify({world,at:Date.now()}))}catch(_){}
+  window.top.location.href=page;
+}
+$("#women-door").addEventListener("click",()=>enterViaDoor("women"));
+$("#men-door").addEventListener("click",()=>enterViaDoor("men"));
 
 vid.addEventListener("playing",()=>{
   if(!gone&&intro.classList.contains("playing"))stage.classList.add("flight-ready");
@@ -2004,6 +2013,13 @@ function kOpenTale(i){const land=T[i]&&T[i].land;if(!land)return;try{toShelf(tru
      const v=$("#vLand");v&&v.scrollIntoView({block:"start"});
      if(i>=0)setTimeout(()=>{const b=document.querySelector(`#shelves .book[data-i="${i}"]`);if(b)b.click()},900)},700)});wait(0)}}
 
+}
+// Continue the selected entrance after the matching Tilda page loads.
+if(embeddedWorld){
+  try{
+    const key="zm-cross-world-entry",entry=JSON.parse(sessionStorage.getItem(key)||"null");
+    if(entry){sessionStorage.removeItem(key);if(entry.world===embeddedWorld&&Date.now()-entry.at<60000)play(embeddedWorld);}
+  }catch(_){}
 }
 </script>
 </body>
