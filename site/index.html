@@ -55,9 +55,17 @@
     R('$("#menMenu").hidden=false;', '$("#menMenu").hidden=true;');
     const isTsarstvo = params.get("kingdom") === "men";
     const worldTitle = isTsarstvo ? "Царство ЗаМарочье" : "Королевство ЗаМарочье";
-    const otherDoor = isTsarstvo ? "women-door" : "men-door";
-    // Each Tilda page opens only the doorway for its own map.
-    R("</head>", '<style>#' + otherDoor + '{display:none!important}</style></head>');
+    // Both doors stay visible. A cross-world choice opens the other Tilda page
+    // instead of changing the map under the current page's independent menu.
+    R('  otherDoor.style.display="none";\n  otherDoor.inert=true;', '');
+    const nextWorld = isTsarstvo ? "women" : "men";
+    const nextPage = isTsarstvo ? "https://zamarochie.ru/#rec6562302801" : "https://zamarochie.ru/tsarstvo#rec6988715901";
+    const originalHandler = '$("#' + nextWorld + '-door").addEventListener("click",()=>play("' + nextWorld + '"));';
+    const crossHandler = '$("#' + nextWorld + '-door").addEventListener("click",()=>{try{sessionStorage.setItem("zm-cross-world-entry",JSON.stringify({world:"' + nextWorld + '",at:Date.now()}))}catch(_){};window.top.location.href="' + nextPage + '";});';
+    R(originalHandler, crossHandler);
+    const expectedWorld = isTsarstvo ? "men" : "women";
+    const continuation = '<script>(()=>{try{const key="zm-cross-world-entry",entry=JSON.parse(sessionStorage.getItem(key)||"null");if(!entry)return;sessionStorage.removeItem(key);if(entry.world==="' + expectedWorld + '"&&Date.now()-entry.at<60000)play(entry.world)}catch(_){}})();<\/script></body>';
+    R("</body>", continuation);
     s = s.replace(/<title>[^<]*<\/title>/, "<title>" + worldTitle + "</title>");
     if (isTsarstvo) {
       // Show the site's entrance and play its intro before opening the map.
