@@ -121,6 +121,19 @@ function pickTale(text) {
   return TALES.find((x) => x.w.some((w) => s.includes(w)));
 }
 
+// Мужское царство: локации, сказки которых пока пишутся
+const MEN_PLACES = [
+  {
+    t: "Мост согласия", land: "dvoe",
+    w: ["мост согласия", "ссора", "ссоры", "поссорились", "ревность", "измена", "доверие", "недоверие", "отдалились", "мириться", "помириться", "конфликт в паре"],
+    d: "В мужском царстве есть локация «Мост согласия» с подлокациями «Два кирпича», «Фонарь беседы» и «Мешочек с золотыми монетами» — про дистанцию в паре, ссоры по кругу и доверие после обмана.",
+  },
+];
+function pickPlace(text) {
+  const s = " " + text.toLowerCase() + " ";
+  return MEN_PLACES.find((x) => x.w.some((w) => s.includes(w)));
+}
+
 async function handleUpdate(u) {
   if (u.update_type === "bot_started") {
     await send(u.chat_id, WELCOME, { picture: true, button: "Открыть дверь" });
@@ -147,9 +160,12 @@ async function handleUpdate(u) {
     return;
   }
   const tale = text && pickTale(text);
+  const place = !tale && text && pickPlace(text);
   const reply = tale
     ? `Кажется, тебе может подойти сказка <b>«${tale.t}»</b>. Открой библиотеку, найди её на полке и послушай отрывок — почувствуешь, твоя ли она.`
-    : "Спасибо, что поделилась. Загляни в библиотеку: на каждой книге написано, с какой ситуацией она помогает. Начни с той, что отзовётся.";
+    : place
+      ? `${place.d} Сказки этой локации уже пишутся. Посмотреть локацию на сайте: https://zamarochie-kingdom-web.website.yandexcloud.net/index.html?kingdom=men&place=${place.land}`
+      : "Спасибо, что поделилась. Загляни в библиотеку: на каждой книге написано, с какой ситуацией она помогает. Начни с той, что отзовётся.";
   await send(chatId, reply, { button: "Открыть библиотеку" });
 }
 

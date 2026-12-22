@@ -127,7 +127,9 @@ function where(cat, tale) {
 
 function systemPrompt(cat) {
   const list = cat.tales.map((x, i) => { const w = where(cat, x); return `${i + 1}. «${x.title}»${w ? ` (${w})` : ""} — ${x.about}`; }).join("\n");
-  return SYSTEM_PROMPT.replace("{{CATALOG}}", list);
+  const men = (cat.menPlaces || []).map(p => `• ${p.title}: ${(p.corners || []).map(c => c.title).join(", ")} — записи готовятся; локация на сайте: ${APP_URL}index.html?kingdom=men&place=${p.id}`).join("\n");
+  const menBlock = men ? `\n\nМужское царство (локации, сказки которых пока пишутся):\n${men}\nЕсли запрос про мужские отношения, ссоры, ревность или недоверие, а записанной сказки на это нет — честно скажи, что сказки царства пишутся, и дай ссылку на подходящую локацию из этого списка.` : "";
+  return SYSTEM_PROMPT.replace("{{CATALOG}}", list + menBlock);
 }
 
 const SYSTEM_PROMPT = `Ты — тёплый проводник волшебного королевства Замарочье, где решаются все заморочки; там живут сказки-медитации, которые пишет и озвучивает врач-психотерапевт Нина Марченко по своему методу «Сказка с выбором».
