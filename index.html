@@ -1013,6 +1013,14 @@ function again(){
   lib.classList.add("hidden");lib.setAttribute("aria-hidden","true");
   vid.pause();vid.removeAttribute("src");vid.load();fit();
 }
+// The site menu belongs to the host page. Keep its map entrance on the same world.
+if(window.parent!==window&&new URLSearchParams(location.search).get("layout")==="top-menu"){
+  const tsarstvo=new URLSearchParams(location.search).get("kingdom")==="men";
+  const otherDoor=$(tsarstvo?"#women-door":"#men-door");
+  otherDoor.style.display="none";
+  otherDoor.inert=true;
+  document.title=tsarstvo?"Царство ЗаМарочье":"Королевство ЗаМарочье";
+}
 $("#women-door").addEventListener("click",()=>play("women"));
 $("#men-door").addEventListener("click",()=>play("men"));
 
