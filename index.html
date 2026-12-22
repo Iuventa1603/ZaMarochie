@@ -1838,7 +1838,7 @@ addEventListener("resize",()=>{
   const land=LANDS.find(item=>item.id===curLand);
   if(land)renderLandHero(land,true);
 });
-function showLands(){curLand=null;const C=COUNTRIES.find(x=>x.id===curCountry);if(C?.scene===forgeScene){showScene(C,"inside");return}if(C&&C.scene&&scC&&scC.id===C.id){showScene(C,menMode()?"main":scView);return}if(curCountry)showCountry(curCountry);else showPlanet()}
+function showLands(){curLand=null;const C=COUNTRIES.find(x=>x.id===curCountry);if(C?.scene===forgeScene||C?.scene===bathScene){showScene(C,"inside");return}if(C&&C.scene&&scC&&scC.id===C.id){showScene(C,menMode()?"main":scView);return}if(curCountry)showCountry(curCountry);else showPlanet()}
 $("#toLands").addEventListener("click",showLands);
 const shelfPalette=[["#38585d","#f6dcb0"],["#775c78","#f6dcb0"],["#e8bf8e","#3a2c26"],["#d4a3c0","#3a2c26"],["#262848","#f6dcb0"],["#6b4a33","#f6dcb0"],["#cfc9ce","#3a2c26"]];
 function shelfColors(land,index){return shelfPalette[(index+land.length)%shelfPalette.length]}
