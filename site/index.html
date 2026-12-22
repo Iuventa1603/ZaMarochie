@@ -53,11 +53,14 @@
   const params = new URLSearchParams(location.search);
   if (window.parent !== window && params.get("layout") === "top-menu") {
     R('$("#menMenu").hidden=false;', '$("#menMenu").hidden=true;');
-    R('function setMode(){', 'function setMode(){window.parent.postMessage(day?"zamarochie:map-day":"zamarochie:map-night","https://zamarochie.ru");');
-    if (params.get("kingdom") === "men") {
-      R("<title>Сказки-медитации</title>", "<title>Царство ЗаМарочье</title>");
-      R('$(".kingdom-account").hidden=menMode();', 'const account = $(".kingdom-account"); account.hidden = false; account.href = menMode() ? "https://zamarochie.ru/kabinet-tsarstva" : "https://zamarochie.ru/my-stories"; account.textContent = menMode() ? "Моё царство" : "Моё королевство";');
-      // Keep both doors available when entering from the dedicated Tsarstvo page.
+    const isTsarstvo = params.get("kingdom") === "men";
+    const worldTitle = isTsarstvo ? "Царство ЗаМарочье" : "Королевство ЗаМарочье";
+    const otherDoor = isTsarstvo ? "women-door" : "men-door";
+    // Each Tilda page opens only the doorway for its own map.
+    R("</head>", '<style>#' + otherDoor + '{display:none!important}</style></head>');
+    s = s.replace(/<title>[^<]*<\/title>/, "<title>" + worldTitle + "</title>");
+    if (isTsarstvo) {
+      // Show the site's entrance and play its intro before opening the map.
       s = s.replace(/^  ?if\(QP\.get\("kingdom"\)==="men"&&!qTale&&!qLand\).*\n/m, "");
     }
     R("</body>", '<script>document.querySelector(".kingdom-home")?.addEventListener("click", event => { event.preventDefault(); window.parent.postMessage("zamarochie:go-home", "https://zamarochie.ru"); });<\/script></body>');
