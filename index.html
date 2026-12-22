@@ -319,7 +319,7 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .men-palace .sspot.go:is(:hover,:focus-visible) b{background:#513522;border-color:#d8b576}
 .men-palace .sspot.go b::before,.men-palace .sspot.go b::after{display:none}
 .men-palace .sspot.go.caption-below{width:44px;height:44px;justify-content:center}
-.men-palace .sspot.go.caption-below b{position:absolute;left:50%;top:calc(50% + var(--caption-offset));transform:translate(-50%,-50%);max-width:76vw}
+.men-palace .sspot.go.caption-below b{position:absolute;left:calc(50% + var(--caption-x-offset,0cqw));top:calc(50% + var(--caption-offset));transform:translate(-50%,-50%);max-width:76vw}
 .craft-scene .sspot.go.caption-below b{left:calc(50% + var(--label-x,0px));top:calc(50% + var(--caption-offset) + var(--label-y,0px));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .craft-scene .sspot.go b:active{cursor:grabbing}
 .craft-overview .craft-scene .sspot.go b{max-width:26cqw;padding-inline:5px;font-size:clamp(11px,3.8cqw,15px)}
@@ -1331,7 +1331,8 @@ const hopeLighthouseScene={
             86,
             48,
             "Подойти к маяку",
-            70
+            70,
+            50
           ]
         }
       },
@@ -1343,6 +1344,7 @@ const hopeLighthouseScene={
             73,
             37,
             "Подойти к маяку",
+            50,
             50
           ]
         }
@@ -1361,7 +1363,8 @@ const hopeLighthouseScene={
             62,
             53,
             "Войти в маяк",
-            76
+            76,
+            50
           ]
         }
       },
@@ -1373,7 +1376,8 @@ const hopeLighthouseScene={
             60,
             40,
             "Войти в маяк",
-            66
+            66,
+            50
           ]
         }
       }
@@ -1391,7 +1395,8 @@ const hopeLighthouseScene={
             68,
             49,
             "Подняться по лестнице",
-            77
+            77,
+            50
           ]
         }
       },
@@ -1403,7 +1408,8 @@ const hopeLighthouseScene={
             75,
             39,
             "Подняться по лестнице",
-            64
+            64,
+            50
           ]
         }
       }
@@ -1421,13 +1427,15 @@ const hopeLighthouseScene={
             71,
             51,
             "Книга памяти",
-            73
+            73,
+            70
           ],
           "terrace": [
             15,
             47,
             "Выйти к лампаде",
-            69
+            69,
+            30
           ]
         }
       },
@@ -1439,13 +1447,15 @@ const hopeLighthouseScene={
             79,
             51,
             "Книга памяти",
-            63
+            63,
+            70
           ],
           "terrace": [
             17,
             38,
             "Выйти к лампаде",
-            47
+            47,
+            30
           ]
         }
       }
@@ -1463,7 +1473,8 @@ const hopeLighthouseScene={
             13,
             47,
             "Лампада, зажжённая заново",
-            79
+            79,
+            50
           ]
         }
       },
@@ -1475,7 +1486,8 @@ const hopeLighthouseScene={
             83,
             22,
             "Лампада, зажжённая заново",
-            45
+            45,
+            50
           ]
         }
       }
@@ -1567,9 +1579,9 @@ function showScene(C,view){
   simg.src=V.img;if(V.hi){const want=V.hi,im=new Image();im.onload=()=>{if(scC===C&&scV().hi===want)simg.src=want};setTimeout(()=>{im.src=want},1500)}
   const cities=LANDS.filter(l=>l.country===C.id),cls=x=>x>78?" r":x<20?" l":"";
   sspots.innerHTML=cities.filter(l=>V.spots&&V.spots[l.id]).map(l=>{const [x,y]=V.spots[l.id];return `<button class="sspot${cls(x)}" data-l="${esc(l.id)}" style="left:${x}%;top:${y}%"><i></i><b>${esc(l.name)}</b></button>`}).join("")+
-    Object.entries(V.links||{}).map(([to,[x,y,t,captionY]])=>{
+    Object.entries(V.links||{}).map(([to,[x,y,t,captionY,captionX]])=>{
       const separate=isMenScene(C)&&Number.isFinite(captionY);
-      const offset=separate?`;--caption-offset:${captionY-y}cqh`:"";
+      const offset=separate?`;--caption-offset:${captionY-y}cqh${Number.isFinite(captionX)?";--caption-x-offset:"+(captionX-x)+"cqw":""}`:"";
       return `<button class="sspot go${cls(x)}${separate?" caption-below":""}" data-go="${esc(to)}" style="left:${x}%;top:${y}%${offset}"><i></i><b>${esc(t)} →</b></button>`;
     }).join("");
   sfx.innerHTML=fxHTML(V.fx);
