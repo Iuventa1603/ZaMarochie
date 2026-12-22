@@ -866,13 +866,13 @@ function useKingdomCatalog(){
   const coords=([x,y,w,h])=>({x,y,r:w/2,ry:h/2});
   COUNTRIES=menPlaces.map(place=>{
     const base=womenCountries.find(country=>country.id===place.id);
-    const scene=place.id==="utesheniye"?hopeLighthouseScene:place.id==="nachinaniya"?shipScene:place.id==="roditeli"?illustratedPlace(place,"weekend-fair",weekendFairStops).scene:place.id==="detstvo"?balaganScene:place.id==="son"?sleepTowerScene:place.id==="telo"?bathScene:place.id==="bez-obid"?forgeScene:place.id==="palace"?menPalace.scene:place.id==="mamino"?illustratedPlace(place,"fathers-terem",fatherStops).scene:place.id==="radost"?illustratedPlace(place,"sloboda",craftStops).scene:place.id==="proshchenie"?illustratedPlace(place,"forgiveness-square",forgivenessStops).scene:place.id==="svetlye-dni"?illustratedPlace(place,"joy-hill",joyHillStops).scene:place.id==="lyubov-k-sebe"?illustratedPlace(place,"confidence-workshop",workshopStops).scene:place.id==="granitsy"?illustratedPlace(place,"royal-gate",royalGateStops).scene:undefined;
+    const scene=place.id==="utesheniye"?hopeLighthouseScene:place.id==="nachinaniya"?shipScene:place.id==="roditeli"?illustratedPlace(place,"weekend-fair",weekendFairStops).scene:place.id==="detstvo"?balaganScene:place.id==="son"?sleepTowerScene:place.id==="telo"?bathScene:place.id==="bez-obid"?forgeScene:place.id==="palace"?menPalace.scene:place.id==="mamino"?illustratedPlace(place,"fathers-terem",fatherStops).scene:place.id==="radost"?illustratedPlace(place,"sloboda",craftStops).scene:place.id==="proshchenie"?illustratedPlace(place,"forgiveness-square",forgivenessStops).scene:place.id==="svetlye-dni"?illustratedPlace(place,"joy-hill",joyHillStops).scene:place.id==="lyubov-k-sebe"?illustratedPlace(place,"confidence-workshop",workshopStops).scene:place.id==="granitsy"?illustratedPlace(place,"royal-gate",royalGateStops).scene:place.id==="dvoe"?consentBridgeScene:undefined;
     return {id:place.id,name:place.title,sub:place.description,audience:place.description,keys:place.searchTerms,
       glyph:base?.glyph||"crown",color:"#855b38",zone:base?.zone||"in",map:coords(place.tall),mapw:coords(place.wide),scene,craft:["mamino","radost","proshchenie","svetlye-dni","lyubov-k-sebe","granitsy","roditeli"].includes(place.id)};
   });
   LANDS=menPlaces.flatMap(place=>place.corners.map((corner,index)=>{
     const prior=womenLands.find(land=>land.id===corner.id);
-    const asset=place.id==="roditeli"?"weekend-fair":place.id==="son"?"sleep-tower":place.id==="telo"?"royal-bath":place.id==="mamino"?"fathers-terem":place.id==="radost"?"sloboda":place.id==="bez-obid"?"forge":place.id==="proshchenie"?"forgiveness-square":place.id==="svetlye-dni"?"joy-hill":place.id==="lyubov-k-sebe"?"confidence-workshop":place.id==="granitsy"?"royal-gate":null;
+    const asset=place.id==="dvoe"?"consent-bridge":place.id==="roditeli"?"weekend-fair":place.id==="son"?"sleep-tower":place.id==="telo"?"royal-bath":place.id==="mamino"?"fathers-terem":place.id==="radost"?"sloboda":place.id==="bez-obid"?"forge":place.id==="proshchenie"?"forgiveness-square":place.id==="svetlye-dni"?"joy-hill":place.id==="lyubov-k-sebe"?"confidence-workshop":place.id==="granitsy"?"royal-gate":null;
     const hero=place.id==="utesheniye"?{w:"scenes/hope-lighthouse-"+(index===0?"book":"lamp")+"-w.jpg",t:"scenes/hope-lighthouse-"+(index===0?"book":"lamp")+"-t.jpg"}:place.id==="nachinaniya"?{w:`scenes/first-step-ship-${index+3}-w.jpg`,t:`scenes/first-step-ship-${index+3}-t.jpg`}:place.id==="detstvo"?{w:`scenes/balagan-${index+2}-w.jpg`,t:`scenes/balagan-${index+2}-t.jpg`}:asset?{w:"scenes/"+asset+"-"+(index+2)+"-w.jpg",t:"scenes/"+asset+"-"+(index+2)+"-t.jpg"}:undefined;
     const soon=corner.id==="sleep-room"?["Фонарь, у которого закончился рабочий день","Часовщик и последняя шестерёнка","Тихий вечер в башне"]:corner.id==="bath-rest"?["Снять с плеч тяжёлый день","Вечер, в котором можно выдохнуть","Дела, которые подождут до утра"]:[...womenTales.filter(tale=>tale.land===corner.id).map(tale=>tale.t),...(prior?.soon||[])].map(maleTitle);
     return {id:corner.id,country:place.id,name:corner.title,sub:corner.audience,about:corner.topic,place:corner.setting,does:corner.purpose,hero,soon:[...new Set(soon)].filter(title=>!published.some(tale=>tale.land===corner.id&&tale.t===title))};
@@ -1541,6 +1541,9 @@ const forgeScene={views:{
     t:{img:"scenes/forge-1-t.jpg",ratio:9/16,spots:{ostyvaysk:[20,55],otpustinsk:[81,61],mirny:[73,45]}}
   }
 }};
+const consentBridgeScene={views:{
+  main:{title:"Мост согласия",about:"Мост согласия ведёт к воротам царства через воду, которая уносит лишнее. На перилах — два кирпича слева и мешочек с монетами справа: здесь не выясняют, кто прав, а договариваются, как идти дальше. Нажми указатель на иллюстрации, чтобы войти в подлокацию.",w:{img:"scenes/consent-bridge-1-w.jpg",ratio:16/9,spots:{zaodno:[20,66],mirilovo:[32,45],doverinsk:[86,65]}},t:{img:"scenes/consent-bridge-1-t.jpg",ratio:9/16,spots:{zaodno:[13,54],mirilovo:[65,39],doverinsk:[86,53]}}}
+}};
 const isMenScene=C=>menMode()&&!!C?.scene;
 let scC=null,scView="main";
 function returnToMenMap(){
@@ -2192,7 +2195,7 @@ function kOpenTale(i){const land=T[i]&&T[i].land;if(!land)return;try{toShelf(tru
     setTimeout(()=>{const b=document.querySelector(`#shelves .book[data-i="${i}"]`);if(b)b.click()},900)},400)}
 /* быстрый вход из бота: ?tale=Название — сразу раскрытая книга; ?land=id — сразу полка уголка */
 {const QP=new URLSearchParams(location.search),qTale=QP.get("tale"),qLand=QP.get("land");
- if(QP.get("kingdom")==="men"&&!qTale&&!qLand){destination="men";toShelf(true);const section=QP.get("section");if(Object.hasOwn(menSections,section))openMenSection(section);}
+ if(QP.get("kingdom")==="men"){destination="men";if(!qTale&&!qLand){toShelf(true);const section=QP.get("section");if(Object.hasOwn(menSections,section))openMenSection(section);}}
  if(qTale||qLand){const wait=n=>{if(!(LANDS&&LANDS.length)&&n<60)return setTimeout(()=>wait(n+1),150);go()};const go=(()=>{
    const i=qTale?T.findIndex(b=>b.t.toLowerCase()===qTale.toLowerCase()):-1,land=i>=0?T[i].land:qLand;
    if(!land||!LANDS.find(x=>x.id===land))return;
