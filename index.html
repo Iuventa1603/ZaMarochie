@@ -1408,7 +1408,7 @@ const hopeLighthouseScene={
     },
     "room": {
       "title": "Комната смотрителя маяка",
-      "about": "У окна лежит Книга памяти. К лампаде ведёт выход на смотровую площадку. Выбери то, что тебе сейчас ближе.",
+      "about": "У окна, на деревянном столе, лежит Книга памяти. Через открытую дверь можно выйти на смотровую площадку к огням маяка. Выбери то, что сейчас ближе.",
       "backTo": "entry",
       "back": "← Спуститься по лестнице",
       "w": {
@@ -1416,18 +1416,18 @@ const hopeLighthouseScene={
         "ratio": 1.7777777777777777,
         "links": {
           "svetlaya-pamyat": [
-            71,
-            51,
+            60,
+            54,
             "Книга памяти",
-            73,
-            70
+            67,
+            56
           ],
           "terrace": [
-            15,
-            47,
-            "Выйти к лампаде",
-            69,
-            30
+            13,
+            50,
+            "Выйти к огням маяка",
+            60,
+            26
           ]
         }
       },
@@ -1436,25 +1436,25 @@ const hopeLighthouseScene={
         "ratio": 0.5625,
         "links": {
           "svetlaya-pamyat": [
-            79,
-            51,
+            60,
+            52,
             "Книга памяти",
-            63,
-            70
+            67,
+            69
           ],
           "terrace": [
-            17,
-            38,
-            "Выйти к лампаде",
-            47,
-            30
+            13,
+            41,
+            "Выйти к огням маяка",
+            54,
+            35
           ]
         }
       }
     },
     "terrace": {
       "title": "Смотровая площадка",
-      "about": "Посмотри на Царство с высоты и подойди к свету за дверью фонарной комнаты.",
+      "about": "С балкона открывается вид на всё Царство. Рядом, за дверью фонарной комнаты, горит огонь маяка — свет, который помогает находить свой путь даже после трудных перемен. Войди внутрь, чтобы открыть книжную полку.",
       "backTo": "room",
       "back": "← В комнату смотрителя",
       "w": {
@@ -1462,11 +1462,11 @@ const hopeLighthouseScene={
         "ratio": 1.7777777777777777,
         "links": {
           "otbolelo": [
-            13,
-            47,
-            "Лампада, зажжённая заново",
-            79,
-            50
+            12,
+            51,
+            "Возрождающее пламя",
+            57,
+            30
           ]
         }
       },
@@ -1475,11 +1475,11 @@ const hopeLighthouseScene={
         "ratio": 0.5625,
         "links": {
           "otbolelo": [
-            83,
-            22,
-            "Лампада, зажжённая заново",
-            45,
-            50
+            86,
+            46,
+            "Возрождающее пламя",
+            55,
+            66
           ]
         }
       }
@@ -1607,7 +1607,7 @@ function showScene(C,view){
     Object.entries(V.links||{}).map(([to,[x,y,t,captionY,captionX]])=>{
       const separate=isMenScene(C)&&Number.isFinite(captionY);
       const offset=separate?`;--caption-offset:${captionY-y}cqh${Number.isFinite(captionX)?";--caption-x-offset:"+(captionX-x)+"cqw":""}`:"";
-      return `<button class="sspot go${cls(x)}${separate?" caption-below":""}" data-go="${esc(to)}" style="left:${x}%;top:${y}%${offset}"><i></i><b>${esc(t)} →</b></button>`;
+      return `<button class="sspot go${cls(x)}${separate?" caption-below":""}" data-go="${esc(to)}" style="left:${x}%;top:${y}%${offset}"><i></i><b>${C.scene===hopeLighthouseScene&&(to==="terrace"||to==="otbolelo")?"← "+esc(t):esc(t)+" →"}</b></button>`;
     }).join("");
   sfx.innerHTML=fxHTML(V.fx);
   $("#sName").textContent=VV.title||S.title||C.name;$("#sSub").textContent=VV.about||S.about||C.sub;$("#sAudience").textContent=C.scene===quietLakeScene&&scView==="pavilion"?(cities.find(l=>l.id==="bez-paniki")?.sub||C.audience):C.scene===fateCrossroadsScene&&scView==="hut"?(cities.find(l=>l.id==="novoselye")?.sub||C.audience):(C.audience||C.sub);$("#sAudience").previousElementSibling.textContent=audienceLabel(C);
