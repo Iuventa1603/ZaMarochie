@@ -254,6 +254,21 @@ h1{font-family:Bonche,Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,5
 .men-info p,.men-info details{margin-bottom:12px}
 .men-info summary{cursor:pointer}
 .men-info a,.subs a{color:inherit}
+#menSubscription .price-heading{font:400 clamp(23px,3.5vw,30px)/1.15 Bonche,Georgia,serif;margin:24px 0 8px}
+#menSubscription .single-access{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(246,220,176,.08)}
+#menSubscription .single-access h3{font:400 25px/1.1 Bonche,Georgia,serif;margin:0 0 7px}
+#menSubscription .single-access p{margin:0;color:var(--fg2);font-size:15px}
+#menSubscription .single-access strong{font-size:clamp(23px,4vw,32px);white-space:nowrap;color:var(--brand-gold)}
+#menSubscription .men-plans{margin:14px 0;gap:10px}
+#menSubscription .plan{padding:16px 12px;min-width:0}
+#menSubscription .plan .pr{color:var(--brand-gold);font-weight:600;font-size:clamp(20px,3vw,26px)}
+#menSubscription .plan .pm{white-space:normal;font-size:13px}
+#menSubscription .plan:last-child{border-color:var(--brand-gold);background:rgba(246,220,176,.12)}
+#menSubscription .men-saving{display:block;color:var(--brand-gold);font-size:12px;margin-top:7px}
+#menSubscription .price-account{border-top:1px solid var(--line);margin-top:24px;padding-top:4px}
+#menSubscription .price-account .buy{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#382617;background:var(--brand-gold);font-weight:600;text-align:center;padding:12px 16px}
+#menSubscription .price-account .ghost{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;margin-top:10px}
+@media(max-width:380px){#menSubscription .single-access{align-items:flex-start;flex-direction:column}#menSubscription .plan{padding:13px 9px}}
 .men-diplomas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;list-style:none;padding:0}
 .men-diplomas img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain}
 #subs[hidden]{display:none}
@@ -641,8 +656,21 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
     </section>
     <section class="subs men-info" id="menSubscription" hidden aria-labelledby="menSubscriptionTitle">
       <h2 id="menSubscriptionTitle" tabindex="-1">Подписка на Царство ЗаМарочье</h2>
-      <p class="lead">Подписка будет открывать сказки мужского царства. Оплата пока недоступна.</p>
-      <button class="ghost" type="button" data-section="account">Открыть личный кабинет</button>
+      <p class="lead">Выбери, как тебе удобнее путешествовать по царству: начать с одной сказки или открыть всю библиотеку на выбранный срок.</p>
+      <article class="single-access" aria-labelledby="menSingleTitle">
+        <div><h3 id="menSingleTitle">Одна сказка-медитация</h3><p>Один раз приобретаешь — слушаешь в любое время. Доступ бессрочный.</p></div>
+        <strong>299 ₽</strong>
+      </article>
+      <h3 class="price-heading">Ключ ко всему Царству</h3>
+      <p>Подписка на все сказки Царства, включая новые сказки, которые появятся в течение срока подписки.</p>
+      <div class="plans men-plans" id="menPlans" aria-label="Тарифы подписки"></div>
+      <p class="fine">Без автосписаний: оплачиваешь только выбранный срок. Оплата пока не подключена.</p>
+      <div class="price-account">
+        <h3 class="price-heading">Твой личный кабинет</h3>
+        <p>Создай кабинет «Моё царство», чтобы в дальнейшем хранить приобретённые сказки и пользоваться своим доступом.</p>
+        <a class="buy big" href="https://zamarochie.ru/members/signup/group/ae5yegthqxnmuky-moe-carstvo" target="_top">Создать личный кабинет</a>
+        <a class="ghost" href="https://zamarochie.ru/kabinet-tsarstva" target="_top">Уже есть кабинет? Войти</a>
+      </div>
     </section>
     <div class="subs men-info" id="menInfo" hidden>
       <article id="menHow"><h2 tabindex="-1">Как слушать</h2>
@@ -2134,6 +2162,7 @@ function renderPlans(){
 $("#plans").addEventListener("click",e=>{const b=e.target.closest(".plan");if(!b)return;pick=+b.dataset.k;renderPlans()});
 $("#subBuy").addEventListener("click",()=>inTG?goSite("plan="+PL[pick].m):toast("Оплата подписки «"+PL[pick].n+"» — подключим на следующем шаге"));
 renderPlans();
+$("#menPlans").innerHTML=PL.map(x=>`<div class="plan"><b>${x.n}</b><span class="pr">${rub(x.p)}</span><span class="pm">${rub(Math.round(x.p/x.m))} в месяц</span>${x.bd?`<span class="men-saving">${x.bd}</span>`:""}</div>`).join("");
 
 /* день и ночь */
 const SUN='<circle cx="12" cy="12" r="4.5"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g>',MOON='<path d="M14.5 3a8.5 8.5 0 1 0 6.5 13.6A7 7 0 0 1 14.5 3z"/>';
