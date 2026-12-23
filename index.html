@@ -885,9 +885,9 @@ function useKingdomCatalog(){
   const coords=([x,y,w,h])=>({x,y,r:w/2,ry:h/2});
   COUNTRIES=menPlaces.map(place=>{
     const base=womenCountries.find(country=>country.id===place.id);
-    const scene=place.id==="vstrechi"?datingGardenScene:place.id==="spokoystvie"?quietLakeScene:place.id==="utesheniye"?hopeLighthouseScene:place.id==="nachinaniya"?shipScene:place.id==="roditeli"?illustratedPlace(place,"weekend-fair",weekendFairStops).scene:place.id==="detstvo"?balaganScene:place.id==="son"?sleepTowerScene:place.id==="telo"?bathScene:place.id==="bez-obid"?forgeScene:place.id==="palace"?menPalace.scene:place.id==="mamino"?illustratedPlace(place,"fathers-terem",fatherStops).scene:place.id==="radost"?illustratedPlace(place,"sloboda",craftStops).scene:place.id==="proshchenie"?illustratedPlace(place,"forgiveness-square",forgivenessStops).scene:place.id==="svetlye-dni"?illustratedPlace(place,"joy-hill",joyHillStops).scene:place.id==="lyubov-k-sebe"?illustratedPlace(place,"confidence-workshop",workshopStops).scene:place.id==="granitsy"?illustratedPlace(place,"royal-gate",royalGateStops).scene:place.id==="dvoe"?consentBridgeScene:place.id==="otdyh"?priyutScene:place.id==="izobilie"?tradeRowsScene:place.id==="volny-kray"?habitTrailScene:place.id==="rodnaya-storona"?ancestralChamberScene:place.id==="druzya"?tavernScene:place.id==="perekrestok"?fateCrossroadsScene:undefined;
+    const scene=place.id==="vstrechi"?datingGardenScene:place.id==="spokoystvie"?quietLakeScene:place.id==="utesheniye"?hopeLighthouseScene:place.id==="nachinaniya"?shipScene:place.id==="roditeli"?illustratedPlace(place,"weekend-fair",weekendFairStops).scene:place.id==="detstvo"?balaganScene:place.id==="son"?sleepTowerScene:place.id==="telo"?bathScene:place.id==="bez-obid"?forgeScene:place.id==="palace"?menPalace.scene:place.id==="mamino"?fatherTeremScene:place.id==="radost"?illustratedPlace(place,"sloboda",craftStops).scene:place.id==="proshchenie"?illustratedPlace(place,"forgiveness-square",forgivenessStops).scene:place.id==="svetlye-dni"?illustratedPlace(place,"joy-hill",joyHillStops).scene:place.id==="lyubov-k-sebe"?illustratedPlace(place,"confidence-workshop",workshopStops).scene:place.id==="granitsy"?illustratedPlace(place,"royal-gate",royalGateStops).scene:place.id==="dvoe"?consentBridgeScene:place.id==="otdyh"?priyutScene:place.id==="izobilie"?tradeRowsScene:place.id==="volny-kray"?habitTrailScene:place.id==="rodnaya-storona"?ancestralChamberScene:place.id==="druzya"?tavernScene:place.id==="perekrestok"?fateCrossroadsScene:undefined;
     return {id:place.id,name:place.title,sub:place.description,audience:place.description,keys:place.searchTerms,
-      glyph:base?.glyph||"crown",color:"#855b38",zone:base?.zone||"in",map:coords(place.tall),mapw:coords(place.wide),scene,craft:["mamino","radost","proshchenie","svetlye-dni","lyubov-k-sebe","granitsy","roditeli"].includes(place.id)};
+      glyph:base?.glyph||"crown",color:"#855b38",zone:base?.zone||"in",map:coords(place.tall),mapw:coords(place.wide),scene,craft:["radost","proshchenie","svetlye-dni","lyubov-k-sebe","granitsy","roditeli"].includes(place.id)};
   });
   LANDS=menPlaces.flatMap(place=>place.corners.map((corner,index)=>{
     const prior=womenLands.find(land=>land.id===corner.id);
@@ -1319,12 +1319,14 @@ const craftStops = [
   ["vdohnovensk",[65,49,65],[71,50,64]],
   ["blagodarsk",[49,54,66],[50,51,58]]
 ];
-const fatherStops = [
-  ["rostok",[25,73,94],[16,65,81]],
-  ["ozhidansk",[55,27,36],[62,31,37]],
-  ["mayachny",[27,52,45],[16,49,44]],
-  ["pervotsvet",[49,62,72],[52,55,65]]
-];
+const fatherTeremScene={views:{
+  main:{title:"Отцовский терем",alt:"Отцовский терем с крыльцом и молодым яблоневым саженцем слева",about:"У крыльца растёт молодой яблоневый саженец — символ продолжения рода. Войди в терем, чтобы найти уголок для отдыха, опоры и близости с будущим ребёнком.",
+    w:{img:"scenes/fathers-terem-1-w.jpg",ratio:16/9,spots:{rostok:[25,62,90]},links:{inside:[49,68,"Войти в терем",81]}},
+    t:{img:"scenes/fathers-terem-1-t.jpg",ratio:9/16,spots:{rostok:[15,56,78,25]},links:{inside:[53,60,"Войти в терем",69,65]}}},
+  inside:{title:"Внутри Отцовского терема",alt:"Внутри терема: слева русская печь-лежанка, прямо резное кресло, справа деревянная люлька",backTo:"main",back:"← К крыльцу Отцовского терема",about:"Слева — тёплая печь-лежанка, у окна — кресло в Углу опоры, справа — Люлька наследника. Здесь можно остановиться, побыть со своими чувствами и выбрать сказку о том, что особенно важно сейчас.",
+    w:{img:"scenes/fathers-terem-inside-w.jpg",ratio:16/9,spots:{mayachny:[22,54,75],ozhidansk:[53,48,66],pervotsvet:[82,53,70]}},
+    t:{img:"scenes/fathers-terem-inside-t.jpg",ratio:9/16,spots:{mayachny:[22,50,64,23],ozhidansk:[51,44,35,51],pervotsvet:[82,56,70,73]}}}
+}};
 const joyHillStops=[
   ["svetleevo",[45,71,81],[46,58,66]],
   ["solnechny",[63,35,47],[73,35,46]]
@@ -1564,10 +1566,10 @@ function showScene(C,view){
   swrap.classList.toggle("craft-scene",!!C.craft);
   swrap.style.aspectRatio=String(V.ratio||1);swrap.style.setProperty("--ar",V.ratio||1);
   sstage.classList.remove("dive");sstage.style.transform="";sstage.style.transformOrigin="";
-  simg.alt=(C.scene===datingGardenScene||C.scene===quietLakeScene||C.scene===fateCrossroadsScene)?VV.alt:C.scene===tavernScene?(scView==="main"?"Трактир для своих, вход под резным крыльцом":"Общий зал трактира: самовар, стакан кваса и стол перемирия"):C.scene===ancestralChamberScene?(scView==="main"?"Родовая палата, вход по каменной лестнице":"Комната Родовой палаты: свеча и старое веретено"):C.scene===tradeRowsScene?"Торговые ряды: входы в Лавку охотника и Оружейную лавку":C.scene===forgeScene?(scView==="main"?"Кузница с открытыми дверями, вид с улицы":"Внутри кузницы. Слева наковальня, справа ведро и полка с кружками"):"";
+  simg.alt=(C.scene===datingGardenScene||C.scene===quietLakeScene||C.scene===fateCrossroadsScene||C.scene===fatherTeremScene)?VV.alt:C.scene===tavernScene?(scView==="main"?"Трактир для своих, вход под резным крыльцом":"Общий зал трактира: самовар, стакан кваса и стол перемирия"):C.scene===ancestralChamberScene?(scView==="main"?"Родовая палата, вход по каменной лестнице":"Комната Родовой палаты: свеча и старое веретено"):C.scene===tradeRowsScene?"Торговые ряды: входы в Лавку охотника и Оружейную лавку":C.scene===forgeScene?(scView==="main"?"Кузница с открытыми дверями, вид с улицы":"Внутри кузницы. Слева наковальня, справа ведро и полка с кружками"):"";
   simg.src=V.img;if(V.hi){const want=V.hi,im=new Image();im.onload=()=>{if(scC===C&&scV().hi===want)simg.src=want};setTimeout(()=>{im.src=want},1500)}
   const cities=LANDS.filter(l=>l.country===C.id),cls=x=>x>78?" r":x<20?" l":"";
-  sspots.innerHTML=cities.filter(l=>V.spots&&V.spots[l.id]).map(l=>{const sp=V.spots[l.id],[x,y]=sp;const sep=Number.isFinite(sp[2]);const off=sep?`;--caption-offset:${sp[2]-y}cqh${Number.isFinite(sp[3])?";--caption-x-offset:"+(sp[3]-x)+"cqw":""}`:"";return `<button class="sspot${sep?" go caption-below":""}${cls(x)}" data-l="${esc(l.id)}" style="left:${x}%;top:${y}%${off}"><i></i><b>${esc(l.name)}</b></button>`}).join("")+
+  sspots.innerHTML=cities.filter(l=>V.spots&&V.spots[l.id]).map(l=>{const sp=V.spots[l.id],[x,y]=sp;const sep=Number.isFinite(sp[2]);const off=sep?`;--caption-offset:${sp[2]-y}cqh${Number.isFinite(sp[3])?";--caption-x-offset:"+(sp[3]-x)+"cqw":""}`:"";return `<button class="sspot${sep?" go caption-below":""}${cls(x)}" data-l="${esc(l.id)}" style="left:${x}%;top:${y}%${off}"><i></i><b>${esc(l.name)}${C.scene===fatherTeremScene?" →":""}</b></button>`}).join("")+
     Object.entries(V.links||{}).map(([to,[x,y,t,captionY,captionX]])=>{
       const separate=isMenScene(C)&&Number.isFinite(captionY);
       const offset=separate?`;--caption-offset:${captionY-y}cqh${Number.isFinite(captionX)?";--caption-x-offset:"+(captionX-x)+"cqw":""}`:"";
@@ -1579,11 +1581,11 @@ function showScene(C,view){
   $("#scBack").hidden=scView==="main";
   $("#scBack").textContent=VV.back||(isMenScene(C)&&scView!=="main"?"← Назад":"← К карте королевства");
   const isCastle=C.id==="__castle";
-  $("#sAudience").parentElement.hidden=isCastle||(isMenScene(C)&&scView!=="main"&&!((C.scene===fateCrossroadsScene&&scView==="hut")||(C.scene===quietLakeScene&&scView==="pavilion")));
+  $("#sAudience").parentElement.hidden=isCastle||(isMenScene(C)&&scView!=="main"&&!((C.scene===fateCrossroadsScene&&scView==="hut")||(C.scene===quietLakeScene&&scView==="pavilion")||C.scene===fatherTeremScene));
   $("#sSub").hidden=false;
   $("#castleWelcome").hidden=!isCastle;
   $("#castleInfo").hidden=!isCastle;
-  if(isCastle||C.scene===datingGardenScene||C.scene===quietLakeScene||C.scene===fateCrossroadsScene||C.scene===hopeLighthouseScene||((C.scene===forgeScene||C.scene===bathScene||C.scene===sleepTowerScene||C.scene===balaganScene||C.scene===shipScene||C.scene===ancestralChamberScene||C.scene===tavernScene)?scView!=="inside":scView!=="main"))$("#sCorners").innerHTML="";
+  if(isCastle||C.scene===fatherTeremScene||C.scene===datingGardenScene||C.scene===quietLakeScene||C.scene===fateCrossroadsScene||C.scene===hopeLighthouseScene||((C.scene===forgeScene||C.scene===bathScene||C.scene===sleepTowerScene||C.scene===balaganScene||C.scene===shipScene||C.scene===ancestralChamberScene||C.scene===tavernScene)?scView!=="inside":scView!=="main"))$("#sCorners").innerHTML="";
   else renderLands($("#sCorners"));
   const first=$("#vScene").classList.contains("hidden");
   setView("vScene");swrap.classList.remove("enter","via");void swrap.offsetWidth;
@@ -1852,6 +1854,7 @@ const TSAR_TUNES={
   "rodnaya-storona/main":["gusli","d",196,1.13,"0:2 2 3:2 4 3 1:2 0:3 _ -1 0"],
   "detstvo/main":["gusli","m",261.63,.97,"0 2 3 2 4:2 2 1 0:2 _ 1 0:2"],
   "mamino/main":["gudok","d",220,1.12,"0:2 1 4:2 3 2 0:3 _ 2 1 0:2"],
+  "mamino/inside":["gusli","d",196,1.48,"0:3 2 4:2 3 2:2 1 0:4 _ 1 0:2"],
   "roditeli/main":["domra","m",220,.88,"0 2 4 3:2 2 0:2 1 3 2 0:2 _"],
   "druzya/main":["gusli","m",196,.93,"0 2 4:2 2 3 2:2 1 0:2 _ 1 0"],
   "perekrestok/main":["svirel","d",196,1.15,"0:2 2 4:2 3 2 1:2 2 0:3 _"],
@@ -2160,7 +2163,7 @@ function showLand(id,instant){
   $("#lPurposeText").textContent=L.does||"";
   {const ts=T.filter(b=>b.land===L.id).map(b=>"«"+b.t+"»");$("#lAbout").textContent=ts.length?"Здесь лежат: "+ts.join(", ")+".":(L.soon&&L.soon.length?"Сказки этого уголка уже пишутся — они стоят на полке с пометкой «скоро».":"Сказки для этого уголка уже пишутся.")}
   curCountry=L.country;const C=COUNTRIES.find(x=>x.id===L.country);
-  $("#toLands").textContent=C?.scene===datingGardenScene?(id==="polovinkino"?"← К калитке второй попытки":"← В Сад знакомств"):C?.scene===quietLakeScene?(id==="bez-paniki"?"← К входу в терем":"← К Тихому озеру"):C?.scene===fateCrossroadsScene?(id==="novoselye"?"← К входу в избушку":"← К развилке судьбы"):C?.scene===tavernScene?"← В зал трактира":C?.scene===ancestralChamberScene?"← В Родовую палату":C?.scene===hopeLighthouseScene?(id==="otbolelo"?"← На смотровую площадку":"← В комнату смотрителя"):"← "+(C?C.name:"Все города");
+  $("#toLands").textContent=C?.scene===datingGardenScene?(id==="polovinkino"?"← К калитке второй попытки":"← В Сад знакомств"):C?.scene===quietLakeScene?(id==="bez-paniki"?"← К входу в терем":"← К Тихому озеру"):C?.scene===fateCrossroadsScene?(id==="novoselye"?"← К входу в избушку":"← К развилке судьбы"):C?.scene===fatherTeremScene?(id==="rostok"?"← К крыльцу Отцовского терема":"← В Отцовский терем"):C?.scene===tavernScene?"← В зал трактира":C?.scene===ancestralChamberScene?"← В Родовую палату":C?.scene===hopeLighthouseScene?(id==="otbolelo"?"← На смотровую площадку":"← В комнату смотрителя"):"← "+(C?C.name:"Все города");
   renderLandHero(L);
   if(!menMode()&&L.hero?.sound)setTimeout(()=>{if(curLand===id&&!menMode())ambStart(L.hero.sound)},250);
   renderShelves();setView("vLand");if(menMode())ambStart(tsarLandKey(id));
@@ -2196,7 +2199,7 @@ addEventListener("resize",()=>{
   const land=LANDS.find(item=>item.id===curLand);
   if(land)renderLandHero(land,true);
 });
-function showLands(){const previousLand=curLand;curLand=null;const C=COUNTRIES.find(x=>x.id===curCountry);if(C?.scene===datingGardenScene){if(previousLand==="polovinkino")showLand("svidanie");else showScene(C,"main");return}if(C?.scene===quietLakeScene){showScene(C,previousLand==="bez-paniki"?"pavilion":"main");return}if(C?.scene===fateCrossroadsScene){showScene(C,previousLand==="novoselye"?"hut":"approach");return}if(C?.scene===hopeLighthouseScene){showScene(C,previousLand==="otbolelo"?"terrace":"room");return}if(C?.scene===forgeScene||C?.scene===bathScene||C?.scene===sleepTowerScene||C?.scene===balaganScene||C?.scene===shipScene||C?.scene===ancestralChamberScene||C?.scene===tavernScene){showScene(C,"inside");return}if(C&&C.scene&&scC&&scC.id===C.id){showScene(C,menMode()?"main":scView);return}if(curCountry)showCountry(curCountry);else showPlanet()}
+function showLands(){const previousLand=curLand;curLand=null;const C=COUNTRIES.find(x=>x.id===curCountry);if(C?.scene===fatherTeremScene){showScene(C,previousLand==="rostok"?"main":"inside");return}if(C?.scene===datingGardenScene){if(previousLand==="polovinkino")showLand("svidanie");else showScene(C,"main");return}if(C?.scene===quietLakeScene){showScene(C,previousLand==="bez-paniki"?"pavilion":"main");return}if(C?.scene===fateCrossroadsScene){showScene(C,previousLand==="novoselye"?"hut":"approach");return}if(C?.scene===hopeLighthouseScene){showScene(C,previousLand==="otbolelo"?"terrace":"room");return}if(C?.scene===forgeScene||C?.scene===bathScene||C?.scene===sleepTowerScene||C?.scene===balaganScene||C?.scene===shipScene||C?.scene===ancestralChamberScene||C?.scene===tavernScene){showScene(C,"inside");return}if(C&&C.scene&&scC&&scC.id===C.id){showScene(C,menMode()?"main":scView);return}if(curCountry)showCountry(curCountry);else showPlanet()}
 $("#toLands").addEventListener("click",showLands);
 const shelfPalette=[["#38585d","#f6dcb0"],["#775c78","#f6dcb0"],["#e8bf8e","#3a2c26"],["#d4a3c0","#3a2c26"],["#262848","#f6dcb0"],["#6b4a33","#f6dcb0"],["#cfc9ce","#3a2c26"]];
 function shelfColors(land,index){return shelfPalette[(index+land.length)%shelfPalette.length]}
