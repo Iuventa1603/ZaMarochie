@@ -1604,7 +1604,7 @@ function showScene(C,view){
     const upcoming=palaceStops[palaceStops.findIndex(([id])=>id===scView)+1]?.[0];
     if(upcoming){const preload=new Image();preload.src=VV.t===V?S.views[upcoming].t.img:S.views[upcoming].w.img}
   }
-  ambStart(VV.sound);
+  ambStart(menMode()?tsarSceneKey(C,scView):VV.sound);
 }
 function sceneDive(id,goto){const V=scV(),p=goto?(V.links||{})[goto]:V.spots[id];
   try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred("light")}catch(_){}
@@ -1832,6 +1832,162 @@ Object.assign(MUSIC,{
   c_okno:{root:293.7,scale:LYD,chords:[[0,4,7,11],[2,6,9,14]],bar:8,beat:1.3,inst:"soft",mel:.02,pad:.022,rest:.5,padCut:500},
   c_shkatulka:{root:392,scale:MAJ,chords:[[0,7,12]],bar:6,beat:.6,inst:"soft",mel:.03,pad:.018,padCut:500,seq:TWINKLE},
 });
+/* ЗаМарочье — оригинальные инструментальные миниатюры в духе русской
+   протяжной песни, колыбельной и наигрыша. Ноты и синтез созданы для проекта.
+   Нет скачанных записей, сэмплов, известных мелодий, вокала, ударных и колоколов.
+   Русские народные лады, открытые квинты, мягкие гусли, свирель и гудок. */
+const TSAR_TUNES={
+  // Главные виды — свой напев у каждого места.
+  "son/main":["gusli","a",220,1.30,"0 2 3:2 2 0:3 _ 1 0 -1:2 0:3"],
+  "otdyh/main":["svirel","d",196,1.05,"0:2 1 3 4:2 3 1 0:3 _ -1 0:2"],
+  "spokoystvie/main":["gusli","d",220,1.15,"0 2 4:2 3 2:2 1 0:3 _ 2 0:3"],
+  "bez-obid/main":["gudok","a",196,1.10,"0:2 -1 0 2 3:2 2 1 0:3 _ -2 0:2"],
+  "proshchenie/main":["svirel","d",220,1.12,"4:2 3 2 1:2 0:3 _ 1 2 0:3"],
+  "svetlye-dni/main":["gusli","m",246.94,.94,"0 2 4:2 5 4 2:2 1 0:2 _ 2 0:2"],
+  "lyubov-k-sebe/main":["gusli","d",196,.99,"0 1 2:2 4 3 2 1:2 0:3 _"],
+  "granitsy/main":["gudok","d",196,1.04,"0:2 4:2 3 2:2 1 0:3 _ 1 0:2"],
+  "dvoe/main":["svirel","m",220,1.06,"0 2 1 3:2 4 3 2:2 0:3 _ 1 0"],
+  "vstrechi/main":["gusli","m",246.94,.91,"0 1 3 4:2 3 1 2 0:2 _ -1 0:2"],
+  "utesheniye/main":["gudok","a",196,1.28,"0:3 2 1 0:2 -1 -2:2 -1 0:3 _"],
+  "rodnaya-storona/main":["gusli","d",196,1.13,"0:2 2 3:2 4 3 1:2 0:3 _ -1 0"],
+  "detstvo/main":["gusli","m",261.63,.97,"0 2 3 2 4:2 2 1 0:2 _ 1 0:2"],
+  "mamino/main":["gudok","d",220,1.12,"0:2 1 4:2 3 2 0:3 _ 2 1 0:2"],
+  "roditeli/main":["domra","m",220,.88,"0 2 4 3:2 2 0:2 1 3 2 0:2 _"],
+  "druzya/main":["gusli","m",196,.93,"0 2 4:2 2 3 2:2 1 0:2 _ 1 0"],
+  "perekrestok/main":["svirel","d",196,1.15,"0:2 2 4:2 3 2 1:2 2 0:3 _"],
+  "nachinaniya/main":["gudok","m",196,.99,"0:2 2 4:2 4 5 4 2:2 1 0:3"],
+  "izobilie/main":["domra","d",220,.96,"0 1 2 4:2 3 2 1:2 -1 0:2 _"],
+  "volny-kray/main":["svirel","d",246.94,1.04,"0 2 3:2 4 2 1 0:2 _ -1 1 0:2"],
+  "radost/main":["gusli","m",196,.94,"0 2 1 4:2 2 4 3 1 0:3 _"],
+  "telo/main":["gusli","d",196,1.24,"0:2 1 2:2 1 0:3 _ -1 0:2"],
+  "palace/main":["gudok","d",196,1.05,"0:2 4 3 4:2 2 1 0:3 _ 2 0:2"],
+  // Внутренние и промежуточные виды, включая тихое созерцание.
+  "son/inside":["gusli","a",196,1.46,"3:2 2 1:2 0:3 _ -1 0:3"],
+  "spokoystvie/pavilion":["svirel","d",220,1.29,"0:2 2 3:2 2 1 0:3 _ -1 0"],
+  "bez-obid/inside":["gudok","a",174.61,1.25,"0:2 1 2:2 1 0:2 -1 0:3 _"],
+  "utesheniye/room":["gusli","a",196,1.37,"0:2 2:2 3 2 0:3 _ -2 -1 0:3"],
+  "utesheniye/terrace":["svirel","d",196,1.14,"0:2 2 4:2 5 4 3 2:2 0:3 _"],
+  "rodnaya-storona/inside":["gudok","d",196,1.28,"0:2 -1 0 3:2 2 1 0:3 _"],
+  "detstvo/inside":["domra","m",246.94,1.06,"0 1 2:2 4 3 1 2:2 0:3 _"],
+  "druzya/inside":["gusli","m",220,1.02,"0 2:2 4 3 2 1:2 0:2 _ -1 0:2"],
+  "perekrestok/approach":["gudok","d",220,1.10,"0:2 1 3 2:2 4 3 1 0:3 _"],
+  "perekrestok/hut":["gusli","d",196,1.18,"0 2:2 3 1 0:2 -1 0:3 _"],
+  "nachinaniya/inside":["svirel","m",220,.97,"0 1 2 4:2 2 3 4 3 1 0:3 _"],
+  "telo/inside":["gusli","a",196,1.39,"0 1:2 2 1 0:3 _ -1 0:3"],
+  "palace/gallery":["gusli","d",220,1.05,"0 2 4:2 2 1 3:2 1 0:3 _"],
+  "palace/door":["gudok","d",196,1.22,"4:2 2 3 2:2 1 0:3 _"],
+  "palace/library":["gusli","d",246.94,1.16,"0 1 2:2 3 4 2:2 0:3 _"],
+  "palace/chest":["gusli","m",220,1.12,"0 2 4:2 5 4 3 2:2 0:3 _"],
+  // Полки — отдельные, тематические мелодические фразы, не повтор родительского напева.
+  "land/sleep-room":["gusli","a",196,1.48,"2:2 1 0:3 _ -1 0:3 1 0:3"],
+  "land/zasypaysk":["gusli","a",220,1.62,"0:3 2 1 0:3 _ -1 0:4"],
+  "land/nochnye-mysli":["svirel","d",196,1.48,"4:2 3 1:2 2 0:3 _ -1 0:3"],
+  "land/sladkie-sny":["gusli","m",220,1.52,"0 1 3:2 2 1 0:4 _ 2 0:3"],
+  "land/vydohovo":["svirel","d",196,1.45,"2:3 1 0:4 _ 1:2 0:4"],
+  "land/podzaryadsk":["gudok","d",196,1.22,"0:2 2 3:2 4 3 2 0:3 _ -1 0"],
+  "land/tihiy-vecher":["gusli","a",196,1.43,"3:2 2 0:3 _ 1 0 -1 0:3"],
+  "land/otleglo":["gusli","d",220,1.55,"0:3 1 2:3 1 0:4 _"],
+  "land/bez-paniki":["svirel","d",196,1.51,"0:3 1:2 0:4 _ -1:2 0:4"],
+  "land/hrabrov":["gusli","d",220,1.13,"0 1 2 4:2 3 2:2 1 0:3 _"],
+  "land/ostyvaysk":["gudok","a",174.61,1.38,"3:2 2 1:2 0:4 _ -1 0:3"],
+  "land/otpustinsk":["gusli","a",196,1.39,"0:2 -1 -2:2 -1 0:2 2 1 0:3 _"],
+  "land/mirny":["gusli","m",196,1.08,"0 2:2 1 3 2 1:2 0:3 _"],
+  "land/prostigorsk":["gudok","d",196,1.31,"0:2 2 1 0:2 -1 1 0:4 _"],
+  "land/bez-styda":["svirel","d",196,1.28,"1:2 2 3:2 2 0:3 _ 1 0:3"],
+  "land/staryy-kolodets":["gusli","a",220,1.43,"2:2 0:2 -1 -2:2 -1 0:4 _"],
+  "land/svetleevo":["svirel","m",220,1.12,"0 1 2:2 3 4:2 2 1 0:3 _"],
+  "land/solnechny":["gusli","m",246.94,.98,"0 2 3 4:2 2 1 3 2 0:3 _"],
+  "land/neidealsk":["gusli","d",196,1.17,"0 2 1:2 3 2 0:3 _ 1 0"],
+  "land/smelovo":["svirel","d",220,1.16,"0 1 3:2 4 2 1 2 0:3 _"],
+  "land/sama-sebe-tsenna":["gudok","d",196,1.24,"0:2 4:2 3 2 1:2 0:4 _"],
+  "land/netushki":["gudok","d",196,1.15,"0:2 4 3 2:2 0:2 -1 0:3 _"],
+  "land/moyo-prostranstvo":["gusli","a",196,1.41,"0:3 2 0:3 _ -1 0:4"],
+  "land/zaodno":["svirel","m",220,1.11,"0 2 3:2 2 4:2 3 1 0:3 _"],
+  "land/mirilovo":["gusli","d",196,1.20,"0 1:2 2 3 1 0:3 _ 2 0"],
+  "land/doverinsk":["gudok","d",220,1.28,"0:2 1 2:2 4 2 1 0:4 _"],
+  "land/polovinkino":["gusli","m",246.94,1.04,"0 2 4:2 3 2 4 2 1 0:3 _"],
+  "land/svidanie":["svirel","d",220,1.18,"0:2 2 1 3:2 2 1 0:3 _ 1 0"],
+  "land/svetlaya-pamyat":["gudok","a",174.61,1.53,"0:3 2:2 1 0:3 _ -1 -2 0:4"],
+  "land/otbolelo":["svirel","d",196,1.26,"0:2 1 2:2 3 4:2 3 2 0:3 _"],
+  "land/rodniki":["gusli","a",196,1.34,"0 1 3:2 2 1 0:3 _ -2 -1 0:2"],
+  "land/poladinsk":["gudok","d",220,1.14,"0:2 2 1 4:2 3 1 2 0:3 _"],
+  "land/dvor-detstva":["gusli","m",261.63,1.13,"0 2 4 2:2 3 1 0:2 _ 2 0:2"],
+  "land/detinets":["gusli","a",196,1.42,"0:2 1 2:2 1 0:3 _ 2 0:3"],
+  "land/rostok":["svirel","m",220,1.13,"0 1 2 3:2 4 3 2 0:3 _"],
+  "land/ozhidansk":["gudok","d",196,1.35,"0:2 2:2 1 0:3 _ 1 0:3"],
+  "land/mayachny":["gusli","a",196,1.47,"0:3 2 3:2 2 0:3 _ -1 0"],
+  "land/pervotsvet":["gusli","m",220,1.51,"0 2:2 1 0:3 _ 1 0:4"],
+  "land/podrastaysk":["domra","m",220,1.08,"0 1 3:2 2 4 2 1 0:3 _"],
+  "land/terpenie":["gusli","d",220,1.29,"0 2:2 1 2 3:2 1 0:3 _"],
+  "land/vstrechino":["gusli","m",196,1.06,"0 2 4:2 3 2 1 3 2 0:2 _"],
+  "land/razgovorsk":["domra","m",220,1.10,"0 1 2 4:2 3 2:2 0 1 0:3 _"],
+  "land/poladyevo":["gudok","d",196,1.29,"0:2 1 3:2 2 1 0:3 _ -1 0"],
+  "land/pereputye":["svirel","d",220,1.14,"0 2:2 1 4:2 3 2 1 0:3 _"],
+  "land/novoselye":["gusli","d",196,1.31,"0:2 1 3:2 1 0:3 _ 2 0:2"],
+  "land/novolunie":["gusli","m",220,1.07,"0 2 3:2 4 2 0 1:2 0:3 _"],
+  "land/prizvanyevo":["gudok","d",196,1.19,"0:2 1 4:2 3 2:2 1 0:3 _"],
+  "land/bodryy-rodnik":["svirel","m",220,1.02,"0 2 4:2 5 3 4 2 1 0:3 _"],
+  "land/izobilsk":["gusli","d",196,1.22,"0:2 2 3 2:2 1 0:3 _ 1 0"],
+  "land/dostatok":["gudok","m",196,1.18,"0 2:2 4 3 2 1 0:4 _"],
+  "land/brosaysk":["gudok","d",196,1.10,"0:2 1 2 4:2 2 1 0:3 _"],
+  "land/oflaynovo":["svirel","a",196,1.38,"3:2 2 0:3 _ -1 1 0:3"],
+  "land/hvatilovo":["gusli","d",220,1.20,"0 1 2:2 3 2 0:2 -1 0:3 _"],
+  "land/mechtagrad":["gudok","m",220,1.02,"0 2 4:2 3 4 5 4 2 0:3 _"],
+  "land/vdohnovensk":["domra","d",220,1.09,"0 1 3 4:2 2 3 1 0:3 _"],
+  "land/blagodarsk":["gusli","m",196,1.20,"0:2 2 3:2 2 1 0:3 _ 2 0"],
+  "land/bath-rest":["gusli","a",196,1.48,"0:3 1 0:3 _ -1 0:4"],
+  "land/vmerovo":["gudok","d",196,1.39,"0:2 2 1:2 0:4 _ 1 0"],
+  "land/zerkalsk":["svirel","d",196,1.32,"0 2:2 3 1 0:3 _ -1 0:3"],
+  "land/tselebsk":["gusli","a",174.61,1.59,"0:3 2 1:2 0:4 _"]
+};
+const TSAR_MODES={a:[0,2,3,5,7,8,10],d:[0,2,3,5,7,9,10],m:[0,2,4,5,7,9,10]};
+const tsarSceneKey=(C,view)=>"tsar/"+C.id+"/"+view;
+const tsarLandKey=id=>"tsar/land/"+id;
+function tsarCurrentKey(){
+  if(!$("#vLand").classList.contains("hidden")&&curLand)return tsarLandKey(curLand);
+  if(!$("#vScene").classList.contains("hidden")&&scC)return tsarSceneKey(scC,scView);
+  if(!$("#vCountry").classList.contains("hidden")&&curCountry)return "tsar/"+curCountry+"/main";
+  return null;
+}
+function tsarMusic(kind,A,later){
+  const key=kind.slice(5), profile=TSAR_TUNES[key]||TSAR_TUNES[key.split("/")[0]+"/main"]||TSAR_TUNES["otdyh/main"];
+  const [instrument,mode,root,beat,phrase]=profile,scale=TSAR_MODES[mode];
+  const notes=phrase.split(/\s+/).map(word=>{const [n,d]=word.split(":");return [n==="_"?null:Number(n),Number(d||1)]});
+  const hz=degree=>root*Math.pow(2,(scale[((degree%7)+7)%7]+Math.floor(degree/7)*12)/12);
+  const bus=actx.createGain(),low=actx.createBiquadFilter();low.type="lowpass";low.frequency.value=1900;low.Q.value=.15;
+  bus.gain.value=.74;bus.connect(low).connect(A.out);
+  // Мягкий короткий естественный хвост, без металлического звона.
+  const rv=actx.createConvolver(),len=Math.floor(actx.sampleRate*1.9),ir=actx.createBuffer(2,len,actx.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+  rv.buffer=ir;const wet=actx.createGain();wet.gain.value=.17;low.connect(rv).connect(wet).connect(A.out);
+  function tone(f,t,d,v,inst){
+    const wind=inst==="svirel",bow=inst==="gudok",pluck=!wind&&!bow;
+    const partials=wind?[[1,1],[2,.09],[3,.055]]:bow?[[1,1],[2,.24],[3,.12],[4,.045]]:inst==="domra"?[[1,1],[2,.32],[3,.12],[4,.035]]:[[1,1],[2,.23],[3,.09],[4,.025]];
+    for(const [m,a] of partials){
+      const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=f*m;
+      const attack=pluck?.075:Math.min(.32,d*.27),tail=pluck?Math.max(1.15,d*.90):d+.24,peak=Math.max(.0002,v*a);
+      g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+attack);
+      if(pluck)g.gain.exponentialRampToValueAtTime(.0001,t+tail);
+      else{g.gain.linearRampToValueAtTime(peak*.62,t+d*.78);g.gain.exponentialRampToValueAtTime(.0001,t+tail)}
+      o.connect(g).connect(bus);o.start(t);o.stop(t+tail+.04);
+      o.onended=()=>{o.disconnect();g.disconnect()};
+    }
+  }
+  // Низкая квинта без акцента, сменяется мягким перебором, а не современными аккордами.
+  let i=0,position=0;
+  function step(){
+    const [n,d]=notes[i],t=actx.currentTime+.045,seconds=beat*d;
+    if(n!==null){
+      const v=instrument==="svirel"?.044:instrument==="gudok"?.041:.061;
+      tone(hz(n),t,seconds*.92,v*(position%4===0?1:.88),instrument);
+      if(position%4===0){tone(root/2,t+.12,Math.min(seconds+beat,3),.026,"gusli");tone(root*.75,t+.42,Math.min(seconds+beat,3),.017,"gusli")}
+      else if(position%4===2&&instrument!=="gusli")tone(hz(Math.max(-2,n-2))/2,t+.22,seconds,.015,"gusli");
+    }
+    position++;i=(i+1)%notes.length;later(step,(seconds+(i===0?beat*1.8:0))*1000);
+  }
+  later(step,120);
+}
+
 /* звуки долины: ветер в траве, птицы, тихие тёплые аккорды (синтез, без файлов) */
 let amb=null,ambOn=true;try{if(localStorage.getItem("zm_mute")==="1")ambOn=false}catch(_){}
 function ambStop(){if(!amb)return;const a=amb;amb=null;try{const t=actx.currentTime;a.out.gain.cancelScheduledValues(t);a.out.gain.setValueAtTime(a.out.gain.value,t);a.out.gain.linearRampToValueAtTime(0,t+1.2);(a.ivs||[]).forEach(clearTimeout);setTimeout(()=>{try{a.nodes.forEach(n=>n.stop&&n.stop())}catch(_){}a.out.disconnect()},1400)}catch(_){}}
@@ -1841,7 +1997,8 @@ function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;
   const nodes=[],ivs=[],A={out,nodes,ivs,bt:null};amb=A;
   const brown=(sec,amp)=>{const b=actx.createBuffer(1,sr*sec,sr),d=b.getChannelData(0);let last=0;for(let i=0;i<d.length;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*amp}const n=actx.createBufferSource();n.buffer=b;n.loop=true;nodes.push(n);return n};
   const white=sec=>{const b=actx.createBuffer(1,sr*sec,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
-  const later=(fn,ms)=>{const id=setTimeout(()=>{if(amb===A)fn()},ms);ivs.push(id)};
+  const later=(fn,ms)=>{const id=setTimeout(()=>{const at=ivs.indexOf(id);if(at>=0)ivs.splice(at,1);if(amb===A)fn()},ms);ivs.push(id)};
+  if(kind.startsWith("tsar/")){tsarMusic(kind,A,later);return;}
   // ветер / воздух
   if(kind==="lug"||kind==="c_kletka"||kind==="c_zmey"||kind==="c_gnezdo"||kind==="tropa"||kind==="c_ryukzak"||kind==="c_ukazatel"||kind==="c_gorn"||kind==="valley"||kind==="garden"||kind==="mill"||kind==="sunny"||kind==="rose"){const n=brown(4,3.5),lp=actx.createBiquadFilter(),wg=actx.createGain();lp.type="lowpass";lp.frequency.value=kind==="garden"?500:700;wg.gain.value=kind==="valley"?.04:kind==="garden"?.05:.06;
     const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.07;lg.gain.value=.02;lfo.connect(lg).connect(wg.gain);n.connect(lp).connect(wg).connect(out);n.start();lfo.start();nodes.push(lfo)}
@@ -1955,7 +2112,7 @@ function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;
   if(kind==="hearth"||kind==="momhearth"||kind==="tavernin"||kind==="c_kotel"){const n=brown(3,2.2),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=220;g.gain.value=kind==="momhearth"?.09:.07;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.13;lg.gain.value=.03;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
   }catch(_){}}
 function sndBtn(){const b=$("#ssnd");if(b){b.textContent=ambOn?"🔊 Звуки":"🔇 Звук выключен";b.setAttribute("aria-pressed",ambOn)}const g=$("#gsnd");if(g){g.textContent=ambOn?"🔊":"🔇";g.classList.toggle("off",!ambOn);g.setAttribute("aria-pressed",!ambOn);g.setAttribute("aria-label",ambOn?"Выключить звук":"Включить звук")}}
-function ambResume(){if(!scC||bookOpen)return;const inLand=!$("#vLand").classList.contains("hidden"),inScene=!$("#vScene").classList.contains("hidden");if(!inLand&&!inScene)return;const L=LANDS.find(x=>x.id===curLand);ambStart(inLand&&L&&L.hero&&L.hero.sound?L.hero.sound:scC.scene.views[scView].sound)}
+function ambResume(){if(bookOpen)return;if(menMode()){const key=tsarCurrentKey();if(key)ambStart(key);return;}if(!scC)return;const inLand=!$("#vLand").classList.contains("hidden"),inScene=!$("#vScene").classList.contains("hidden");if(!inLand&&!inScene)return;const L=LANDS.find(x=>x.id===curLand);ambStart(inLand&&L&&L.hero&&L.hero.sound?L.hero.sound:scC.scene.views[scView].sound)}
 function setMute(off){ambOn=!off;try{localStorage.setItem("zm_mute",off?"1":"0")}catch(_){}
   try{if(actx&&actx._m){const t=actx.currentTime;actx._m.gain.cancelScheduledValues(t);actx._m.gain.setValueAtTime(actx._m.gain.value,t);actx._m.gain.linearRampToValueAtTime(off?0:1,t+.35)}}catch(_){}
   introVoice.muted=off;
@@ -1970,7 +2127,7 @@ function showCountry(id){
   if(C.scene){showScene(C,"main");return}
   $("#cName").textContent=C.name;$("#cAudience").textContent=C.audience||C.sub;$("#cAudience").previousElementSibling.textContent=audienceLabel(C);
   $("#cSub").textContent=menMode()?"Выбери уголок по теме. В каждом есть описание медитаций и книжная полка.":C.sub[0].toUpperCase()+C.sub.slice(1)+". Выбери уголок — в каждом своя полка сказок.";
-  renderLands();setView("vCountry");
+  renderLands();setView("vCountry");if(menMode())ambStart("tsar/"+id+"/main");
   try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
 }
 function showPlanet(){curCountry=null;curLand=null;setView("vPlanet");try{if(tg&&tg.BackButton&&open.classList.contains("hidden"))tg.BackButton.hide()}catch(_){}}
@@ -2005,8 +2162,8 @@ function showLand(id,instant){
   curCountry=L.country;const C=COUNTRIES.find(x=>x.id===L.country);
   $("#toLands").textContent=C?.scene===datingGardenScene?(id==="polovinkino"?"← К калитке второй попытки":"← В Сад знакомств"):C?.scene===quietLakeScene?(id==="bez-paniki"?"← К входу в терем":"← К Тихому озеру"):C?.scene===fateCrossroadsScene?(id==="novoselye"?"← К входу в избушку":"← К развилке судьбы"):C?.scene===tavernScene?"← В зал трактира":C?.scene===ancestralChamberScene?"← В Родовую палату":C?.scene===hopeLighthouseScene?(id==="otbolelo"?"← На смотровую площадку":"← В комнату смотрителя"):"← "+(C?C.name:"Все города");
   renderLandHero(L);
-  if(L.hero?.sound)setTimeout(()=>{if(curLand===id)ambStart(L.hero.sound)},250);
-  renderShelves();setView("vLand");
+  if(!menMode()&&L.hero?.sound)setTimeout(()=>{if(curLand===id&&!menMode())ambStart(L.hero.sound)},250);
+  renderShelves();setView("vLand");if(menMode())ambStart(tsarLandKey(id));
   try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
 }
 function renderLandHero(L,resizing=false){
@@ -2128,7 +2285,8 @@ shelves.addEventListener("click",e=>{
 function closeBook(instant){
   if(open.classList.contains("hidden")&&!opener)return;
   stopAudio();
-  if(bookAmb&&ambOn&&!($("#vLand").classList.contains("hidden")&&$("#vScene").classList.contains("hidden")))ambStart(bookAmb);bookAmb=null;bookOpen=false;
+  if(!menMode()&&bookAmb&&ambOn&&!($("#vLand").classList.contains("hidden")&&$("#vScene").classList.contains("hidden")))ambStart(bookAmb);bookAmb=null;bookOpen=false;
+  if(menMode()&&ambOn)ambResume();
   open.classList.remove("on");open.classList.add("hidden");open.setAttribute("aria-hidden","true");
   try{if(tg&&tg.BackButton&&!curLand&&!curCountry)tg.BackButton.hide()}catch(_){}
   const b=opener;opener=null;
