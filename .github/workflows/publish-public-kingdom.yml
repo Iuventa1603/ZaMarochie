@@ -15,6 +15,7 @@ on:
       - 'site/docs/*.html'
       - '*.woff'
       - '*.mp3'
+      - 'kingdom-music/**'
       - '*.mp4'
       - '*.jpg'
       - '*.png'
@@ -54,6 +55,9 @@ jobs:
           public.update(tracked.intersection(f'site/blocks/docs/nina-{number}-scroll.webp' for number in range(2009, 2019)))
           public.update(tracked.intersection(f'flight-{door}-{layout}-v2.mp4' for door in ('women', 'men') for layout in ('wide', 'portrait')))
           public.update(p for p in tracked if re.fullmatch(r'(map|scenes)/[a-zA-Z0-9_.-]+[.](webp|jpg|png)',p))
+          public_music = ["kingdom-music/son.mp3","kingdom-music/perekrestok.mp3","kingdom-music/volny-kray.mp3","kingdom-music/granitsy.mp3","kingdom-music/utesheniye.mp3","kingdom-music/otdyh.mp3","kingdom-music/royal-library.mp3","kingdom-music/detstvo.mp3","kingdom-music/mamino.mp3","kingdom-music/bez-obid.mp3","kingdom-music/dvoe.mp3","kingdom-music/spokoystvie.mp3","kingdom-music/roditeli.mp3","kingdom-music/proshchenie.mp3","kingdom-music/izobilie.mp3","kingdom-music/lyubov-k-sebe.mp3","kingdom-music/rodnaya-storona.mp3","kingdom-music/druzya.mp3","kingdom-music/nachinaniya.mp3","kingdom-music/radost.mp3","kingdom-music/vstrechi.mp3","kingdom-music/svetlye-dni.mp3","kingdom-music/telo.mp3"]
+          expected_music_sha256 = {"kingdom-music/son.mp3":"599fbab649028f52a17b8952cd31d2a40ef3781ed075803924c79634f6550195","kingdom-music/perekrestok.mp3":"3c71790e5a761a2608f94475bf3b1acb0d55d867de7561fee2fa85a43883f228","kingdom-music/volny-kray.mp3":"f9b1cf162fdac08998c08203685f986899d5743886237d4f30bd1da1c25402d7","kingdom-music/granitsy.mp3":"1c570163223b8a5d89838a556b46815d10f93744addd0ea0b7bfa0d2733621ea","kingdom-music/utesheniye.mp3":"3d3094c01ea07762ec52b281f9d48b0a69e071dafbc04ff6d2f39b0d36de364f","kingdom-music/otdyh.mp3":"8821892333319585d1a66ca5d4278232f2bceddce20dc2ed430729a820d701dc","kingdom-music/royal-library.mp3":"62ab6cc623e4158acb0bf5a7a0c515f8f2306beb5420ff6354a72bf5fdc00595","kingdom-music/detstvo.mp3":"e073fcc7fb4681a4b1f3560eec4b610e144658d75066b4201f72b4c2e3109a8e","kingdom-music/mamino.mp3":"e0a694b63aa68b926b22f79714ed6e43befc9b9b9bd0dc0a6bb6e37acab3f72b","kingdom-music/bez-obid.mp3":"5390fecb1cbc1ce868fc570d22f7e64fded4f2d03c79a3309ee5c1790a01a401","kingdom-music/dvoe.mp3":"ecb3daf82c301a2d79e4ec132943017ece91c8c1a65a1e0f0ac48d17e718d2f8","kingdom-music/spokoystvie.mp3":"42430df5ebf7f2aeebf1e7420b60fee1a6b5830c5d6b809f0a3f57bc7c0018a6","kingdom-music/roditeli.mp3":"a8acd51ed3b9817774f379e44477086eb81312ea99dd4f01a4d74a8bdedf36af","kingdom-music/proshchenie.mp3":"860546ccf2bcdb99432a17f67903b4484ee0dc5e491ef0d7f9d7b10c2fcebfd5","kingdom-music/izobilie.mp3":"1b4750ef0005482304b74d5f3b612a78862dd0298d95b8f17ffdda6e189df203","kingdom-music/lyubov-k-sebe.mp3":"efb017be389f4f5d3c95d6fa9d1619962291f5433ed94b8be9005bdcc3b9eeb6","kingdom-music/rodnaya-storona.mp3":"be0a87482412174b6fb953821711e33fa3698bd8f64373b1cfeba3d4561d7920","kingdom-music/druzya.mp3":"7b95f33438540df8b6c237a3efcf7df5b0a43bd84206ce145f819ee4c2260bf0","kingdom-music/nachinaniya.mp3":"667e4ad9370760a3f59b6966f588b54634b285cd801cd4a007f0bcdc9afc1db6","kingdom-music/radost.mp3":"2137668ef54fa7923f725f98d9c4fa13ec631d373e5cb266c0e87d597af1b6cf","kingdom-music/vstrechi.mp3":"be52842ce7e435b5b22916f435aee8fe29a690f81e80115e6da9e22c536f6277","kingdom-music/svetlye-dni.mp3":"05be9437153612d2240a1524d51858c8b80c81b809f66d2c3862a9f3e9b8e516","kingdom-music/telo.mp3":"6f79ddb426b78825904e0c6c1b66d18cbf00e0ba42422c65fea162c047e0cfa4"}
+          public.update(public_music)
           catalog = json.loads(Path('catalog.json').read_text())
           for tale in catalog['tales']:
               preview = tale.get('preview') or ''
@@ -68,7 +72,10 @@ jobs:
                   raise ValueError('Missing or unsafe public file: '+name)
               if name.endswith('.mp3'):
                   seconds = MP3(name).info.length
-                  if not 0 < seconds <= 185:
+                  if name in expected_music_sha256:
+                      if not 0 < seconds <= 300 or hashlib.sha256(path.read_bytes()).hexdigest() != expected_music_sha256[name]:
+                          raise ValueError('Invalid authorized background music: '+name)
+                  elif not 0 < seconds <= 185:
                       raise ValueError('Audio is not a short preview or intro: '+name)
           print('Validated '+str(len(public))+' public files. No full recordings, diploma originals, secrets or bot source are published.')
           # Exchange short-lived GitHub identity; no permanent cloud key.

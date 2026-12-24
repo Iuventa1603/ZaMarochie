@@ -1030,7 +1030,7 @@ function again(){
   lib.classList.remove("men-kingdom");
   useKingdomCatalog();
   introVoice.pause();
-  gone=false;try{kintroSkip();kplayed=false;kwrap.classList.add("scroll");kwrap.classList.remove("unroll")}catch(_){}closeBook(true);tids.forEach(clearTimeout);tids=[];
+  gone=false;try{kintroSkip();kplayed=false;kwrap.classList.add("scroll");kwrap.classList.remove("unroll")}catch(_){}closeBook(true);womenStop(true);tids.forEach(clearTimeout);tids=[];
   shine.classList.remove("on");shine.innerHTML="";lib.classList.remove("enter");
   intro.classList.remove("hidden","playing","leaving");stage.classList.remove("playing","flight-ready");
   lib.classList.add("hidden");lib.setAttribute("aria-hidden","true");
@@ -1606,7 +1606,7 @@ function showScene(C,view){
     const upcoming=palaceStops[palaceStops.findIndex(([id])=>id===scView)+1]?.[0];
     if(upcoming){const preload=new Image();preload.src=VV.t===V?S.views[upcoming].t.img:S.views[upcoming].w.img}
   }
-  ambStart(menMode()?tsarSceneKey(C,scView):VV.sound);
+  ambStart(menMode()?tsarSceneKey(C,scView):C.id);
 }
 function sceneDive(id,goto){const V=scV(),p=goto?(V.links||{})[goto]:V.spots[id];
   try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred("light")}catch(_){}
@@ -1992,10 +1992,75 @@ function tsarMusic(kind,A,later){
 }
 
 /* звуки долины: ветер в траве, птицы, тихие тёплые аккорды (синтез, без файлов) */
+/* Авторские фоновые композиции Королевства (24.12.2026).
+   Одна запись на локацию; её уголки и промежуточные сцены продолжают ту же дорожку. */
+const WOMEN_MUSIC=Object.freeze({
+  "son": "kingdom-music/son.mp3?v=author-20261224",
+  "perekrestok": "kingdom-music/perekrestok.mp3?v=author-20261224",
+  "volny-kray": "kingdom-music/volny-kray.mp3?v=author-20261224",
+  "granitsy": "kingdom-music/granitsy.mp3?v=author-20261224",
+  "utesheniye": "kingdom-music/utesheniye.mp3?v=author-20261224",
+  "otdyh": "kingdom-music/otdyh.mp3?v=author-20261224",
+  "__castle": "kingdom-music/royal-library.mp3?v=author-20261224",
+  "detstvo": "kingdom-music/detstvo.mp3?v=author-20261224",
+  "mamino": "kingdom-music/mamino.mp3?v=author-20261224",
+  "bez-obid": "kingdom-music/bez-obid.mp3?v=author-20261224",
+  "dvoe": "kingdom-music/dvoe.mp3?v=author-20261224",
+  "spokoystvie": "kingdom-music/spokoystvie.mp3?v=author-20261224",
+  "roditeli": "kingdom-music/roditeli.mp3?v=author-20261224",
+  "proshchenie": "kingdom-music/proshchenie.mp3?v=author-20261224",
+  "izobilie": "kingdom-music/izobilie.mp3?v=author-20261224",
+  "lyubov-k-sebe": "kingdom-music/lyubov-k-sebe.mp3?v=author-20261224",
+  "rodnaya-storona": "kingdom-music/rodnaya-storona.mp3?v=author-20261224",
+  "druzya": "kingdom-music/druzya.mp3?v=author-20261224",
+  "nachinaniya": "kingdom-music/nachinaniya.mp3?v=author-20261224",
+  "radost": "kingdom-music/radost.mp3?v=author-20261224",
+  "vstrechi": "kingdom-music/vstrechi.mp3?v=author-20261224",
+  "svetlye-dni": "kingdom-music/svetlye-dni.mp3?v=author-20261224",
+  "telo": "kingdom-music/telo.mp3?v=author-20261224"
+});
+let womenTrack=null,womenQuietUntil=0,womenFading=new Set();
+function womenStop(immediate=false){
+  if(immediate){for(const t of womenFading){try{t.source.stop();t.out.disconnect()}catch(_){}}womenFading.clear();womenQuietUntil=0}
+  const t=womenTrack;womenTrack=null;if(!t)return;
+  t.controller.abort();
+  if(!t.source)return;
+  try{
+    const now=actx.currentTime,end=now+(immediate?0:.45);
+    t.out.gain.cancelScheduledValues(now);
+    t.out.gain.setValueAtTime(t.out.gain.value,now);
+    t.out.gain.linearRampToValueAtTime(0,end);
+    t.source.stop(end);
+    if(!immediate){womenQuietUntil=Math.max(womenQuietUntil,end);womenFading.add(t)}
+    t.source.onended=()=>{try{t.out.disconnect()}catch(_){}womenFading.delete(t)};
+  }catch(_){}
+}
+function womenStart(id){
+  const url=WOMEN_MUSIC[id];
+  sndBtn();ambKind=id;
+  if(!ambOn||bookOpen||!url){womenStop(true);return}
+  if(womenTrack?.id===id)return;
+  womenStop(false);audioUnlock();if(!actx)return;
+  const t={id,controller:new AbortController(),source:null,out:null};womenTrack=t;
+  fetch(url,{signal:t.controller.signal}).then(r=>{if(!r.ok)throw Error("MP3 "+r.status);return r.arrayBuffer()})
+    .then(bytes=>actx.decodeAudioData(bytes))
+    .then(buffer=>{
+      if(womenTrack!==t||!ambOn||bookOpen||menMode())return;
+      const start=Math.max(actx.currentTime+.025,womenQuietUntil+.025);
+      const source=actx.createBufferSource(),out=actx.createGain();
+      t.source=source;t.out=out;source.buffer=buffer;source.loop=true;
+      out.gain.value=0;out.gain.setValueAtTime(0,start);out.gain.linearRampToValueAtTime(.22,start+1.2);
+      source.connect(out);out.connect(actx._m||actx.destination);source.start(start);
+    }).catch(e=>{if(womenTrack===t){womenTrack=null;if(e.name!=="AbortError")console.warn("Королевство: авторская музыка недоступна",id,e.message)}});
+}
+// Восстановление AudioContext на iOS и других браузерах с ограничением autoplay.
+document.addEventListener("click",()=>{if(!menMode()&&ambOn)audioUnlock()},{capture:true});
+window.addEventListener("pagehide",()=>womenStop(true));
+
 let amb=null,ambOn=true;try{if(localStorage.getItem("zm_mute")==="1")ambOn=false}catch(_){}
-function ambStop(){if(!amb)return;const a=amb;amb=null;try{const t=actx.currentTime;a.out.gain.cancelScheduledValues(t);a.out.gain.setValueAtTime(a.out.gain.value,t);a.out.gain.linearRampToValueAtTime(0,t+1.2);(a.ivs||[]).forEach(clearTimeout);setTimeout(()=>{try{a.nodes.forEach(n=>n.stop&&n.stop())}catch(_){}a.out.disconnect()},1400)}catch(_){}}
+function ambStop(){womenStop(bookOpen||!ambOn);if(!amb)return;const a=amb;amb=null;try{const t=actx.currentTime;a.out.gain.cancelScheduledValues(t);a.out.gain.setValueAtTime(a.out.gain.value,t);a.out.gain.linearRampToValueAtTime(0,t+1.2);(a.ivs||[]).forEach(clearTimeout);setTimeout(()=>{try{a.nodes.forEach(n=>n.stop&&n.stop())}catch(_){}a.out.disconnect()},1400)}catch(_){}}
 let ambKind=null,bookAmb=null,bookOpen=false;
-function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;audioUnlock();if(!actx)return;
+function ambStart(kind){if(!menMode()){womenStart(kind);return}ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;audioUnlock();if(!actx)return;
   try{const t0=actx.currentTime,sr=actx.sampleRate,out=actx.createGain();out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(.5,t0+2.5);out.connect(actx._m||actx.destination);
   const nodes=[],ivs=[],A={out,nodes,ivs,bt:null};amb=A;
   const brown=(sec,amp)=>{const b=actx.createBuffer(1,sr*sec,sr),d=b.getChannelData(0);let last=0;for(let i=0;i<d.length;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*amp}const n=actx.createBufferSource();n.buffer=b;n.loop=true;nodes.push(n);return n};
@@ -2115,7 +2180,7 @@ function ambStart(kind){ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;
   if(kind==="hearth"||kind==="momhearth"||kind==="tavernin"||kind==="c_kotel"){const n=brown(3,2.2),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=220;g.gain.value=kind==="momhearth"?.09:.07;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.13;lg.gain.value=.03;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
   }catch(_){}}
 function sndBtn(){const b=$("#ssnd");if(b){b.textContent=ambOn?"🔊 Звуки":"🔇 Звук выключен";b.setAttribute("aria-pressed",ambOn)}const g=$("#gsnd");if(g){g.textContent=ambOn?"🔊":"🔇";g.classList.toggle("off",!ambOn);g.setAttribute("aria-pressed",!ambOn);g.setAttribute("aria-label",ambOn?"Выключить звук":"Включить звук")}}
-function ambResume(){if(bookOpen)return;if(menMode()){const key=tsarCurrentKey();if(key)ambStart(key);return;}if(!scC)return;const inLand=!$("#vLand").classList.contains("hidden"),inScene=!$("#vScene").classList.contains("hidden");if(!inLand&&!inScene)return;const L=LANDS.find(x=>x.id===curLand);ambStart(inLand&&L&&L.hero&&L.hero.sound?L.hero.sound:scC.scene.views[scView].sound)}
+function ambResume(){if(bookOpen)return;if(menMode()){const key=tsarCurrentKey();if(key)ambStart(key);return;}const inLand=!$("#vLand").classList.contains("hidden"),inScene=!$("#vScene").classList.contains("hidden"),inCountry=!$("#vCountry").classList.contains("hidden");const id=inLand?LANDS.find(x=>x.id===curLand)?.country:inScene?scC?.id:inCountry?curCountry:null;if(id)ambStart(id)}
 function setMute(off){ambOn=!off;try{localStorage.setItem("zm_mute",off?"1":"0")}catch(_){}
   try{if(actx&&actx._m){const t=actx.currentTime;actx._m.gain.cancelScheduledValues(t);actx._m.gain.setValueAtTime(actx._m.gain.value,t);actx._m.gain.linearRampToValueAtTime(off?0:1,t+.35)}}catch(_){}
   introVoice.muted=off;
@@ -2124,13 +2189,13 @@ $("#ssnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
 $("#gsnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
 sndBtn();
 
-function setView(id){$("#mapReturn").textContent=menMode()?"← Назад в царство":"↶ Вернуться в королевство";$("#mapReturn").hidden=id==="vPlanet";if(id!=="vScene"&&id!=="vLand")ambStop();for(const v of ["vPlanet","vCountry","vScene","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
+function setView(id){$("#mapReturn").textContent=menMode()?"← Назад в царство":"↶ Вернуться в королевство";$("#mapReturn").hidden=id==="vPlanet";if(id!=="vScene"&&id!=="vLand"&&(menMode()||id!=="vCountry"))ambStop();for(const v of ["vPlanet","vCountry","vScene","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
 function showCountry(id){
   const C=COUNTRIES.find(x=>x.id===id);if(!C)return;curCountry=id;curLand=null;
   if(C.scene){showScene(C,"main");return}
   $("#cName").textContent=C.name;$("#cAudience").textContent=C.audience||C.sub;$("#cAudience").previousElementSibling.textContent=audienceLabel(C);
   $("#cSub").textContent=menMode()?"Выбери уголок по теме. В каждом есть описание медитаций и книжная полка.":C.sub[0].toUpperCase()+C.sub.slice(1)+". Выбери уголок — в каждом своя полка сказок.";
-  renderLands();setView("vCountry");if(menMode())ambStart("tsar/"+id+"/main");
+  renderLands();setView("vCountry");ambStart(menMode()?"tsar/"+id+"/main":id);
   try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
 }
 function showPlanet(){curCountry=null;curLand=null;setView("vPlanet");try{if(tg&&tg.BackButton&&open.classList.contains("hidden"))tg.BackButton.hide()}catch(_){}}
@@ -2165,7 +2230,7 @@ function showLand(id,instant){
   curCountry=L.country;const C=COUNTRIES.find(x=>x.id===L.country);
   $("#toLands").textContent=C?.scene===datingGardenScene?(id==="polovinkino"?"← К калитке второй попытки":"← В Сад знакомств"):C?.scene===quietLakeScene?(id==="bez-paniki"?"← К входу в терем":"← К Тихому озеру"):C?.scene===fateCrossroadsScene?(id==="novoselye"?"← К входу в избушку":"← К развилке судьбы"):C?.scene===fatherTeremScene?(id==="rostok"?"← К крыльцу Отцовского терема":"← В Отцовский терем"):C?.scene===tavernScene?"← В зал трактира":C?.scene===ancestralChamberScene?"← В Родовую палату":C?.scene===hopeLighthouseScene?(id==="otbolelo"?"← На смотровую площадку":"← В комнату смотрителя"):"← "+(C?C.name:"Все города");
   renderLandHero(L);
-  if(!menMode()&&L.hero?.sound)setTimeout(()=>{if(curLand===id&&!menMode())ambStart(L.hero.sound)},250);
+  if(!menMode())ambStart(L.country);
   renderShelves();setView("vLand");if(menMode())ambStart(tsarLandKey(id));
   try{if(tg&&tg.BackButton)tg.BackButton.show()}catch(_){}
 }
@@ -2270,7 +2335,7 @@ shelves.addEventListener("click",e=>{
     if(t.d||t.when)meta.append(document.createElement("br"),[t.d&&"Длительность: "+t.d,t.when&&"Когда слушать: "+t.when].filter(Boolean).join(" · "));
   }else meta.textContent=(t.d?"Длительность: "+t.d+" · ":"")+"Когда слушать: "+t.when;
   stopAudio();cur=t;
-  bookAmb=amb?ambKind:null;bookOpen=true;ambStop();
+  bookAmb=(amb||womenTrack)?ambKind:null;bookOpen=true;ambStop();
   $("#buyzone").innerHTML=t.a?`<div class="player"><button class="play" id="pp" aria-label="Слушать отрывок"><svg viewBox="0 0 24 24" id="pi">${PLAY}</svg></button><div class="bar"><i id="pb"></i></div><span class="ptxt" id="pt">отрывок 3:00</span></div><button class="buy" id="buy">Купить эту сказку · 299 ₽</button><button class="alt" id="toSubs">${menMode()?"Подписка на царство":"или вся библиотека — от 500 ₽ в месяц"}</button>`:`<button class="soon" disabled>Слушать — скоро</button>`;
   if(t.a){aud.src=t.a;$("#pp").addEventListener("click",togglePlay);$("#toSubs").addEventListener("click",()=>{closeBook(true);if(menMode())openMenSection("subs");else $("#subs").scrollIntoView({behavior:"smooth"})});$("#buy").addEventListener("click",()=>inTG&&!menMode()?goSite("tale="+encodeURIComponent(t.t)):toast("Оплата пока недоступна"));if(inTG&&!menMode())$("#buy").textContent="Купить на сайте · 299 ₽"}
   open.style.setProperty("--bk",t.c);
@@ -2288,7 +2353,8 @@ shelves.addEventListener("click",e=>{
 function closeBook(instant){
   if(open.classList.contains("hidden")&&!opener)return;
   stopAudio();
-  if(!menMode()&&bookAmb&&ambOn&&!($("#vLand").classList.contains("hidden")&&$("#vScene").classList.contains("hidden")))ambStart(bookAmb);bookAmb=null;bookOpen=false;
+  bookAmb=null;bookOpen=false;
+  if(!menMode()&&ambOn)ambResume();
   if(menMode()&&ambOn)ambResume();
   open.classList.remove("on");open.classList.add("hidden");open.setAttribute("aria-hidden","true");
   try{if(tg&&tg.BackButton&&!curLand&&!curCountry)tg.BackButton.hide()}catch(_){}
