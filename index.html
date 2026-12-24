@@ -2419,7 +2419,7 @@ function kOpenTale(i){const land=T[i]&&T[i].land;if(!land)return;try{toShelf(tru
     setTimeout(()=>{const b=document.querySelector(`#shelves .book[data-i="${i}"]`);if(b)b.click()},900)},400)}
 /* быстрый вход из бота: ?tale=Название — сразу раскрытая книга; ?land=id — сразу полка уголка */
 {const QP=new URLSearchParams(location.search),qTale=QP.get("tale"),qLand=QP.get("land");
- if(QP.get("kingdom")==="men"){destination="men";if(!qTale&&!qLand){toShelf(true);const section=QP.get("section");if(Object.hasOwn(menSections,section))openMenSection(section);const qPlace=QP.get("place");if(qPlace){const waitP=n=>{if(!(LANDS&&LANDS.length)&&n<60)return setTimeout(()=>waitP(n+1),150);const C=COUNTRIES.find(x=>x.id===qPlace);if(C&&C.scene){showScene(C,"main");lib.scrollTop=0;const v=$("#vScene");v&&v.scrollIntoView({block:"start"})}};waitP(0);}}}
+ if(QP.get("kingdom")==="men"){destination="men";if(!qTale&&!qLand&&(!embeddedWorld||QP.has("section")||QP.has("place"))){toShelf(true);const section=QP.get("section");if(Object.hasOwn(menSections,section))openMenSection(section);const qPlace=QP.get("place");if(qPlace){const waitP=n=>{if(!(LANDS&&LANDS.length)&&n<60)return setTimeout(()=>waitP(n+1),150);const C=COUNTRIES.find(x=>x.id===qPlace);if(C&&C.scene){showScene(C,"main");lib.scrollTop=0;const v=$("#vScene");v&&v.scrollIntoView({block:"start"})}};waitP(0);}}}
  if(qTale||qLand){const wait=n=>{if(!(LANDS&&LANDS.length)&&n<60)return setTimeout(()=>wait(n+1),150);go()};const go=(()=>{
    const i=qTale?T.findIndex(b=>b.t.toLowerCase()===qTale.toLowerCase()):-1,land=i>=0?T[i].land:qLand;
    if(!land||!LANDS.find(x=>x.id===land))return;
