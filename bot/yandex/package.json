@@ -1,0 +1,12 @@
+{
+  "name": "zamarochie-bot-yandex",
+  "version": "1.0.0",
+  "description": "Телеграм-бот Замарочье — Яндекс Cloud Function + YandexGPT (обработка и хранение ПД в РФ)",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "ydb-sdk": "^5.11.1"
+  }
+}

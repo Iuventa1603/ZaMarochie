@@ -1,0 +1,7 @@
+{
+  "name": "zamarochie-max-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Бот «Королевство ЗаМарочье» для MAX — Яндекс Cloud Function + YandexGPT",
+  "main": "index.js"
+}
