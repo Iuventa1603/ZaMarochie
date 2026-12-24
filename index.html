@@ -1834,116 +1834,6 @@ Object.assign(MUSIC,{
   c_okno:{root:293.7,scale:LYD,chords:[[0,4,7,11],[2,6,9,14]],bar:8,beat:1.3,inst:"soft",mel:.02,pad:.022,rest:.5,padCut:500},
   c_shkatulka:{root:392,scale:MAJ,chords:[[0,7,12]],bar:6,beat:.6,inst:"soft",mel:.03,pad:.018,padCut:500,seq:TWINKLE},
 });
-/* ЗаМарочье — оригинальные инструментальные миниатюры в духе русской
-   протяжной песни, колыбельной и наигрыша. Ноты и синтез созданы для проекта.
-   Нет скачанных записей, сэмплов, известных мелодий, вокала, ударных и колоколов.
-   Русские народные лады, открытые квинты, мягкие гусли, свирель и гудок. */
-const TSAR_TUNES={
-  // Главные виды — свой напев у каждого места.
-  "son/main":["gusli","a",220,1.30,"0 2 3:2 2 0:3 _ 1 0 -1:2 0:3"],
-  "otdyh/main":["svirel","d",196,1.05,"0:2 1 3 4:2 3 1 0:3 _ -1 0:2"],
-  "spokoystvie/main":["gusli","d",220,1.15,"0 2 4:2 3 2:2 1 0:3 _ 2 0:3"],
-  "bez-obid/main":["gudok","a",196,1.10,"0:2 -1 0 2 3:2 2 1 0:3 _ -2 0:2"],
-  "proshchenie/main":["svirel","d",220,1.12,"4:2 3 2 1:2 0:3 _ 1 2 0:3"],
-  "svetlye-dni/main":["gusli","m",246.94,.94,"0 2 4:2 5 4 2:2 1 0:2 _ 2 0:2"],
-  "lyubov-k-sebe/main":["gusli","d",196,.99,"0 1 2:2 4 3 2 1:2 0:3 _"],
-  "granitsy/main":["gudok","d",196,1.04,"0:2 4:2 3 2:2 1 0:3 _ 1 0:2"],
-  "dvoe/main":["svirel","m",220,1.06,"0 2 1 3:2 4 3 2:2 0:3 _ 1 0"],
-  "vstrechi/main":["gusli","m",246.94,.91,"0 1 3 4:2 3 1 2 0:2 _ -1 0:2"],
-  "utesheniye/main":["gudok","a",196,1.28,"0:3 2 1 0:2 -1 -2:2 -1 0:3 _"],
-  "rodnaya-storona/main":["gusli","d",196,1.13,"0:2 2 3:2 4 3 1:2 0:3 _ -1 0"],
-  "detstvo/main":["gusli","m",261.63,.97,"0 2 3 2 4:2 2 1 0:2 _ 1 0:2"],
-  "mamino/main":["gudok","d",220,1.12,"0:2 1 4:2 3 2 0:3 _ 2 1 0:2"],
-  "mamino/inside":["gusli","d",196,1.48,"0:3 2 4:2 3 2:2 1 0:4 _ 1 0:2"],
-  "roditeli/main":["domra","m",220,.88,"0 2 4 3:2 2 0:2 1 3 2 0:2 _"],
-  "druzya/main":["gusli","m",196,.93,"0 2 4:2 2 3 2:2 1 0:2 _ 1 0"],
-  "perekrestok/main":["svirel","d",196,1.15,"0:2 2 4:2 3 2 1:2 2 0:3 _"],
-  "nachinaniya/main":["gudok","m",196,.99,"0:2 2 4:2 4 5 4 2:2 1 0:3"],
-  "izobilie/main":["domra","d",220,.96,"0 1 2 4:2 3 2 1:2 -1 0:2 _"],
-  "volny-kray/main":["svirel","d",246.94,1.04,"0 2 3:2 4 2 1 0:2 _ -1 1 0:2"],
-  "radost/main":["gusli","m",196,.94,"0 2 1 4:2 2 4 3 1 0:3 _"],
-  "telo/main":["gusli","d",196,1.24,"0:2 1 2:2 1 0:3 _ -1 0:2"],
-  "palace/main":["gudok","d",196,1.05,"0:2 4 3 4:2 2 1 0:3 _ 2 0:2"],
-  // Внутренние и промежуточные виды, включая тихое созерцание.
-  "son/inside":["gusli","a",196,1.46,"3:2 2 1:2 0:3 _ -1 0:3"],
-  "spokoystvie/pavilion":["svirel","d",220,1.29,"0:2 2 3:2 2 1 0:3 _ -1 0"],
-  "bez-obid/inside":["gudok","a",174.61,1.25,"0:2 1 2:2 1 0:2 -1 0:3 _"],
-  "utesheniye/room":["gusli","a",196,1.37,"0:2 2:2 3 2 0:3 _ -2 -1 0:3"],
-  "utesheniye/terrace":["svirel","d",196,1.14,"0:2 2 4:2 5 4 3 2:2 0:3 _"],
-  "rodnaya-storona/inside":["gudok","d",196,1.28,"0:2 -1 0 3:2 2 1 0:3 _"],
-  "detstvo/inside":["domra","m",246.94,1.06,"0 1 2:2 4 3 1 2:2 0:3 _"],
-  "druzya/inside":["gusli","m",220,1.02,"0 2:2 4 3 2 1:2 0:2 _ -1 0:2"],
-  "perekrestok/approach":["gudok","d",220,1.10,"0:2 1 3 2:2 4 3 1 0:3 _"],
-  "perekrestok/hut":["gusli","d",196,1.18,"0 2:2 3 1 0:2 -1 0:3 _"],
-  "nachinaniya/inside":["svirel","m",220,.97,"0 1 2 4:2 2 3 4 3 1 0:3 _"],
-  "telo/inside":["gusli","a",196,1.39,"0 1:2 2 1 0:3 _ -1 0:3"],
-  "palace/gallery":["gusli","d",220,1.05,"0 2 4:2 2 1 3:2 1 0:3 _"],
-  "palace/door":["gudok","d",196,1.22,"4:2 2 3 2:2 1 0:3 _"],
-  "palace/library":["gusli","d",246.94,1.16,"0 1 2:2 3 4 2:2 0:3 _"],
-  "palace/chest":["gusli","m",220,1.12,"0 2 4:2 5 4 3 2:2 0:3 _"],
-  // Полки — отдельные, тематические мелодические фразы, не повтор родительского напева.
-  "land/sleep-room":["gusli","a",196,1.48,"2:2 1 0:3 _ -1 0:3 1 0:3"],
-  "land/zasypaysk":["gusli","a",220,1.62,"0:3 2 1 0:3 _ -1 0:4"],
-  "land/nochnye-mysli":["svirel","d",196,1.48,"4:2 3 1:2 2 0:3 _ -1 0:3"],
-  "land/sladkie-sny":["gusli","m",220,1.52,"0 1 3:2 2 1 0:4 _ 2 0:3"],
-  "land/vydohovo":["svirel","d",196,1.45,"2:3 1 0:4 _ 1:2 0:4"],
-  "land/podzaryadsk":["gudok","d",196,1.22,"0:2 2 3:2 4 3 2 0:3 _ -1 0"],
-  "land/tihiy-vecher":["gusli","a",196,1.43,"3:2 2 0:3 _ 1 0 -1 0:3"],
-  "land/otleglo":["gusli","d",220,1.55,"0:3 1 2:3 1 0:4 _"],
-  "land/bez-paniki":["svirel","d",196,1.51,"0:3 1:2 0:4 _ -1:2 0:4"],
-  "land/hrabrov":["gusli","d",220,1.13,"0 1 2 4:2 3 2:2 1 0:3 _"],
-  "land/ostyvaysk":["gudok","a",174.61,1.38,"3:2 2 1:2 0:4 _ -1 0:3"],
-  "land/otpustinsk":["gusli","a",196,1.39,"0:2 -1 -2:2 -1 0:2 2 1 0:3 _"],
-  "land/mirny":["gusli","m",196,1.08,"0 2:2 1 3 2 1:2 0:3 _"],
-  "land/prostigorsk":["gudok","d",196,1.31,"0:2 2 1 0:2 -1 1 0:4 _"],
-  "land/bez-styda":["svirel","d",196,1.28,"1:2 2 3:2 2 0:3 _ 1 0:3"],
-  "land/staryy-kolodets":["gusli","a",220,1.43,"2:2 0:2 -1 -2:2 -1 0:4 _"],
-  "land/svetleevo":["svirel","m",220,1.12,"0 1 2:2 3 4:2 2 1 0:3 _"],
-  "land/solnechny":["gusli","m",246.94,.98,"0 2 3 4:2 2 1 3 2 0:3 _"],
-  "land/neidealsk":["gusli","d",196,1.17,"0 2 1:2 3 2 0:3 _ 1 0"],
-  "land/smelovo":["svirel","d",220,1.16,"0 1 3:2 4 2 1 2 0:3 _"],
-  "land/sama-sebe-tsenna":["gudok","d",196,1.24,"0:2 4:2 3 2 1:2 0:4 _"],
-  "land/netushki":["gudok","d",196,1.15,"0:2 4 3 2:2 0:2 -1 0:3 _"],
-  "land/moyo-prostranstvo":["gusli","a",196,1.41,"0:3 2 0:3 _ -1 0:4"],
-  "land/zaodno":["svirel","m",220,1.11,"0 2 3:2 2 4:2 3 1 0:3 _"],
-  "land/mirilovo":["gusli","d",196,1.20,"0 1:2 2 3 1 0:3 _ 2 0"],
-  "land/doverinsk":["gudok","d",220,1.28,"0:2 1 2:2 4 2 1 0:4 _"],
-  "land/polovinkino":["gusli","m",246.94,1.04,"0 2 4:2 3 2 4 2 1 0:3 _"],
-  "land/svidanie":["svirel","d",220,1.18,"0:2 2 1 3:2 2 1 0:3 _ 1 0"],
-  "land/svetlaya-pamyat":["gudok","a",174.61,1.53,"0:3 2:2 1 0:3 _ -1 -2 0:4"],
-  "land/otbolelo":["svirel","d",196,1.26,"0:2 1 2:2 3 4:2 3 2 0:3 _"],
-  "land/rodniki":["gusli","a",196,1.34,"0 1 3:2 2 1 0:3 _ -2 -1 0:2"],
-  "land/poladinsk":["gudok","d",220,1.14,"0:2 2 1 4:2 3 1 2 0:3 _"],
-  "land/dvor-detstva":["gusli","m",261.63,1.13,"0 2 4 2:2 3 1 0:2 _ 2 0:2"],
-  "land/detinets":["gusli","a",196,1.42,"0:2 1 2:2 1 0:3 _ 2 0:3"],
-  "land/rostok":["svirel","m",220,1.13,"0 1 2 3:2 4 3 2 0:3 _"],
-  "land/ozhidansk":["gudok","d",196,1.35,"0:2 2:2 1 0:3 _ 1 0:3"],
-  "land/mayachny":["gusli","a",196,1.47,"0:3 2 3:2 2 0:3 _ -1 0"],
-  "land/pervotsvet":["gusli","m",220,1.51,"0 2:2 1 0:3 _ 1 0:4"],
-  "land/podrastaysk":["domra","m",220,1.08,"0 1 3:2 2 4 2 1 0:3 _"],
-  "land/terpenie":["gusli","d",220,1.29,"0 2:2 1 2 3:2 1 0:3 _"],
-  "land/vstrechino":["gusli","m",196,1.06,"0 2 4:2 3 2 1 3 2 0:2 _"],
-  "land/razgovorsk":["domra","m",220,1.10,"0 1 2 4:2 3 2:2 0 1 0:3 _"],
-  "land/poladyevo":["gudok","d",196,1.29,"0:2 1 3:2 2 1 0:3 _ -1 0"],
-  "land/pereputye":["svirel","d",220,1.14,"0 2:2 1 4:2 3 2 1 0:3 _"],
-  "land/novoselye":["gusli","d",196,1.31,"0:2 1 3:2 1 0:3 _ 2 0:2"],
-  "land/novolunie":["gusli","m",220,1.07,"0 2 3:2 4 2 0 1:2 0:3 _"],
-  "land/prizvanyevo":["gudok","d",196,1.19,"0:2 1 4:2 3 2:2 1 0:3 _"],
-  "land/bodryy-rodnik":["svirel","m",220,1.02,"0 2 4:2 5 3 4 2 1 0:3 _"],
-  "land/izobilsk":["gusli","d",196,1.22,"0:2 2 3 2:2 1 0:3 _ 1 0"],
-  "land/dostatok":["gudok","m",196,1.18,"0 2:2 4 3 2 1 0:4 _"],
-  "land/brosaysk":["gudok","d",196,1.10,"0:2 1 2 4:2 2 1 0:3 _"],
-  "land/oflaynovo":["svirel","a",196,1.38,"3:2 2 0:3 _ -1 1 0:3"],
-  "land/hvatilovo":["gusli","d",220,1.20,"0 1 2:2 3 2 0:2 -1 0:3 _"],
-  "land/mechtagrad":["gudok","m",220,1.02,"0 2 4:2 3 4 5 4 2 0:3 _"],
-  "land/vdohnovensk":["domra","d",220,1.09,"0 1 3 4:2 2 3 1 0:3 _"],
-  "land/blagodarsk":["gusli","m",196,1.20,"0:2 2 3:2 2 1 0:3 _ 2 0"],
-  "land/bath-rest":["gusli","a",196,1.48,"0:3 1 0:3 _ -1 0:4"],
-  "land/vmerovo":["gudok","d",196,1.39,"0:2 2 1:2 0:4 _ 1 0"],
-  "land/zerkalsk":["svirel","d",196,1.32,"0 2:2 3 1 0:3 _ -1 0:3"],
-  "land/tselebsk":["gusli","a",174.61,1.59,"0:3 2 1:2 0:4 _"]
-};
-const TSAR_MODES={a:[0,2,3,5,7,8,10],d:[0,2,3,5,7,9,10],m:[0,2,4,5,7,9,10]};
 const tsarSceneKey=(C,view)=>"tsar/"+C.id+"/"+view;
 const tsarLandKey=id=>"tsar/land/"+id;
 function tsarCurrentKey(){
@@ -1952,46 +1842,6 @@ function tsarCurrentKey(){
   if(!$("#vCountry").classList.contains("hidden")&&curCountry)return "tsar/"+curCountry+"/main";
   return null;
 }
-function tsarMusic(kind,A,later){
-  const key=kind.slice(5), profile=TSAR_TUNES[key]||TSAR_TUNES[key.split("/")[0]+"/main"]||TSAR_TUNES["otdyh/main"];
-  const [instrument,mode,root,beat,phrase]=profile,scale=TSAR_MODES[mode];
-  const notes=phrase.split(/\s+/).map(word=>{const [n,d]=word.split(":");return [n==="_"?null:Number(n),Number(d||1)]});
-  const hz=degree=>root*Math.pow(2,(scale[((degree%7)+7)%7]+Math.floor(degree/7)*12)/12);
-  const bus=actx.createGain(),low=actx.createBiquadFilter();low.type="lowpass";low.frequency.value=1900;low.Q.value=.15;
-  bus.gain.value=.74;bus.connect(low).connect(A.out);
-  // Мягкий короткий естественный хвост, без металлического звона.
-  const rv=actx.createConvolver(),len=Math.floor(actx.sampleRate*1.9),ir=actx.createBuffer(2,len,actx.sampleRate);
-  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
-  rv.buffer=ir;const wet=actx.createGain();wet.gain.value=.17;low.connect(rv).connect(wet).connect(A.out);
-  function tone(f,t,d,v,inst){
-    const wind=inst==="svirel",bow=inst==="gudok",pluck=!wind&&!bow;
-    const partials=wind?[[1,1],[2,.09],[3,.055]]:bow?[[1,1],[2,.24],[3,.12],[4,.045]]:inst==="domra"?[[1,1],[2,.32],[3,.12],[4,.035]]:[[1,1],[2,.23],[3,.09],[4,.025]];
-    for(const [m,a] of partials){
-      const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=f*m;
-      const attack=pluck?.075:Math.min(.32,d*.27),tail=pluck?Math.max(1.15,d*.90):d+.24,peak=Math.max(.0002,v*a);
-      g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+attack);
-      if(pluck)g.gain.exponentialRampToValueAtTime(.0001,t+tail);
-      else{g.gain.linearRampToValueAtTime(peak*.62,t+d*.78);g.gain.exponentialRampToValueAtTime(.0001,t+tail)}
-      o.connect(g).connect(bus);o.start(t);o.stop(t+tail+.04);
-      o.onended=()=>{o.disconnect();g.disconnect()};
-    }
-  }
-  // Низкая квинта без акцента, сменяется мягким перебором, а не современными аккордами.
-  let i=0,position=0;
-  function step(){
-    const [n,d]=notes[i],t=actx.currentTime+.045,seconds=beat*d;
-    if(n!==null){
-      const v=instrument==="svirel"?.044:instrument==="gudok"?.041:.061;
-      tone(hz(n),t,seconds*.92,v*(position%4===0?1:.88),instrument);
-      if(position%4===0){tone(root/2,t+.12,Math.min(seconds+beat,3),.026,"gusli");tone(root*.75,t+.42,Math.min(seconds+beat,3),.017,"gusli")}
-      else if(position%4===2&&instrument!=="gusli")tone(hz(Math.max(-2,n-2))/2,t+.22,seconds,.015,"gusli");
-    }
-    position++;i=(i+1)%notes.length;later(step,(seconds+(i===0?beat*1.8:0))*1000);
-  }
-  later(step,120);
-}
-
-/* звуки долины: ветер в траве, птицы, тихие тёплые аккорды (синтез, без файлов) */
 /* Авторские фоновые композиции Королевства (24.12.2026).
    Одна запись на локацию; её уголки и промежуточные сцены продолжают ту же дорожку. */
 const WOMEN_MUSIC=Object.freeze({
@@ -2019,6 +1869,31 @@ const WOMEN_MUSIC=Object.freeze({
   "svetlye-dni": "kingdom-music/svetlye-dni.mp3?v=author-20261224",
   "telo": "kingdom-music/telo.mp3?v=author-20261224"
 });
+const MEN_MUSIC=Object.freeze({
+  "son": "tsar-music/son.mp3?v=author-20261224",
+  "otdyh": "tsar-music/otdyh.mp3?v=author-20261224",
+  "spokoystvie": "tsar-music/spokoystvie.mp3?v=author-20261224",
+  "bez-obid": "tsar-music/bez-obid.mp3?v=author-20261224",
+  "proshchenie": "tsar-music/proshchenie.mp3?v=author-20261224",
+  "svetlye-dni": "tsar-music/svetlye-dni.mp3?v=author-20261224",
+  "lyubov-k-sebe": "tsar-music/lyubov-k-sebe.mp3?v=author-20261224",
+  "granitsy": "tsar-music/granitsy.mp3?v=author-20261224",
+  "dvoe": "tsar-music/dvoe.mp3?v=author-20261224",
+  "vstrechi": "tsar-music/vstrechi.mp3?v=author-20261224",
+  "utesheniye": "tsar-music/utesheniye.mp3?v=author-20261224",
+  "rodnaya-storona": "tsar-music/rodnaya-storona.mp3?v=author-20261224",
+  "detstvo": "tsar-music/detstvo.mp3?v=author-20261224",
+  "mamino": "tsar-music/mamino.mp3?v=author-20261224",
+  "roditeli": "tsar-music/roditeli.mp3?v=author-20261224",
+  "druzya": "tsar-music/druzya.mp3?v=author-20261224",
+  "perekrestok": "tsar-music/perekrestok.mp3?v=author-20261224",
+  "nachinaniya": "tsar-music/nachinaniya.mp3?v=author-20261224",
+  "izobilie": "tsar-music/izobilie.mp3?v=author-20261224",
+  "volny-kray": "tsar-music/volny-kray.mp3?v=author-20261224",
+  "radost": "tsar-music/radost.mp3?v=author-20261224",
+  "telo": "tsar-music/telo.mp3?v=author-20261224",
+  "palace": "tsar-music/palace.mp3?v=author-20261224"
+});
 let womenTrack=null,womenQuietUntil=0,womenFading=new Set();
 function womenStop(immediate=false){
   if(immediate){for(const t of womenFading){try{t.source.stop();t.out.disconnect()}catch(_){}}womenFading.clear();womenQuietUntil=0}
@@ -2035,161 +1910,48 @@ function womenStop(immediate=false){
     t.source.onended=()=>{try{t.out.disconnect()}catch(_){}womenFading.delete(t)};
   }catch(_){}
 }
-function womenStart(id){
-  const url=WOMEN_MUSIC[id];
-  sndBtn();ambKind=id;
+function womenStart(id,men=false,kind=id){
+  const url=(men?MEN_MUSIC:WOMEN_MUSIC)[id],trackId=(men?"men:":"women:")+id;
+  sndBtn();ambKind=kind;
   if(!ambOn||bookOpen||!url){womenStop(true);return}
-  if(womenTrack?.id===id)return;
+  if(womenTrack?.id===trackId)return;
   womenStop(false);audioUnlock();if(!actx)return;
-  const t={id,controller:new AbortController(),source:null,out:null};womenTrack=t;
+  const t={id:trackId,controller:new AbortController(),source:null,out:null};womenTrack=t;
   fetch(url,{signal:t.controller.signal}).then(r=>{if(!r.ok)throw Error("MP3 "+r.status);return r.arrayBuffer()})
     .then(bytes=>actx.decodeAudioData(bytes))
     .then(buffer=>{
-      if(womenTrack!==t||!ambOn||bookOpen||menMode())return;
+      if(womenTrack!==t||!ambOn||bookOpen||menMode()!==men)return;
       const start=Math.max(actx.currentTime+.025,womenQuietUntil+.025);
       const source=actx.createBufferSource(),out=actx.createGain();
       t.source=source;t.out=out;source.buffer=buffer;source.loop=true;
       out.gain.value=0;out.gain.setValueAtTime(0,start);out.gain.linearRampToValueAtTime(.22,start+1.2);
       source.connect(out);out.connect(actx._m||actx.destination);source.start(start);
-    }).catch(e=>{if(womenTrack===t){womenTrack=null;if(e.name!=="AbortError")console.warn("Королевство: авторская музыка недоступна",id,e.message)}});
+    }).catch(e=>{if(womenTrack===t){womenTrack=null;if(e.name!=="AbortError")console.warn((men?"Царство":"Королевство")+": авторская музыка недоступна",id,e.message)}});
 }
 // Восстановление AudioContext на iOS и других браузерах с ограничением autoplay.
-document.addEventListener("click",()=>{if(!menMode()&&ambOn)audioUnlock()},{capture:true});
+document.addEventListener("click",()=>{if(ambOn)audioUnlock()},{capture:true});
 window.addEventListener("pagehide",()=>womenStop(true));
 
-let amb=null,ambOn=true;try{if(localStorage.getItem("zm_mute")==="1")ambOn=false}catch(_){}
-function ambStop(){womenStop(bookOpen||!ambOn);if(!amb)return;const a=amb;amb=null;try{const t=actx.currentTime;a.out.gain.cancelScheduledValues(t);a.out.gain.setValueAtTime(a.out.gain.value,t);a.out.gain.linearRampToValueAtTime(0,t+1.2);(a.ivs||[]).forEach(clearTimeout);setTimeout(()=>{try{a.nodes.forEach(n=>n.stop&&n.stop())}catch(_){}a.out.disconnect()},1400)}catch(_){}}
+let ambOn=true;try{if(localStorage.getItem("zm_mute")==="1")ambOn=false}catch(_){}
+function ambStop(){womenStop(bookOpen||!ambOn)}
 let ambKind=null,bookAmb=null,bookOpen=false;
-function ambStart(kind){if(!menMode()){womenStart(kind);return}ambStop();sndBtn();ambKind=kind;if(!ambOn||!kind)return;audioUnlock();if(!actx)return;
-  try{const t0=actx.currentTime,sr=actx.sampleRate,out=actx.createGain();out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(.5,t0+2.5);out.connect(actx._m||actx.destination);
-  const nodes=[],ivs=[],A={out,nodes,ivs,bt:null};amb=A;
-  const brown=(sec,amp)=>{const b=actx.createBuffer(1,sr*sec,sr),d=b.getChannelData(0);let last=0;for(let i=0;i<d.length;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*amp}const n=actx.createBufferSource();n.buffer=b;n.loop=true;nodes.push(n);return n};
-  const white=sec=>{const b=actx.createBuffer(1,sr*sec,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
-  const later=(fn,ms)=>{const id=setTimeout(()=>{const at=ivs.indexOf(id);if(at>=0)ivs.splice(at,1);if(amb===A)fn()},ms);ivs.push(id)};
-  if(kind.startsWith("tsar/")){tsarMusic(kind,A,later);return;}
-  // ветер / воздух
-  if(kind==="lug"||kind==="c_kletka"||kind==="c_zmey"||kind==="c_gnezdo"||kind==="tropa"||kind==="c_ryukzak"||kind==="c_ukazatel"||kind==="c_gorn"||kind==="valley"||kind==="garden"||kind==="mill"||kind==="sunny"||kind==="rose"){const n=brown(4,3.5),lp=actx.createBiquadFilter(),wg=actx.createGain();lp.type="lowpass";lp.frequency.value=kind==="garden"?500:700;wg.gain.value=kind==="valley"?.04:kind==="garden"?.05:.06;
-    const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.07;lg.gain.value=.02;lfo.connect(lg).connect(wg.gain);n.connect(lp).connect(wg).connect(out);n.start();lfo.start();nodes.push(lfo)}
-  // море: мягкие накаты волн
-  if(kind==="valley"){const wb=white(3),wave=()=>{const t=actx.currentTime,n=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();n.buffer=wb;n.loop=true;f.type="lowpass";f.frequency.setValueAtTime(300,t);f.frequency.linearRampToValueAtTime(1100,t+2.2);f.frequency.linearRampToValueAtTime(250,t+5.5);
-      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+2.2);g.gain.linearRampToValueAtTime(0,t+5.8);n.connect(f).connect(g).connect(out);n.start(t);n.stop(t+6);later(wave,5200+Math.random()*2500)};later(wave,600)}
-  // своя музыка у каждого места: мягкая подложка-аккорды + неспешная мелодия своим «инструментом»
-  {const M=MUSIC[kind];if(M){const bus=actx.createGain();bus.gain.value=M.vol||1;const rv=actx.createConvolver();
-    {const len=sr*2.8,ir=actx.createBuffer(2,len,sr);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}rv.buffer=ir}
-    const wet=actx.createGain();wet.gain.value=.45;bus.connect(out);bus.connect(rv).connect(wet).connect(out);
-    const hz=n=>M.root*Math.pow(2,n/12);
-    // средневековый бурдон, как у волынки: ровная квинта
-    if(M.drone){[[-12,.022],[-5,.014]].forEach(([n,v])=>{const o=actx.createOscillator(),o2=actx.createOscillator(),lpD=actx.createBiquadFilter(),gD=actx.createGain();o.type="sawtooth";o2.type="sawtooth";o.frequency.value=hz(n);o2.frequency.value=hz(n);o2.detune.value=6;lpD.type="lowpass";lpD.frequency.value=650;
-      gD.gain.setValueAtTime(0,actx.currentTime);gD.gain.linearRampToValueAtTime(v,actx.currentTime+3);o.connect(lpD);o2.connect(lpD);lpD.connect(gD).connect(bus);o.start();o2.start();nodes.push(o,o2)})}
-    // подложка
-    const plp=actx.createBiquadFilter();plp.type="lowpass";plp.frequency.value=M.padCut||850;plp.connect(bus);let ci=0;
-    const pad=()=>{const t=actx.currentTime,ch=M.chords[ci++%M.chords.length],len=M.bar*2;
-      ch.forEach((n,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=i?"sine":"triangle";o.frequency.value=hz(n-12);o.detune.value=(Math.random()-.5)*7;
-        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(M.pad||.035,t+len*.35);g.gain.linearRampToValueAtTime(0,t+len*1.05);o.connect(g).connect(plp);o.start(t);o.stop(t+len*1.1)});
-      later(pad,len*1000)};pad();
-    // мелодия
-    const voice=(f,t,d,v)=>{const g=actx.createGain();g.connect(bus);
-      if(M.inst==="flute"){const o=actx.createOscillator(),vib=actx.createOscillator(),vg=actx.createGain();o.type="sine";o.frequency.value=f;vib.frequency.value=5;vg.gain.value=f*.006;vib.connect(vg).connect(o.frequency);
-        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.8,t+.18);g.gain.linearRampToValueAtTime(v*.6,t+d*.8);g.gain.linearRampToValueAtTime(0,t+d*1.1);o.connect(g);o.start(t);vib.start(t);o.stop(t+d*1.2);vib.stop(t+d*1.2)}
-      else if(M.inst==="soft"){[[1,1],[2,.18],[3,.05]].forEach(([m,a])=>{const o=actx.createOscillator(),gg=actx.createGain();o.type="sine";o.frequency.value=f*m*2;gg.gain.setValueAtTime(.0001,t);gg.gain.linearRampToValueAtTime(v*a,t+.07);gg.gain.exponentialRampToValueAtTime(.0005,t+2.6);o.connect(gg).connect(g);o.start(t);o.stop(t+2.7)});g.gain.value=1}
-      else{const parts=M.inst==="bell"?[[1,1],[2.76,.35],[5.4,.12]]:M.inst==="box"?[[2,1],[4.01,.3]]:[[1,1],[2,.4],[3,.15]];
-        const dec=M.inst==="bell"?2.6:M.inst==="box"?1.6:1.9;
-        parts.forEach(([m,a])=>{const o=actx.createOscillator(),gg=actx.createGain();o.type=M.inst==="harp"?"triangle":"sine";o.frequency.value=f*m;gg.gain.setValueAtTime(.0001,t);gg.gain.linearRampToValueAtTime(v*a,t+.008);gg.gain.exponentialRampToValueAtTime(.0005,t+dec);o.connect(gg).connect(g);o.start(t);o.stop(t+dec+.05)});g.gain.value=1}};
-    let step=0,pos=M.start||7,si=0;
-    const melody=()=>{if(M.seq){const t=actx.currentTime+.03,[n,b]=M.seq[si%M.seq.length];si++;if(n!==null)voice(hz(n),t,M.beat*b*1.4,M.mel||.05);
-        later(melody,M.beat*b*1000+(si%M.seq.length===0?M.beat*4000:0));return}const t=actx.currentTime+.03,sc=M.scale;
-      if(Math.random()<(M.rest||.25)){later(melody,M.beat*1000);step++;return}
-      pos=Math.max(0,Math.min(sc.length-1,pos+[-2,-1,-1,0,1,1,2][Math.floor(Math.random()*7)]));
-      const long=Math.random()<.3,d=M.beat*(long?2:1);voice(hz(sc[pos]),t,d*1.6,M.mel||.05);
-      if(M.inst==="harp"&&Math.random()<.35)voice(hz(sc[Math.max(0,pos-2)]),t+M.beat*.5,d,(M.mel||.05)*.6);
-      step++;later(melody,d*1000)};
-    later(melody,1800)}}
-  // птицы
-  if(kind==="valley"||kind==="garden"||kind==="mill"||kind==="sunny"||kind==="rose"||kind==="lake"||kind==="lakestone"||kind==="bridge"||kind==="bridgewillow"||kind==="fountain"){const bird=()=>{const t=actx.currentTime+.05,o=actx.createOscillator(),g=actx.createGain(),f0=2200+Math.random()*1800,k=2+Math.floor(Math.random()*4);
-    o.type="sine";g.gain.setValueAtTime(0,t);for(let j=0;j<k;j++){const tt=t+j*(.09+Math.random()*.06);o.frequency.setValueAtTime(f0,tt);o.frequency.exponentialRampToValueAtTime(f0*(1.3+Math.random()*.4),tt+.06);g.gain.linearRampToValueAtTime(.022,tt+.01);g.gain.linearRampToValueAtTime(0,tt+.07)}
-    const pan=actx.createStereoPanner?actx.createStereoPanner():null;if(pan){pan.pan.value=Math.random()*1.6-.8;o.connect(g).connect(pan).connect(out)}else o.connect(g).connect(out);o.start(t);o.stop(t+k*.16+.1);
-    later(bird,(kind==="garden"?2600:1800)+Math.random()*4200)};later(bird,1200)}
-
-
-
-
-
-  // озеро: тихий плеск у берега
-  if(kind&&(kind.startsWith("lake")||kind.startsWith("bridge"))){const wb=white(2),lap=()=>{const t=actx.currentTime,n=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();n.buffer=wb;f.type="bandpass";f.frequency.value=600+Math.random()*500;f.Q.value=1.2;
-      const d=.6+Math.random()*.6;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==="lakecalm"?.025:.04,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d);n.connect(f).connect(g).connect(out);n.start(t);n.stop(t+d+.05);
-      later(lap,(kind==="lakecalm"?2500:1500)+Math.random()*2500)};later(lap,700);
-    if(kind!=="lakecalm"){const n=brown(4,2.5),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=450;g.gain.value=.08;n.connect(lp).connect(g).connect(out);n.start()}}
-  // ночь в башне: тихий ветер за окном
-  if(kind==="night"){const n=brown(4,2.5),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=300;g.gain.value=.03;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.05;lg.gain.value=.06;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
-
-  // фонтан: мягкий ровный шум падающей воды + редкие нежные капли
-  if(kind==="fountain"||kind==="istochniki"||kind==="c_mera"||kind==="c_venok"||kind==="c_par"){const n=brown(5,3),lp=actx.createBiquadFilter(),hp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=900;hp.type="highpass";hp.frequency.value=120;g.gain.value=.025;n.connect(hp).connect(lp).connect(g).connect(out);n.start();
-    const drop=()=>{const t=actx.currentTime,o=actx.createOscillator(),gg=actx.createGain(),f=900+Math.random()*700;o.type="sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.6,t+.08);gg.gain.setValueAtTime(.0001,t);gg.gain.linearRampToValueAtTime(.012,t+.01);gg.gain.exponentialRampToValueAtTime(.0005,t+.18);o.connect(gg).connect(out);o.start(t);o.stop(t+.2);later(drop,1800+Math.random()*3500)};later(drop,1500)}
-  // сад: тихое журчание воды в пруду
-  if(kind==="rose"){const n=actx.createBufferSource();n.buffer=white(3);n.loop=true;const bp=actx.createBiquadFilter(),g=actx.createGain();bp.type="bandpass";bp.frequency.value=2400;bp.Q.value=.9;const fv=kind.startsWith("fountain")?2.2:1;g.gain.value=.012*fv;n.connect(bp).connect(g).connect(out);n.start();nodes.push(n);
-    bp.Q.value=.5;bp.frequency.value=1400;const lp2=actx.createBiquadFilter();lp2.type="lowpass";lp2.frequency.value=2500;bp.disconnect();bp.connect(lp2).connect(g);g.gain.value=.007*fv;const fl=()=>{bp.frequency.setTargetAtTime(1200+Math.random()*500,actx.currentTime,1.2);later(fl,1500)};fl()}
-  // скрип крыльев мельницы и деревянных балок
-  if(kind==="mill"||kind==="millin"){const creak=()=>{const t=actx.currentTime,o=actx.createOscillator(),f=actx.createBiquadFilter(),g=actx.createGain();o.type="sawtooth";const f0=kind==="mill"?95:120;o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f0*1.45,t+.35);o.frequency.linearRampToValueAtTime(f0*1.1,t+.6);
-      f.type="bandpass";f.frequency.value=900;f.Q.value=3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==="mill"?.012:.008,t+.08);g.gain.linearRampToValueAtTime(0,t+.62);o.connect(f).connect(g).connect(out);o.start(t);o.stop(t+.7);
-      later(creak,kind==="mill"?3000+Math.random()*1500:5000+Math.random()*6000)};later(creak,1400)}
-  // внутри: гул жерновов и шорох сыплющегося зерна
-  if(kind==="millin"){const n=brown(4,4),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=140;g.gain.value=.07;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.2;lg.gain.value=.015;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo);
-    const gb=actx.createBufferSource();gb.buffer=white(2);gb.loop=true;const bp=actx.createBiquadFilter(),gg=actx.createGain();bp.type="bandpass";bp.frequency.value=4200;bp.Q.value=.7;gg.gain.value=.004;gb.connect(bp).connect(gg).connect(out);gb.start();nodes.push(gb);
-    }
-  // парк: тихий ветерок и редкое чириканье воробьёв; в кабинке колеса — ветер повыше
-  if(kind==="ulitsa"||kind==="c_florist"||kind==="c_hudozhnitsa"||kind==="rynok"||kind==="c_lavka"||kind==="park"||kind==="c_karusel"||kind==="c_koleso"){const hi=kind==="c_koleso",n=brown(5,3),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=hi?700:450;g.gain.value=hi?.035:.02;
-    const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.06;lg.gain.value=hi?.02:.012;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo);
-    if(!hi){const chirp=()=>{const t=actx.currentTime+.05,k=2+Math.floor(Math.random()*3);for(let j=0;j<k;j++){const o=actx.createOscillator(),gg=actx.createGain(),tt=t+j*.13,f=2600+Math.random()*700;o.type="sine";o.frequency.setValueAtTime(f,tt);o.frequency.exponentialRampToValueAtTime(f*1.25,tt+.05);gg.gain.setValueAtTime(0,tt);gg.gain.linearRampToValueAtTime(.006,tt+.01);gg.gain.linearRampToValueAtTime(0,tt+.06);o.connect(gg).connect(out);o.start(tt);o.stop(tt+.08)}later(chirp,7000+Math.random()*9000)};later(chirp,3000)}}
-  // шляпная лавка: редкий нежный колокольчик над дверью
-  if(kind==="c_shlyapy"){const ding=()=>{const t=actx.currentTime+.05;[0,.16,.3].forEach((d,k)=>{const o=actx.createOscillator(),gg=actx.createGain();o.type="sine";o.frequency.value=[1568,1975,1760][k];gg.gain.setValueAtTime(.0001,t+d);gg.gain.linearRampToValueAtTime(.005,t+d+.01);gg.gain.exponentialRampToValueAtTime(.0001,t+d+1.4);o.connect(gg).connect(out);o.start(t+d);o.stop(t+d+1.5)});later(ding,22000+Math.random()*18000)};later(ding,6000)}
-  // замок: в библиотеке и у сундука — тихий волшебный перезвон кристаллов
-  if(kind==="biblioteka"||kind==="sunduk"){const tw=()=>{const t=actx.currentTime+.05,n=3+Math.floor(Math.random()*4),base=[1568,1760,1976,2349,2637,3136];for(let k=0;k<n;k++){const o=actx.createOscillator(),gg=actx.createGain(),tt=t+k*(.07+Math.random()*.06);o.type="sine";o.frequency.value=base[Math.floor(Math.random()*base.length)]*(Math.random()<.3?2:1);gg.gain.setValueAtTime(.0001,tt);gg.gain.linearRampToValueAtTime(kind==="sunduk"?.006:.004,tt+.01);gg.gain.exponentialRampToValueAtTime(.0001,tt+1.6);o.connect(gg).connect(out);o.start(tt);o.stop(tt+1.7)}later(tw,(kind==="sunduk"?3500:6000)+Math.random()*5000)};later(tw,1500)}
-  // дом музыканта: колокольчики на балконе тихо звенят от ветерка
-  if(kind==="c_muzykant"||kind==="ulitsa"){const bells=()=>{const t=actx.currentTime+.05,n=2+Math.floor(Math.random()*3),base=[784,880,988,1175,1319];for(let k=0;k<n;k++){const tt=t+k*(.18+Math.random()*.2),f=base[Math.floor(Math.random()*base.length)];[1,2.4].forEach((m,q)=>{const o=actx.createOscillator(),gg=actx.createGain();o.type="sine";o.frequency.value=f*m;gg.gain.setValueAtTime(.0001,tt);gg.gain.linearRampToValueAtTime((kind==="ulitsa"?.003:.005)/(q+1),tt+.01);gg.gain.exponentialRampToValueAtTime(.0001,tt+1.8);o.connect(gg).connect(out);o.start(tt);o.stop(tt+1.9)})}later(bells,(kind==="ulitsa"?14000:7000)+Math.random()*7000)};later(bells,2500)}
-  // гавань и корабль: волны, плеск у борта, скрип дерева, далёкий корабельный колокол
-  if(kind==="gavan"||kind==="paluba"||kind==="c_shturval"||kind==="c_kayuta"){const inC=kind==="c_kayuta",n=brown(6,3),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=inC?240:480;g.gain.value=inC?.035:.04;
-    const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.07;lg.gain.value=inC?.02:.028;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo);
-    if(!inC){const wb=white(2),lap=()=>{const t=actx.currentTime,s2=actx.createBufferSource(),f=actx.createBiquadFilter(),gg=actx.createGain();s2.buffer=wb;f.type="bandpass";f.frequency.value=500+Math.random()*400;f.Q.value=1.2;
-      const d=.7+Math.random()*.6;gg.gain.setValueAtTime(0,t);gg.gain.linearRampToValueAtTime(.022,t+d*.4);gg.gain.linearRampToValueAtTime(0,t+d);s2.connect(f).connect(gg).connect(out);s2.start(t);s2.stop(t+d+.05);later(lap,2600+Math.random()*3000)};later(lap,900)}
-    if(kind!=="gavan"){const creak=()=>{const t=actx.currentTime,o=actx.createOscillator(),f=actx.createBiquadFilter(),gg=actx.createGain(),f0=85+Math.random()*25;o.type="sawtooth";o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f0*1.35,t+.5);o.frequency.linearRampToValueAtTime(f0*1.1,t+.9);
-      f.type="bandpass";f.frequency.value=700;f.Q.value=3;gg.gain.setValueAtTime(0,t);gg.gain.linearRampToValueAtTime(.006,t+.15);gg.gain.linearRampToValueAtTime(0,t+.9);o.connect(f).connect(gg).connect(out);o.start(t);o.stop(t+1);later(creak,7000+Math.random()*8000)};later(creak,4000)}
-    if(kind==="gavan"||kind==="paluba"){const bell=()=>{const t=actx.currentTime+.05;[0,.9].forEach(d=>{[1,2.76,5.4].forEach((m,i)=>{const o=actx.createOscillator(),gg=actx.createGain();o.type="sine";o.frequency.value=587*m;gg.gain.setValueAtTime(.0001,t+d);gg.gain.linearRampToValueAtTime([.006,.0025,.001][i],t+d+.01);gg.gain.exponentialRampToValueAtTime(.0001,t+d+2.6-i*.6);o.connect(gg).connect(out);o.start(t+d);o.stop(t+d+2.7)})});later(bell,26000+Math.random()*20000)};later(bell,9000)}}
-  // грот снаружи: далёкий мягкий прибой; внутри — редкие тихие капли со свода
-  if(kind==="grot"){const n=brown(6,3),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=420;g.gain.value=.03;
-    const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.08;lg.gain.value=.02;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
-  if(kind==="grotin"||kind==="c_nisha"){const dly=actx.createDelay(1),fb=actx.createGain(),dg=actx.createGain();dly.delayTime.value=.27;fb.gain.value=.3;dg.gain.value=.45;dly.connect(fb).connect(dly);dly.connect(dg).connect(out);
-    const drop=()=>{const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(),f=700+Math.random()*400;o.type="sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.35,t+.08);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.008,t+.015);g.gain.exponentialRampToValueAtTime(.0004,t+.3);o.connect(g);g.connect(out);g.connect(dly);o.start(t);o.stop(t+.35);later(drop,6000+Math.random()*6000)};later(drop,3000)}
-  // площадь, дерево и воздушный шар: тихий ветерок
-  if(kind==="lug"||kind==="c_zmey"||kind==="c_kletka"||kind==="tropa"||kind==="c_gorn"||kind==="proshchenie"||kind==="c_derevo"||kind==="balloon"||kind==="balloonin"||kind==="c_flyuger"||kind==="c_karta"){const n=brown(5,3),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=kind==="c_derevo"?900:600;g.gain.value=kind==="c_derevo"?.04:.03;
-    const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.06;lg.gain.value=.018;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
-  // голуби: редкое мягкое воркование
-  if(kind==="proshchenie"){const coo=()=>{const t=actx.currentTime+.05;[[0,.32],[.42,.55]].forEach(([d,len])=>{const o=actx.createOscillator(),g=actx.createGain(),v=actx.createOscillator(),vg=actx.createGain(),f=380+Math.random()*40;o.type="sine";o.frequency.setValueAtTime(f,t+d);o.frequency.linearRampToValueAtTime(f*.86,t+d+len);v.frequency.value=7;vg.gain.value=9;v.connect(vg).connect(o.frequency);
-      g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.012,t+d+.08);g.gain.linearRampToValueAtTime(0,t+d+len);o.connect(g).connect(out);o.start(t+d);v.start(t+d);o.stop(t+d+len+.05);v.stop(t+d+len+.05)});later(coo,8000+Math.random()*9000)};later(coo,3500)}
-  // колодец: редкие глубокие капли в тёмной воде
-  if(kind==="c_kolodets"){const dly=actx.createDelay(1),fb=actx.createGain(),dg=actx.createGain();dly.delayTime.value=.33;fb.gain.value=.35;dg.gain.value=.5;dly.connect(fb).connect(dly);dly.connect(dg).connect(out);
-    const drop=()=>{const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(),f=320+Math.random()*180;o.type="sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+.1);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.014,t+.02);g.gain.exponentialRampToValueAtTime(.0005,t+.35);o.connect(g);g.connect(out);g.connect(dly);o.start(t);o.stop(t+.4);later(drop,4000+Math.random()*4000)};later(drop,2000)}
-  // таверна: далёкий тихий гул голосов, без резких звуков
-  if(kind==="rynok"||kind==="tavern"||kind==="tavernin"||kind==="c_bochka"){[[320,.9],[560,1.3]].forEach(([fq,q],j)=>{const n=brown(5,3),bp=actx.createBiquadFilter(),g=actx.createGain();bp.type="bandpass";bp.frequency.value=fq;bp.Q.value=q;
-      const base=kind==="tavernin"?.022:kind==="tavern"?.014:.012;g.gain.value=base;n.connect(bp).connect(g).connect(out);n.start();
-      const sway=()=>{g.gain.setTargetAtTime(base*(.55+Math.random()*.9),actx.currentTime,.9);later(sway,1400+Math.random()*1800)};later(sway,500+j*700)})}
-  // котёл: мягкое ленивое бульканье похлёбки
-  if(kind==="c_kotel"||kind==="tavernin"){const blub=()=>{const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(),f=140+Math.random()*90;o.type="sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.7,t+.12);
-      g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(kind==="c_kotel"?.02:.008,t+.04);g.gain.exponentialRampToValueAtTime(.0005,t+.22);o.connect(g).connect(out);o.start(t);o.stop(t+.25);
-      later(blub,(kind==="c_kotel"?900:2200)+Math.random()*2200)};later(blub,1200)}
-  // очаг: потрескивание огня, тиканье часов, тихая музыкальная шкатулка
-  if(kind==="hearth"||kind==="momhearth"||kind==="tavernin"||kind==="c_kotel"){const n=brown(3,2.2),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.value=220;g.gain.value=kind==="momhearth"?.09:.07;const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=.13;lg.gain.value=.03;lfo.connect(lg).connect(g.gain);n.connect(lp).connect(g).connect(out);n.start();lfo.start();nodes.push(lfo)}
-  }catch(_){}}
+function ambStart(kind){
+  if(!menMode()){womenStart(kind);return}
+  const key=String(kind||"").split("/");
+  const id=key[0]!=="tsar"?null:key[1]==="land"?LANDS.find(x=>x.id===key[2])?.country:key[1];
+  womenStart(id,true,kind);
+}
 function sndBtn(){const b=$("#ssnd");if(b){b.textContent=ambOn?"🔊 Звуки":"🔇 Звук выключен";b.setAttribute("aria-pressed",ambOn)}const g=$("#gsnd");if(g){g.textContent=ambOn?"🔊":"🔇";g.classList.toggle("off",!ambOn);g.setAttribute("aria-pressed",!ambOn);g.setAttribute("aria-label",ambOn?"Выключить звук":"Включить звук")}}
 function ambResume(){if(bookOpen)return;if(menMode()){const key=tsarCurrentKey();if(key)ambStart(key);return;}const inLand=!$("#vLand").classList.contains("hidden"),inScene=!$("#vScene").classList.contains("hidden"),inCountry=!$("#vCountry").classList.contains("hidden");const id=inLand?LANDS.find(x=>x.id===curLand)?.country:inScene?scC?.id:inCountry?curCountry:null;if(id)ambStart(id)}
 function setMute(off){ambOn=!off;try{localStorage.setItem("zm_mute",off?"1":"0")}catch(_){}
   try{if(actx&&actx._m){const t=actx.currentTime;actx._m.gain.cancelScheduledValues(t);actx._m.gain.setValueAtTime(actx._m.gain.value,t);actx._m.gain.linearRampToValueAtTime(off?0:1,t+.35)}}catch(_){}
   introVoice.muted=off;
-  if(off){ambStop();sndBtn()}else{audioUnlock();if(actx&&actx._m)actx._m.gain.value=1;if(!amb)ambResume();sndBtn()}}
+  if(off){ambStop();sndBtn()}else{audioUnlock();if(actx&&actx._m)actx._m.gain.value=1;ambResume();sndBtn()}}
 $("#ssnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
 $("#gsnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
 sndBtn();
 
-function setView(id){$("#mapReturn").textContent=menMode()?"← Назад в царство":"↶ Вернуться в королевство";$("#mapReturn").hidden=id==="vPlanet";if(id!=="vScene"&&id!=="vLand"&&(menMode()||id!=="vCountry"))ambStop();for(const v of ["vPlanet","vCountry","vScene","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
+function setView(id){$("#mapReturn").textContent=menMode()?"← Назад в царство":"↶ Вернуться в королевство";$("#mapReturn").hidden=id==="vPlanet";if(id!=="vScene"&&id!=="vLand"&&id!=="vCountry")ambStop();for(const v of ["vPlanet","vCountry","vScene","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
 function showCountry(id){
   const C=COUNTRIES.find(x=>x.id===id);if(!C)return;curCountry=id;curLand=null;
   if(C.scene){showScene(C,"main");return}
@@ -2335,7 +2097,7 @@ shelves.addEventListener("click",e=>{
     if(t.d||t.when)meta.append(document.createElement("br"),[t.d&&"Длительность: "+t.d,t.when&&"Когда слушать: "+t.when].filter(Boolean).join(" · "));
   }else meta.textContent=(t.d?"Длительность: "+t.d+" · ":"")+"Когда слушать: "+t.when;
   stopAudio();cur=t;
-  bookAmb=(amb||womenTrack)?ambKind:null;bookOpen=true;ambStop();
+  bookAmb=womenTrack?ambKind:null;bookOpen=true;ambStop();
   $("#buyzone").innerHTML=t.a?`<div class="player"><button class="play" id="pp" aria-label="Слушать отрывок"><svg viewBox="0 0 24 24" id="pi">${PLAY}</svg></button><div class="bar"><i id="pb"></i></div><span class="ptxt" id="pt">отрывок 3:00</span></div><button class="buy" id="buy">Купить эту сказку · 299 ₽</button><button class="alt" id="toSubs">${menMode()?"Подписка на царство":"или вся библиотека — от 500 ₽ в месяц"}</button>`:`<button class="soon" disabled>Слушать — скоро</button>`;
   if(t.a){aud.src=t.a;$("#pp").addEventListener("click",togglePlay);$("#toSubs").addEventListener("click",()=>{closeBook(true);if(menMode())openMenSection("subs");else $("#subs").scrollIntoView({behavior:"smooth"})});$("#buy").addEventListener("click",()=>inTG&&!menMode()?goSite("tale="+encodeURIComponent(t.t)):toast("Оплата пока недоступна"));if(inTG&&!menMode())$("#buy").textContent="Купить на сайте · 299 ₽"}
   open.style.setProperty("--bk",t.c);

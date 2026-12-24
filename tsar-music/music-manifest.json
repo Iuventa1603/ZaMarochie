@@ -1,0 +1,337 @@
+[
+  {
+    "name": "Башня доброго сна .mp3",
+    "id": "son",
+    "title": "Башня доброго сна",
+    "path": "tsar-music/son.mp3",
+    "size": 3878338,
+    "seconds": 162.552,
+    "sha256": "c23cb4543e3d38ac5916fbc8b6205fb297f81fdf8d01464e383f65e804ac425b",
+    "blob": "07f9183b615661d80d3c6f982581bfd66e6bb2e7",
+    "corners": [
+      "sleep-room",
+      "zasypaysk",
+      "nochnye-mysli",
+      "sladkie-sny"
+    ]
+  },
+  {
+    "name": "Приют чужестранца .mp3",
+    "id": "otdyh",
+    "title": "Приют чужестранца",
+    "path": "tsar-music/otdyh.mp3",
+    "size": 4306738,
+    "seconds": 182.4,
+    "sha256": "f9d19609ed2fb4249dea9361d465c2a3b1b05ed5344ac7479335560a28b42d30",
+    "blob": "c48ddfec7be3507daba54a99461dc4acc616c6ad",
+    "corners": [
+      "vydohovo",
+      "podzaryadsk",
+      "tihiy-vecher"
+    ]
+  },
+  {
+    "name": "Тихое озеро .mp3",
+    "id": "spokoystvie",
+    "title": "Тихое озеро",
+    "path": "tsar-music/spokoystvie.mp3",
+    "size": 4670482,
+    "seconds": 203.064,
+    "sha256": "06c4c4be48208d8da5a964b482ce8960bdcc05bb9b17423260d1af991f39d56d",
+    "blob": "2514deb7a0466100255ca8547646ce4bf5d2d0ca",
+    "corners": [
+      "otleglo",
+      "bez-paniki",
+      "hrabrov"
+    ]
+  },
+  {
+    "name": "Кузница, где остывает гнев .mp3",
+    "id": "bez-obid",
+    "title": "Кузница, где остывает гнев",
+    "path": "tsar-music/bez-obid.mp3",
+    "size": 4555522,
+    "seconds": 192.84,
+    "sha256": "ffcaa6d55ffc98c0f23a129dd4a606a2a6ef2ec4d020f46c1d42bc02485c10ad",
+    "blob": "096dd1a888492a04e3397a367b9874ecbd6b9bf9",
+    "corners": [
+      "ostyvaysk",
+      "otpustinsk",
+      "mirny"
+    ]
+  },
+  {
+    "name": "Площадь прощения себя .mp3",
+    "id": "proshchenie",
+    "title": "Площадь прощения себя",
+    "path": "tsar-music/proshchenie.mp3",
+    "size": 2581090,
+    "seconds": 107.16,
+    "sha256": "64d99a4efdb24df52defea832a3d70e1d775f6d22baac20f7d9972337a86c3a3",
+    "blob": "939c710d59251c31459b6f12057fb230baf57841",
+    "corners": [
+      "prostigorsk",
+      "bez-styda",
+      "staryy-kolodets"
+    ]
+  },
+  {
+    "name": "Холм, где возвращается радость .mp3",
+    "id": "svetlye-dni",
+    "title": "Холм, где возвращается радость",
+    "path": "tsar-music/svetlye-dni.mp3",
+    "size": 4945498,
+    "seconds": 212.592,
+    "sha256": "efdb22cb6b363326ddf9c3681b603fca2bf68cd1e2d847fb3afb70c6a38a413b",
+    "blob": "0e6e9cedd73fca606f220e7a9bb4914b1f6b981f",
+    "corners": [
+      "svetleevo",
+      "solnechny"
+    ]
+  },
+  {
+    "name": "Мастерская уверенности .mp3",
+    "id": "lyubov-k-sebe",
+    "title": "Мастерская уверенности",
+    "path": "tsar-music/lyubov-k-sebe.mp3",
+    "size": 4206562,
+    "seconds": 165.6,
+    "sha256": "035319a6df3b71e4a436a8f713eab2839813b1849262c5bc3225c28acc145b57",
+    "blob": "adff149367175a62205f9f425b2c530f90f5a927",
+    "corners": [
+      "neidealsk",
+      "smelovo",
+      "sama-sebe-tsenna"
+    ]
+  },
+  {
+    "name": "Царская застава .mp3",
+    "id": "granitsy",
+    "title": "Царская застава",
+    "path": "tsar-music/granitsy.mp3",
+    "size": 3954946,
+    "seconds": 162.024,
+    "sha256": "9ad3e4b5ea591316d3a9ccdbfbfb5a12c0d418ffc42e1408f663878a2cb67853",
+    "blob": "254cf007ca350eac6629abb7508f5e2c37c17f61",
+    "corners": [
+      "netushki",
+      "moyo-prostranstvo"
+    ]
+  },
+  {
+    "name": "Мост согласия .mp3",
+    "id": "dvoe",
+    "title": "Мост согласия",
+    "path": "tsar-music/dvoe.mp3",
+    "size": 4817986,
+    "seconds": 188.832,
+    "sha256": "5a5cd23b369c4f7de0e38b3af391a0f3618dc379d99e74e6a783f031aacd89fe",
+    "blob": "c85a0b924011a40fdfc6f3b125bb447ba5d0018b",
+    "corners": [
+      "zaodno",
+      "mirilovo",
+      "doverinsk"
+    ]
+  },
+  {
+    "name": "Сад знакомств.mp3",
+    "id": "vstrechi",
+    "title": "Сад знакомств",
+    "path": "tsar-music/vstrechi.mp3",
+    "size": 4287538,
+    "seconds": 178.56,
+    "sha256": "fd6ee2a5624335fbd73551c6c3d85bceeb3876efb8d252856f4001e4aef36412",
+    "blob": "36c81c49f127a2a5bd598fc9d2af8c8e53cf10fb",
+    "corners": [
+      "polovinkino",
+      "svidanie"
+    ]
+  },
+  {
+    "name": "Маяк надежды .mp3",
+    "id": "utesheniye",
+    "title": "Маяк Надежды",
+    "path": "tsar-music/utesheniye.mp3",
+    "size": 2074498,
+    "seconds": 94.824,
+    "sha256": "1e226422bc822781e162f433312456f24946bf9a75025bde64e6cbfb9c4dda3c",
+    "blob": "ed09fc5187f1b132cee6e5dc9aca60c0b7710a78",
+    "corners": [
+      "svetlaya-pamyat",
+      "otbolelo"
+    ]
+  },
+  {
+    "name": "Родовая палата .mp3",
+    "id": "rodnaya-storona",
+    "title": "Родовая палата",
+    "path": "tsar-music/rodnaya-storona.mp3",
+    "size": 4414066,
+    "seconds": 176.04,
+    "sha256": "d30ad095529c9aab3d67a59b57a0f1c3d3ccdf02954895ae333f9f41c107be5b",
+    "blob": "4036168c8921d9558ddbc791096b1be294d7a1c1",
+    "corners": [
+      "rodniki",
+      "poladinsk"
+    ]
+  },
+  {
+    "name": "Балаган скомороха .mp3",
+    "id": "detstvo",
+    "title": "Балаган скомороха",
+    "path": "tsar-music/detstvo.mp3",
+    "size": 1644034,
+    "seconds": 65.04,
+    "sha256": "9ee4c43df68a75c5acdc608a6dac1382bdcc5e1eb31338e404958ea0403b3894",
+    "blob": "03f10943a6b9b3f4706ce71026e962a779770714",
+    "corners": [
+      "dvor-detstva",
+      "detinets"
+    ]
+  },
+  {
+    "name": "Отцовский терем .mp3",
+    "id": "mamino",
+    "title": "Отцовский терем",
+    "path": "tsar-music/mamino.mp3",
+    "size": 4499314,
+    "seconds": 183.672,
+    "sha256": "ec7c998daad5314fc679b80d81504abdebece62718b412151433bf8e96b85a16",
+    "blob": "8f94c7ca15dd0ae7def8c995721d7f71dfda0848",
+    "corners": [
+      "rostok",
+      "ozhidansk",
+      "mayachny",
+      "pervotsvet"
+    ]
+  },
+  {
+    "name": "Выходная ярмарка .mp3",
+    "id": "roditeli",
+    "title": "Выходная ярмарка",
+    "path": "tsar-music/roditeli.mp3",
+    "size": 3009394,
+    "seconds": 120.0,
+    "sha256": "945d11de80a3c372595ff3fd670a0c0acb7e67581a521d2f6d6517664729c8fa",
+    "blob": "17f6fc8575d805f9fca665c6d98f37a37ac13b82",
+    "corners": [
+      "podrastaysk",
+      "terpenie"
+    ]
+  },
+  {
+    "name": "Трактир для своих .mp3",
+    "id": "druzya",
+    "title": "Трактир для своих",
+    "path": "tsar-music/druzya.mp3",
+    "size": 1890418,
+    "seconds": 74.832,
+    "sha256": "edfff04371d6c2f7b0cf5205e28a621495de2a50f81ad89cf87c3519da97c0c8",
+    "blob": "0f30de7185353e2a3fd9b8e12309948cbcebd47f",
+    "corners": [
+      "vstrechino",
+      "razgovorsk",
+      "poladyevo"
+    ]
+  },
+  {
+    "name": "Развилка судьбы .mp3",
+    "id": "perekrestok",
+    "title": "Развилка судьбы",
+    "path": "tsar-music/perekrestok.mp3",
+    "size": 3745546,
+    "seconds": 146.04,
+    "sha256": "b8f7e479e6b5b91b3fdde729031daf53186d81bd610589e647d60bfb86fd58d9",
+    "blob": "f50311e27d65751afe01e9177930fbd650944749",
+    "corners": [
+      "pereputye",
+      "novoselye",
+      "novolunie"
+    ]
+  },
+  {
+    "name": "Корабль первого шага .mp3",
+    "id": "nachinaniya",
+    "title": "Корабль первого шага",
+    "path": "tsar-music/nachinaniya.mp3",
+    "size": 3260290,
+    "seconds": 128.544,
+    "sha256": "2a50b8656e42d73fd51d1c7097d7b0c94d8e608e214e39f2f0ec58cb71607b17",
+    "blob": "9264b00f42e42939c8730d2a5c06fb47be07dd5d",
+    "corners": [
+      "prizvanyevo",
+      "bodryy-rodnik"
+    ]
+  },
+  {
+    "name": "Торговые ряды .mp3",
+    "id": "izobilie",
+    "title": "Торговые ряды",
+    "path": "tsar-music/izobilie.mp3",
+    "size": 1507666,
+    "seconds": 60.0,
+    "sha256": "d8fdffef46f5b9b1546c514d6873f3e7d0633723b10a92fa7d5e28908a678e52",
+    "blob": "65ff281bc452eb60f7016550c6acd4c23dbdb488",
+    "corners": [
+      "izobilsk",
+      "dostatok"
+    ]
+  },
+  {
+    "name": "Тропа свободы от привычек .mp3",
+    "id": "volny-kray",
+    "title": "Тропа свободы от привычек",
+    "path": "tsar-music/volny-kray.mp3",
+    "size": 3221242,
+    "seconds": 131.52,
+    "sha256": "207305895e266ec161f9a398e980bf12620794b4c2f4965ccb0741bf4996eb7f",
+    "blob": "ecca59491ffec6e7e0221d28e2c29b2d381967fd",
+    "corners": [
+      "brosaysk",
+      "oflaynovo",
+      "hvatilovo"
+    ]
+  },
+  {
+    "name": "Ремесленная слобода .mp3",
+    "id": "radost",
+    "title": "Ремесленная слобода",
+    "path": "tsar-music/radost.mp3",
+    "size": 3280690,
+    "seconds": 128.424,
+    "sha256": "098be04631a36b87a97a407be0b82825cad26fbc82623c481fbf454a779a1650",
+    "blob": "1c0b1cd14f6851c353c4847157c8d0739e08d1f7",
+    "corners": [
+      "mechtagrad",
+      "vdohnovensk",
+      "blagodarsk"
+    ]
+  },
+  {
+    "name": "Банька у царя .mp3",
+    "id": "telo",
+    "title": "Банька «У царя»",
+    "path": "tsar-music/telo.mp3",
+    "size": 3052978,
+    "seconds": 118.752,
+    "sha256": "94bb91b762f28dcef7ed5241ae32a485f71956188b19e0393732baa079ec1437",
+    "blob": "f3a065712c537f64f4943306c2b1261d8e6c4ead",
+    "corners": [
+      "bath-rest",
+      "vmerovo",
+      "zerkalsk",
+      "tselebsk"
+    ]
+  },
+  {
+    "name": "Царские палаты .mp3",
+    "id": "palace",
+    "title": "Царские палаты",
+    "path": "tsar-music/palace.mp3",
+    "size": 4823266,
+    "seconds": 197.232,
+    "sha256": "29f8a06cc9b4488874c2134ce45e9163bdcf5843dc6b39dfe5fe1d237d767f07",
+    "blob": "e6da2b3017b1af2992ed544de6d9d82254872ea3",
+    "corners": []
+  }
+]
