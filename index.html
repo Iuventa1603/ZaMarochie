@@ -954,6 +954,7 @@ let gone=false, flightRequest=0;
 function play(kingdom){
   if(gone||intro.classList.contains("playing"))return;
   destination=kingdom;
+  if(kingdom==="women"&&ambOn)audioUnlock();
   if (window.parent !== window && allowedHosts.has(hostOrigin)) {
     window.parent.postMessage({type:"zamarochie:world", world:kingdom}, hostOrigin);
   }
@@ -1028,7 +1029,7 @@ function toShelf(fast){
     kwrap.scrollIntoView({block:"start",behavior:"instant"});
     Promise.all([kimg.decode(),$("#ksketch").decode()])
       .then(()=>{if(request===flightRequest)kintro()})
-      .catch(()=>{if(request===flightRequest)kintroSkip()});
+      .catch(()=>{if(request===flightRequest){kintroSkip();if(!menMode())startWomenMapSound()}});
     return;
   }
   sparkle();
@@ -1040,6 +1041,7 @@ function toShelf(fast){
   tids.push(setTimeout(()=>lib.classList.remove("enter"),3200));
 }
 function again(){
+  stopWomenMapSound();delete kwrap.dataset.mapSound;delete kwrap.dataset.mapSoundSignal;
   flightRequest++;
   destination="women";
   $("#skip").hidden=true;
@@ -1239,9 +1241,11 @@ function klayout(){klayRAF=0;if(!kwrap.classList.contains("near")){klayS=0;retur
 function klayLater(){if(Math.abs(ks-klayS)>.0001&&!klayRAF)klayRAF=requestAnimationFrame(()=>setTimeout(klayout,60))}
 /* звук свитка: щелчок печати, шелест бумаги, мягкий стук рулонов и тихий перезвон (синтез, без файлов) */
 let actx=null;
-function audioUnlock(){try{if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A){actx=new A();actx._m=actx.createGain();actx._m.gain.value=ambOn?1:0;actx._m.connect(actx.destination)}}if(actx&&actx.state==="suspended")actx.resume()}catch(_){}}
+function audioUnlock(){try{if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A){actx=new A();actx._m=actx.createGain();actx._m.gain.value=ambOn?1:0;actx._m.connect(actx.destination)}}if(actx&&actx.state!=="running"&&actx.state!=="closed")actx.resume().catch(()=>{})}catch(_){}}
 addEventListener("pointerdown",audioUnlock,{passive:true});addEventListener("keydown",audioUnlock);
-function ksound(){if(!actx)return;try{actx.resume();const t0=actx.currentTime+.05,sr=actx.sampleRate,out=actx.createGain();out.gain.value=.55;out.connect(actx._m||actx.destination);
+function ksound(monitor=false){if(!actx)return null;try{if(!monitor)actx.resume().catch(()=>{});const t0=actx.currentTime+.05,sr=actx.sampleRate,out=actx.createGain();out.gain.value=.55;
+  const analyser=monitor?actx.createAnalyser():null;
+  if(analyser){analyser.fftSize=512;out.connect(analyser);analyser.connect(actx._m||actx.destination)}else out.connect(actx._m||actx.destination);
   const noise=len=>{const b=actx.createBuffer(1,Math.ceil(sr*len),sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=actx.createBufferSource();n.buffer=b;return n};
   const bell=(fq,t,v=.09,len=1.6)=>{const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=fq;g.gain.setValueAtTime(.0001,t0+t);g.gain.linearRampToValueAtTime(v,t0+t+.02);g.gain.exponentialRampToValueAtTime(.0005,t0+t+len);o.connect(g).connect(out);o.start(t0+t);o.stop(t0+t+len+.1)};
   // печать наливается светом: восходящий перезвон
@@ -1260,7 +1264,50 @@ function ksound(){if(!actx)return;try{actx.resume();const t0=actx.currentTime+.0
   // акварель: мягкий «влажный» шорох кисти и звёздный перелив
   {const n=noise(3.6),lp=actx.createBiquadFilter(),g=actx.createGain();lp.type="lowpass";lp.frequency.setValueAtTime(500,t0+5.5);lp.frequency.linearRampToValueAtTime(1300,t0+7);lp.frequency.linearRampToValueAtTime(400,t0+9.2);g.gain.setValueAtTime(.0001,t0+5.5);g.gain.linearRampToValueAtTime(.22,t0+6.6);g.gain.linearRampToValueAtTime(.0001,t0+9.3);n.connect(lp).connect(g).connect(out);n.start(t0+5.5)}
   [523,659,784,1047,1319,1568,2093].forEach((f,i)=>bell(f,5.7+i*.5,.04,2.2));
-}catch(_){}}
+  return {out,analyser,t0};
+}catch(error){console.warn("Звук раскрытия карты:",error.message);return null}}
+/* Женский свиток: собственный прежний звуковой эффект, без наложения
+   на авторскую озвучку видеопролёта; подтверждаем реальный аудиосигнал. */
+let womenMapSound=null,womenMapSoundRequest=-1;
+function stopWomenMapSound(){
+  const run=womenMapSound;womenMapSound=null;
+  if(!run)return;
+  cancelAnimationFrame(run.raf);clearTimeout(run.timeout);
+  try{run.out?.disconnect();run.analyser?.disconnect()}catch(_){}
+  if(kwrap.dataset.mapSound==="pending"||kwrap.dataset.mapSound==="playing")kwrap.dataset.mapSound="stopped";
+}
+function startWomenMapSound(){
+  if(destination!=="women"||!gone||!flightRequest||!vid.paused||!introVoice.paused||
+     lib.classList.contains("hidden")||$("#vPlanet").classList.contains("hidden")||
+     womenMapSoundRequest===flightRequest)return;
+  womenMapSoundRequest=flightRequest;
+  if(!ambOn){kwrap.dataset.mapSound="muted";return}
+  stopWomenMapSound();
+  const run={request:flightRequest,raf:0,timeout:0};womenMapSound=run;
+  kwrap.dataset.mapSound="pending";delete kwrap.dataset.mapSoundSignal;
+  const valid=()=>womenMapSound===run&&run.request===flightRequest&&destination==="women"&&ambOn&&!lib.classList.contains("hidden")&&!$("#vPlanet").classList.contains("hidden");
+  audioUnlock();
+  if(!actx){kwrap.dataset.mapSound="unavailable";womenMapSound=null;return}
+  run.timeout=setTimeout(()=>{if(womenMapSound===run&&kwrap.dataset.mapSound==="pending"){stopWomenMapSound();kwrap.dataset.mapSound="blocked"}},2500);
+  const begin=()=>{
+    if(!valid()||actx.state!=="running")return;
+    const sound=ksound(true);
+    if(!sound){stopWomenMapSound();kwrap.dataset.mapSound="error";return}
+    Object.assign(run,sound);clearTimeout(run.timeout);
+    const data=new Float32Array(run.analyser.fftSize);
+    const sample=()=>{
+      if(!valid()){stopWomenMapSound();return}
+      run.analyser.getFloatTimeDomainData(data);
+      if(data.some(value=>Math.abs(value)>.0001)&&actx._m.gain.value>0){
+        kwrap.dataset.mapSound="playing";kwrap.dataset.mapSoundSignal="confirmed";
+      }
+      if(actx.currentTime<run.t0+11.1)run.raf=requestAnimationFrame(sample);
+      else{const heard=kwrap.dataset.mapSoundSignal==="confirmed";stopWomenMapSound();kwrap.dataset.mapSound=heard?"finished":"silent"}
+    };
+    run.raf=requestAnimationFrame(sample);
+  };
+  if(actx.state==="running")begin();else actx.resume().then(begin).catch(()=>{if(valid()){stopWomenMapSound();kwrap.dataset.mapSound="blocked"}});
+}
 /* свиток: играем один раз, когда карта впервые видна на экране */
 
 /* акварель: холст с рисунком поверх цветной карты; цвет проступает мягкими пятнами снизу вверх */
@@ -1288,14 +1335,14 @@ function kwater(){const cv=$("#kwc"),sk=$("#ksketch");if(!cv||!sk.naturalWidth)r
 }
 let kplayed=false,kintroT=null,kwT=null;
 function kintro(){if(kplayed||lib.classList.contains("hidden"))return;const sk=$("#ksketch");if(!(sk.complete&&sk.naturalWidth&&kimg.complete&&kimg.naturalWidth))return;kplayed=true;
-  if(reduce){kintroSkip();return}
+  if(reduce){kintroSkip();if(!menMode())startWomenMapSound();return}
   const narrated=!introVoice.paused&&!introVoice.ended;
   const scrollRate=narrated&&V&&typeof kwrap.getAnimations==="function"?1.25:1;
   kwrap.classList.add("unroll");
   if(scrollRate>1)for(const animation of kwrap.getAnimations({subtree:true}))animation.playbackRate=scrollRate;
   kwT=setTimeout(kwater,5500/scrollRate);
   kintroT=setTimeout(kintroSkip,15800/scrollRate);
-  if(!narrated)ksound()}
+  if(!menMode())startWomenMapSound();else if(!narrated)ksound()}
 function kintroSkip(){kplayed=true;clearTimeout(kintroT);clearTimeout(kwT);cancelAnimationFrame(kwcRAF);{const cv=$("#kwc");if(cv){cv.style.display="none"}}kwrap.classList.remove("scroll","unroll")}
 function kcheck(){if(kplayed||lib.classList.contains("hidden")||$("#vPlanet").classList.contains("hidden"))return;const r=kwrap.getBoundingClientRect(),vh=innerHeight;const vis=Math.min(r.bottom,vh)-Math.max(r.top,0);if(r.height&&vis/Math.min(r.height,vh)>.45)setTimeout(kintro,200)}
 new IntersectionObserver(()=>kcheck(),{threshold:[0,.25,.45,.6,.8]}).observe(kwrap);
@@ -1964,12 +2011,12 @@ function setMute(off){ambOn=!off;try{localStorage.setItem("zm_mute",off?"1":"0")
   try{if(actx&&actx._m){const t=actx.currentTime;actx._m.gain.cancelScheduledValues(t);actx._m.gain.setValueAtTime(actx._m.gain.value,t);actx._m.gain.linearRampToValueAtTime(off?0:1,t+.35)}}catch(_){}
   introVoice.muted=off;
   vid.muted=destination!=="women"||off;
-  if(off){ambStop();sndBtn()}else{audioUnlock();if(actx&&actx._m)actx._m.gain.value=1;ambResume();sndBtn()}}
+  if(off){stopWomenMapSound();ambStop();sndBtn()}else{audioUnlock();if(actx&&actx._m)actx._m.gain.value=1;ambResume();sndBtn()}}
 $("#ssnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
 $("#gsnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
 sndBtn();
 
-function setView(id){$("#mapReturn").textContent=menMode()?"← Назад в царство":"↶ Вернуться в королевство";$("#mapReturn").hidden=id==="vPlanet";if(id!=="vScene"&&id!=="vLand"&&id!=="vCountry")ambStop();for(const v of ["vPlanet","vCountry","vScene","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
+function setView(id){if(id!=="vPlanet")stopWomenMapSound();$("#mapReturn").textContent=menMode()?"← Назад в царство":"↶ Вернуться в королевство";$("#mapReturn").hidden=id==="vPlanet";if(id!=="vScene"&&id!=="vLand"&&id!=="vCountry")ambStop();for(const v of ["vPlanet","vCountry","vScene","vLand"])$("#"+v).classList.toggle("hidden",v!==id);lib.scrollTo({top:0,behavior:"smooth"})}
 function showCountry(id){
   const C=COUNTRIES.find(x=>x.id===id);if(!C)return;curCountry=id;curLand=null;
   if(C.scene){showScene(C,"main");return}
@@ -2211,13 +2258,13 @@ function kOpenTale(i){const land=T[i]&&T[i].land;if(!land)return;try{toShelf(tru
      const v=$("#vLand");v&&v.scrollIntoView({block:"start"});
      if(i>=0)setTimeout(()=>{const b=document.querySelector(`#shelves .book[data-i="${i}"]`);if(b)b.click()},900)},700)});wait(0)}}
 
-}
 // Continue the selected entrance after the matching Tilda page loads.
 if(embeddedWorld){
   try{
     const key="zm-cross-world-entry",entry=JSON.parse(sessionStorage.getItem(key)||"null");
     if(entry){sessionStorage.removeItem(key);if(entry.world===embeddedWorld&&Date.now()-entry.at<60000)play(embeddedWorld);}
   }catch(_){}
+}
 }
 </script>
 </body>
