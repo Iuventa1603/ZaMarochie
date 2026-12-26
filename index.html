@@ -566,6 +566,7 @@ details ul{margin:6px 0 0;padding-left:20px;color:var(--fg2);font-size:15px;disp
         <h2 id="menMenuTitle">Путеводитель по ЗаМарочью</h2>
         <form method="dialog"><button class="menu-close" aria-label="Закрыть меню">×</button></form>
         <nav id="kingdomMenuLinks" aria-label="Разделы ЗаМарочья">
+          <a id="kingdomMenuQuick" href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/?quick=women" target="_top">Подобрать сказку</a>
           <button type="button" id="kingdomMenuMap">Карта королевства</button>
           <a data-menu-path="#skazki" href="https://zamarochie.ru/#skazki" target="_top">Послушать отрывки</a>
           <a data-menu-path="#biblioteka" href="https://zamarochie.ru/#biblioteka" target="_top">Библиотека и подписка</a>
@@ -990,6 +991,7 @@ function toShelf(fast){
   $("#menMenu").hidden=false;
   const landing=menMode()?"https://zamarochie.ru/tsarstvo":"https://zamarochie.ru/";
   $("#kingdomMenuMap").textContent=menMode()?"Карта царства":"Карта королевства";
+  $("#kingdomMenuQuick").href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/?quick="+(menMode()?"men":"women");
   $("#kingdomMenuAccount").href=menMode()?"https://zamarochie.ru/kabinet-tsarstva":"https://zamarochie.ru/my-stories";
   for(const link of $("#kingdomMenuLinks").querySelectorAll("[data-menu-path]")){
     link.href=landing+link.dataset.menuPath;
@@ -2183,6 +2185,9 @@ function kOpenTale(i){const land=T[i]&&T[i].land;if(!land)return;try{toShelf(tru
 {const QP=new URLSearchParams(location.search),qTale=QP.get("tale"),qLand=QP.get("land");
  if(QP.get("kingdom")==="men"){destination="men";if(!qTale&&!qLand&&(!embeddedWorld||QP.has("section")||QP.has("place"))){toShelf(true);const section=QP.get("section");if(Object.hasOwn(menSections,section))openMenSection(section);const qPlace=QP.get("place");if(qPlace){const waitP=n=>{if(!(LANDS&&LANDS.length)&&n<60)return setTimeout(()=>waitP(n+1),150);const C=COUNTRIES.find(x=>x.id===qPlace);if(C&&C.scene){showScene(C,"main");lib.scrollTop=0;const v=$("#vScene");v&&v.scrollIntoView({block:"start"})}};waitP(0);}}}
  if(qTale||qLand){const wait=n=>{if(!(LANDS&&LANDS.length)&&n<60)return setTimeout(()=>wait(n+1),150);go()};const go=(()=>{
+   // Resolve a direct sublocation in the requested world's catalog, not the default women's catalog.
+   if(destination==="men"&&qLand&&!menPlaces.some(place=>place.corners.some(corner=>corner.id===qLand)))return;
+   if(destination==="men"){try{toShelf(true)}catch(_){}}
    const i=qTale?T.findIndex(b=>b.t.toLowerCase()===qTale.toLowerCase()):-1,land=i>=0?T[i].land:qLand;
    if(!land||!LANDS.find(x=>x.id===land))return;
    try{toShelf(true)}catch(_){}

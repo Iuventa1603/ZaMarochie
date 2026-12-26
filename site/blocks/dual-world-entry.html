@@ -1,0 +1,60 @@
+<!-- ЗаМарочье · общий вход + быстрый подбор v1 · сохранить до/после существующих блоков.
+     Оригинальные блоки и якоря не удаляются. Отменить: удалить этот фрагмент. -->
+<style>
+#zm-dual-entrance{background:radial-gradient(ellipse at 50% 0%,#314f51,#1b3337 55%,#142829);color:#fff0d0;min-height:min(100svh,760px);padding:22px clamp(14px,4vw,58px) 26px;box-sizing:border-box;font-family:ZBonche,Georgia,serif}
+#zm-dual-entrance *{box-sizing:border-box}#zm-dual-entrance .zdu-top{display:flex;align-items:center;justify-content:center;text-align:center;position:relative;min-height:85px}
+#zm-dual-entrance .zdu-logo{position:absolute;left:0;top:0;width:clamp(64px,9vw,110px);height:auto}#zm-dual-entrance .zdu-top p{font-family:ZKalissa,Georgia,serif;font-size:clamp(19px,3.2vw,37px);font-weight:400;color:#f6deaf;margin:0}
+#zm-dual-entrance .zdu-title{font-family:ZKalissa,Georgia,serif;font-size:clamp(48px,7.5vw,91px);color:#fff0cc;font-weight:400;line-height:1.08;text-align:center;margin:4px 0 0;text-shadow:0 4px 24px #0005}
+#zm-dual-entrance .zdu-lead{text-align:center;color:#e8ddc3;font-size:clamp(16px,2.4vw,21px);margin:9px 0 20px}
+#zm-dual-entrance .zdu-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,25px);max-width:1120px;margin:0 auto}
+#zm-dual-entrance .zdu-world{border:1px solid #c7af78b0;min-height:clamp(310px,42vh,410px);border-radius:26px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:22px 18px 18px;overflow:hidden;box-shadow:0 13px 28px #0002}
+#zm-dual-entrance .zdu-women{background:linear-gradient(180deg,#163b3d10 3%,#17403d18 25%,#1b4142d9 76%,#183a3df7),url('https://zamarochie-kingdom-web.website.yandexcloud.net/map/kingdom-wide-1600.webp') center/cover,#315b55}
+#zm-dual-entrance .zdu-men{background:linear-gradient(180deg,#573c2310 3%,#573c231b 25%,#46301fd9 76%,#46301ff7),url('https://zamarochie-kingdom-web.website.yandexcloud.net/map/tsarstvo-wide.jpg') center/cover,#735334}
+#zm-dual-entrance h2{font-family:ZBonche,Georgia,serif;font-size:clamp(26px,4.2vw,48px);color:#fff0d0;line-height:1.05;font-weight:400;margin:0;text-shadow:0 2px 14px #000}
+#zm-dual-entrance .zdu-world p{font-family:Arial,sans-serif;font-size:clamp(14px,1.8vw,18px);color:#fff1d7;font-weight:500;margin:7px 0 15px;text-shadow:0 1px 8px #000}
+#zm-dual-entrance .zdu-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%;max-width:465px}
+#zm-dual-entrance a{font-family:Arial,sans-serif;font-size:15px;line-height:1.3;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:11px 19px;border:1px solid #f6deb1a6;border-radius:50px;transition:filter .15s;box-sizing:border-box}
+#zm-dual-entrance a:hover{filter:brightness(1.12)}#zm-dual-entrance a:focus-visible,#zm-quick-entry:focus-visible{outline:3px solid #ffe2a5;outline-offset:3px}
+#zm-dual-entrance .zdu-gold{background:linear-gradient(145deg,#fff0c8,#e3c17f);color:#3b2d1e;font-weight:600;border-color:#f9e6b6}
+#zm-dual-entrance .zdu-outline{background:#1b292a45;color:#fff2d5}
+#zm-dual-entrance .zdu-account{color:#fff1d2;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;border:0;font-size:13px;padding:8px 9px;min-height:44px}
+#zm-dual-entrance .zdu-bottom{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;text-align:center;margin:17px 0 0}
+#zm-dual-entrance .zdu-bottom a{color:#f8e2b7;font-size:13px;padding:7px 15px;min-height:40px}
+#zm-quick-entry{font-family:Arial,sans-serif!important;font-weight:600;min-height:46px;display:inline-flex!important;align-items:center;text-decoration:none;justify-content:center}
+@media(max-width:700px){#zm-dual-entrance{padding:13px 9px 19px;min-height:0}#zm-dual-entrance .zdu-top{min-height:56px}#zm-dual-entrance .zdu-logo{width:52px}#zm-dual-entrance .zdu-top p{font-size:19px;margin:0 48px}#zm-dual-entrance .zdu-title{font-size:61px}#zm-dual-entrance .zdu-lead{font-family:Arial,sans-serif;font-size:14px;margin:3px 0 13px}#zm-dual-entrance .zdu-world{min-height:315px;padding:13px 8px 9px;border-radius:17px}#zm-dual-entrance h2{font-size:clamp(21px,5.6vw,35px)}#zm-dual-entrance .zdu-world p{font-size:13px;margin:5px 0 11px}#zm-dual-entrance a{font-size:12px;min-height:44px;padding:9px 7px;flex:1 0 100%}#zm-dual-entrance .zdu-account{font-size:11px;min-height:40px}#zm-dual-entrance .zdu-bottom{gap:7px;margin-top:11px}#zm-dual-entrance .zdu-bottom a{flex:0 1 auto;font-size:12px;padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){#zm-dual-entrance a{transition:none}}
+</style>
+<script>
+(function(){
+  const base='https://zamarochie-kingdom-web.website.yandexcloud.net/site/?quick=';
+  const men=location.pathname.replace(/\/+$/,'')==='/tsarstvo';
+  const root=men?document.getElementById('rec6988715801'):document.getElementById('rec6569279201');
+  if(!root)return;
+  const old=root.querySelector('.zh');if(!old)return;
+  if(!men&&!document.getElementById('zm-dual-entrance')){
+    const next=document.createElement('section');next.id='zm-dual-entrance';next.setAttribute('aria-label','Выбери свой сказочный мир');
+    next.innerHTML='<div class="zdu-top"><img class="zdu-logo" alt="ЗаМарочье" src="https://zamarochie-kingdom-web.website.yandexcloud.net/zamarochie-logo-final-transparent.png?v=approved-alpha"><p>Авторские сказки — медитации</p></div><h1 class="zdu-title">ЗаМарочье</h1><p class="zdu-lead">Два волшебных мира. Выбери свой.</p><div class="zdu-grid"><article class="zdu-world zdu-women"><h2>Королевство</h2><p>Сказки для женщин</p><div class="zdu-actions"><a class="zdu-gold" href="'+base+'women">Подобрать сказку</a><a class="zdu-outline" href="#rec6562302801">Войти в Королевство</a></div><a class="zdu-account" href="https://zamarochie.ru/my-stories">Личный кабинет</a></article><article class="zdu-world zdu-men"><h2>Царство</h2><p>Сказки для мужчин</p><div class="zdu-actions"><a class="zdu-gold" href="'+base+'men">Подобрать сказку</a><a class="zdu-outline" href="https://zamarochie.ru/tsarstvo#rec6988715901">Войти в Царство</a></div><a class="zdu-account" href="https://zamarochie.ru/kabinet-tsarstva">Личный кабинет</a></article></div><div class="zdu-bottom"><a href="#kak">Как это работает</a><a href="#skazki">Готовые отрывки Королевства</a><a href="https://zamarochie.ru/tsarstvo#skazki">Каталог Царства</a></div>';
+    old.before(next);
+    // Reuse the existing, wired menu; preserve its dialog and original handlers.
+    ['zm-guide-open','zm-guide'].forEach(id=>{const node=document.getElementById(id);if(node&&old.contains(node))next.append(node)});
+    old.style.display='none';
+  }
+  if(men&&!document.getElementById('zm-quick-entry')){
+    const buttons=old.querySelector('.bt');
+    if(buttons){const link=document.createElement('a');link.id='zm-quick-entry';link.className='g';link.href=base+'men';link.textContent='Подобрать сказку';const travel=Array.from(buttons.querySelectorAll('a')).find(a=>a.getAttribute('href')?.includes('rec6988715901'));if(travel){travel.classList.remove('g');travel.classList.add('o')}buttons.prepend(link)}
+  }
+  const installMenu=()=>{
+    const nav=document.querySelector('#zm-guide nav');if(!nav)return false;
+    if(!nav.querySelector('[data-zm-quick]')){
+      const link=document.createElement('a');link.dataset.zmQuick='1';link.href=base+(men?'men':'women');link.textContent=men?'Подобрать сказку в Царстве':'Подобрать сказку в Королевстве';nav.prepend(link); 
+      if(!men){const cross=document.createElement('a');cross.dataset.zmQuickCross='1';cross.href=base+'men';cross.textContent='Подобрать сказку в Царстве';link.after(cross)}
+    }
+    if(!men){
+      const sync=()=>{const m=document.getElementById('zm-kingdom');const cross=nav.querySelector('[data-zm-quick-cross]');if(cross)cross.hidden=!!m?.open;const title=document.getElementById('zm-guide-title');if(title)title.textContent=m?.open?'Путеводитель по Королевству':'Путеводитель по ЗаМарочью';};
+      const m=document.getElementById('zm-kingdom');if(m)new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['open']});sync();
+    }
+    return true
+  };
+  if(!installMenu())document.addEventListener('DOMContentLoaded',installMenu,{once:true});
+})();
+</script>
