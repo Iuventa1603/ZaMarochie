@@ -961,11 +961,26 @@ function play(kingdom){
   stage.classList.remove("flight-ready");
   intro.classList.add("playing");stage.classList.add("playing");
   $("#skip").hidden=false;
-  vid.src=`flight-${kingdom}-${V?"portrait":"wide"}-v2.mp4?v=flight-cut`;
+  // Women's new flights contain their own synchronized, authored soundtrack.
+  // Male videos and the existing separate soundtrack stay unchanged.
+  const embeddedAudio=kingdom==="women";
+  vid.src=`flight-${kingdom}-${V?"portrait":"wide"}-v2.mp4?v=${embeddedAudio?"women-flight-20261226":"flight-cut"}`;
+  introVoice.pause();
   introVoice.currentTime=0;
   introVoice.muted=!ambOn;
-  introVoice.play().catch(()=>{});
-  vid.play().catch(()=>{if(request===flightRequest)toShelf(true)});
+  vid.muted=!embeddedAudio||!ambOn;
+  if(!embeddedAudio)introVoice.play().catch(()=>{});
+  vid.play().catch(error=>{
+    if(request!==flightRequest||gone)return;
+    // Cross-world navigation can be initiated after a browser navigation
+    // without a fresh gesture; fall back to muted playback, never overlap audio.
+    if(embeddedAudio&&error?.name==="NotAllowedError"&&!vid.muted){
+      vid.muted=true;ambOn=false;sndBtn();
+      vid.play().catch(()=>{if(request===flightRequest&&!gone)toShelf(true)});
+      return;
+    }
+    toShelf(true);
+  });
 }
 const shine=$("#shine");
 function sparkle(){
@@ -977,7 +992,7 @@ function toShelf(fast){
   if(gone)return;gone=true;
   $("#skip").hidden=true;
   const q=fast===true;
-  if(q){introVoice.pause();vid.pause()}
+  if(q||destination==="women"){introVoice.pause();vid.pause()}
   lib.classList.toggle("men-kingdom",destination==="men");
   useKingdomCatalog();
   $("#kingdomTitle").textContent=menMode()?"Царство ":"Королевство ";
@@ -1036,7 +1051,7 @@ function again(){
   shine.classList.remove("on");shine.innerHTML="";lib.classList.remove("enter");
   intro.classList.remove("hidden","playing","leaving");stage.classList.remove("playing","flight-ready");
   lib.classList.add("hidden");lib.setAttribute("aria-hidden","true");
-  vid.pause();vid.removeAttribute("src");vid.load();fit();
+  vid.pause();vid.muted=true;vid.removeAttribute("src");vid.load();fit();
 }
 // Tilda pages keep independent menus. Both doors remain visible; cross-world
 // navigation loads the matching host page, not another map behind this menu.
@@ -1948,6 +1963,7 @@ function ambResume(){if(bookOpen)return;if(menMode()){const key=tsarCurrentKey()
 function setMute(off){ambOn=!off;try{localStorage.setItem("zm_mute",off?"1":"0")}catch(_){}
   try{if(actx&&actx._m){const t=actx.currentTime;actx._m.gain.cancelScheduledValues(t);actx._m.gain.setValueAtTime(actx._m.gain.value,t);actx._m.gain.linearRampToValueAtTime(off?0:1,t+.35)}}catch(_){}
   introVoice.muted=off;
+  vid.muted=destination!=="women"||off;
   if(off){ambStop();sndBtn()}else{audioUnlock();if(actx&&actx._m)actx._m.gain.value=1;ambResume();sndBtn()}}
 $("#ssnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
 $("#gsnd").addEventListener("click",e=>{e.stopPropagation();setMute(ambOn)});
