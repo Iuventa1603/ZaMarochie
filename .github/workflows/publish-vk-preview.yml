@@ -1,0 +1,58 @@
+name: Publish VK Mini App preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'vk/mini-app/build.py'
+      - '.github/workflows/publish-vk-preview.yml'
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: zamarochie-vk-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Iuventa1603/ZaMarochie'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build preview from the current world
+        run: |
+          python3 vk/mini-app/build.py index.html vk/mini-app/index.html
+      - name: Publish exactly one preview HTML object
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, urllib.parse, urllib.request
+          from pathlib import Path
+          old = b'https://iuventa1603.github.io/ZaMarochie/'
+          web = b'https://zamarochie-kingdom-web.website.yandexcloud.net/'
+          data = Path('vk/mini-app/index.html').read_bytes().replace(old, web)
+          assert b'VKWebAppInit' in data and b'id="buy" disabled' in data
+          # Same short-lived federated identity already used by the main deployment.
+          audience = 'https://github.com/Iuventa1603'
+          oidc_url = os.environ['ACTIONS_ID_TOKEN_REQUEST_URL'] + '&' + urllib.parse.urlencode({'audience': audience})
+          req = urllib.request.Request(oidc_url, headers={'Authorization': 'Bearer ' + os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              jwt = json.load(r)['value']
+          print('::add-mask::'+jwt, flush=True)
+          params = {'grant_type':'urn:ietf:params:oauth:grant-type:token-exchange','requested_token_type':'urn:ietf:params:oauth:token-type:access_token','audience':'aje6066fpno5r0efef2r','subject_token':jwt,'subject_token_type':'urn:ietf:params:oauth:token-type:id_token'}
+          req = urllib.request.Request('https://auth.yandex.cloud/oauth/token', data=urllib.parse.urlencode(params).encode(), headers={'Content-Type':'application/x-www-form-urlencoded'})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              token = json.load(r)['access_token']
+          print('::add-mask::'+token, flush=True)
+          endpoint = 'https://storage.yandexcloud.net/zamarochie-kingdom-web/vk/mini-app/index.html'
+          req = urllib.request.Request(endpoint, data=data, method='PUT', headers={'Authorization':'Bearer '+token,'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'})
+          with urllib.request.urlopen(req, timeout=60) as r:
+              assert r.status in (200,201,204)
+          with urllib.request.urlopen(endpoint+'?verify='+hashlib.sha256(data).hexdigest(), timeout=30) as r:
+              published = r.read()
+          assert published == data, 'Published preview differs from build'
+          print('Verified VK preview SHA256:', hashlib.sha256(published).hexdigest())
+          print('Only vk/mini-app/index.html was published. No production world or audio objects modified.')
+          PY
