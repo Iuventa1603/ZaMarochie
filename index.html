@@ -893,7 +893,7 @@ function useKingdomCatalog(){
   LANDS=menPlaces.flatMap(place=>place.corners.map((corner,index)=>{
     const prior=womenLands.find(land=>land.id===corner.id);
     const asset=place.id==="otdyh"?"priyut":place.id==="dvoe"?"consent-bridge":place.id==="izobilie"?"trade-rows":place.id==="volny-kray"?"habit-trail":place.id==="roditeli"?"weekend-fair":place.id==="son"?"sleep-tower":place.id==="telo"?"royal-bath":place.id==="mamino"?"fathers-terem":place.id==="radost"?"sloboda":place.id==="bez-obid"?"forge":place.id==="proshchenie"?"forgiveness-square":place.id==="svetlye-dni"?"joy-hill":place.id==="lyubov-k-sebe"?"confidence-workshop":place.id==="granitsy"?"royal-gate":null;
-    const hero=place.id==="vstrechi"?{w:`scenes/dating-garden-${corner.id==="svidanie"?"open":"gazebo"}-w.jpg`,t:`scenes/dating-garden-${corner.id==="svidanie"?"open":"gazebo"}-t.jpg`}:place.id==="spokoystvie"?{w:`scenes/quiet-lake-${{otleglo:"mirror","bez-paniki":"pavilion-inside",hrabrov:"lilies"}[corner.id]}-w.jpg`,t:`scenes/quiet-lake-${{otleglo:"mirror","bez-paniki":"pavilion-inside",hrabrov:"lilies"}[corner.id]}-t.jpg`}:place.id==="utesheniye"?{w:"scenes/hope-lighthouse-"+(index===0?"book":"lamp")+"-w.jpg",t:"scenes/hope-lighthouse-"+(index===0?"book":"lamp")+"-t.jpg"}:place.id==="rodnaya-storona"?{w:`scenes/ancestral-chamber-0${index+4}-w.jpg`,t:`scenes/ancestral-chamber-0${index+4}-t.jpg`}:place.id==="druzya"?{w:`scenes/tavern-0${index+3}-w.jpg`,t:`scenes/tavern-0${index+3}-t.jpg`}:place.id==="perekrestok"?{w:`scenes/fate-crossroads-0${[2,4,5][index]}-w.jpg`,t:`scenes/fate-crossroads-0${[2,4,5][index]}-t.jpg`}:place.id==="nachinaniya"?{w:`scenes/first-step-ship-${index+3}-w.jpg`,t:`scenes/first-step-ship-${index+3}-t.jpg`}:place.id==="detstvo"?{w:`scenes/balagan-${index+2}-w.jpg`,t:`scenes/balagan-${index+2}-t.jpg`}:asset?{w:"scenes/"+asset+"-"+(index+2)+"-w.jpg",t:"scenes/"+asset+"-"+(index+2)+"-t.jpg"}:undefined;
+    const hero=place.id==="vstrechi"?{w:`scenes/dating-garden-${corner.id==="svidanie"?"open":"gazebo"}-w.jpg`,t:`scenes/dating-garden-${corner.id==="svidanie"?"open":"gazebo"}-t.jpg`}:place.id==="spokoystvie"?{w:`scenes/quiet-lake-${{otleglo:"mirror","bez-paniki":"pavilion-inside",hrabrov:"lilies"}[corner.id]}-w.jpg`,t:`scenes/quiet-lake-${{otleglo:"mirror","bez-paniki":"pavilion-inside",hrabrov:"lilies"}[corner.id]}-t.jpg`}:place.id==="utesheniye"?{w:"scenes/hope-lighthouse-"+(index===0?"book":"lamp")+"-w.jpg",t:"scenes/hope-lighthouse-"+(index===0?"book":"lamp")+"-t.jpg"}:place.id==="rodnaya-storona"?{w:`scenes/ancestral-chamber-0${index+4}-w.jpg`,t:`scenes/ancestral-chamber-0${index+4}-t.jpg`}:place.id==="druzya"?{w:`scenes/tavern-0${index+3}-w.jpg`,t:`scenes/tavern-0${index+3}-t.jpg`}:place.id==="perekrestok"?{w:`scenes/fate-crossroads-0${[2,4,5][index]}-w.jpg`,t:`scenes/fate-crossroads-0${[2,4,5][index]}-t.jpg`}:place.id==="nachinaniya"?{w:`scenes/first-step-ship-${index+3}-w.jpg`,t:`scenes/first-step-ship-${index+3}-t.jpg`}:place.id==="detstvo"?{w:`scenes/balagan-${index+2}-w.jpg`,t:`scenes/balagan-${index+2}-t.jpg`}:asset?{w:"scenes/"+asset+"-"+(index+2)+"-w.jpg"+(["weekend-fair","trade-rows"].includes(asset)?"?v=20261226-2":""),t:"scenes/"+asset+"-"+(index+2)+"-t.jpg"+(["weekend-fair","trade-rows"].includes(asset)?"?v=20261226-2":"")}:undefined;
     const soon=corner.id==="sleep-room"?["Фонарь, у которого закончился рабочий день","Часовщик и последняя шестерёнка","Тихий вечер в башне"]:corner.id==="bath-rest"?["Снять с плеч тяжёлый день","Вечер, в котором можно выдохнуть","Дела, которые подождут до утра"]:[...womenTales.filter(tale=>tale.land===corner.id).map(tale=>tale.t),...(prior?.soon||[])].map(title=>corner.titleAliases?.[title]||maleTitle(title));
     return {id:corner.id,country:place.id,name:corner.title,sub:corner.audience,about:corner.topic,place:corner.setting,does:corner.purpose,hero,soon:[...new Set(soon)].filter(title=>!published.some(tale=>tale.land===corner.id&&tale.t===title))};
   }));
@@ -1313,8 +1313,8 @@ const menPalace = {id:"__menPalace", name:"Царские палаты", sub:"",
   })
 )}};
 const weekendFairStops=[
-  ["podrastaysk",[15,63,76],[63,30,36]],
-  ["terpenie",[87,65,78],[73,47,54]]
+  ["podrastaysk",[24,57,77],[28,51,61]],
+  ["terpenie",[75,67,85],[76,57,72]]
 ];
 const craftStops = [
   ["mechtagrad",[26,53,64],[20,51,58]],
@@ -1480,7 +1480,7 @@ const shipScene={views:{
 }};
 const balaganScene={views:{
   main:{title:"Балаган скомороха",about:"Подойди к расписному шатру и загляни за занавес.",w:{img:"scenes/balagan-0-w.jpg",ratio:16/9,links:{inside:[65,54,"Войти в балаган скомороха",75]}},t:{img:"scenes/balagan-0-t.jpg",ratio:9/16,links:{inside:[50,48,"Войти в балаган скомороха",62]}}},
-  inside:{title:"Внутри балагана скомороха",backTo:"main",back:"← К входу в балаган",about:"Здесь можно заглянуть в короб детских сокровищ или подняться на помост забытого мальчика.",w:{img:"scenes/balagan-1-w.jpg",ratio:16/9,links:{"dvor-detstva":[27,72,"Короб детских сокровищ",85],detinets:[64,47,"Помост забытого мальчика",60]}},t:{img:"scenes/balagan-1-t.jpg",ratio:9/16,links:{"dvor-detstva":[25,67,"Короб детских сокровищ",78],detinets:[70,48,"Помост забытого мальчика",58]}}}
+  inside:{title:"Внутри балагана скомороха",backTo:"main",back:"← К входу в балаган",about:"Здесь можно заглянуть в короб детских сокровищ или подняться на помост забытого мальчика.",w:{img:"scenes/balagan-1-w.jpg?v=20261226-2",ratio:16/9,links:{"dvor-detstva":[30,78,"Короб детских сокровищ",94],detinets:[54,58,"Помост забытого мальчика",70]}},t:{img:"scenes/balagan-1-t.jpg?v=20261226-2",ratio:9/16,links:{"dvor-detstva":[26,71,"Короб детских сокровищ",82],detinets:[56,62,"Помост забытого мальчика",52]}}}
 }};
 const bathScene={views:{
   main:{about:"Заходи, пар уже подан. За дверью — предбанник и три уголка со сказками.",w:{img:"scenes/royal-bath-1-w.jpg",ratio:16/9,links:{inside:[49,59,"Зайти в баньку",76]}},t:{img:"scenes/royal-bath-1-t.jpg",ratio:9/16,links:{inside:[49,53,"Зайти в баньку",63]}}},
@@ -1497,7 +1497,7 @@ const workshopStops=[
 ];
 function illustratedPlace(place, asset, stops){
   const overview=(suffix,position)=>({
-    img:`scenes/${asset}-1-${suffix}.jpg`,
+    img:`scenes/${asset}-1-${suffix}.jpg${asset==="weekend-fair"?"?v=20261226-2":""}`,
     ratio:suffix==="w"?16/9:9/16,
     links:Object.fromEntries(stops.map(stop=>{
       const [x,y,captionY]=stop[position];
