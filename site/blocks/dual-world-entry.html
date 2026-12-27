@@ -58,3 +58,34 @@
   if(!installMenu())document.addEventListener('DOMContentLoaded',installMenu,{once:true});
 })();
 </script>
+
+<style id="zm-design-20261227-landing">
+@font-face{font-family:ZBonche;src:url("https://zamarochie-kingdom-web.website.yandexcloud.net/bonche.woff") format("woff");font-display:swap}
+@font-face{font-family:ZKalissa;src:url("https://zamarochie-kingdom-web.website.yandexcloud.net/kalissa.woff") format("woff");font-display:swap}
+#zm-dual-entrance .zdu-world p,#zm-dual-entrance a,#zm-dual-entrance .zdu-lead,#zm-quick-entry{font-family:ZBonche,Georgia,serif!important}
+#zm-dual-entrance .zdu-world p{font-size:clamp(17px,2vw,21px);font-weight:600}
+#zm-dual-entrance a{font-size:18px;font-weight:600;line-height:1.23}
+#zm-dual-entrance .zdu-account,#zm-dual-entrance .zdu-bottom a{font-size:16px;font-weight:600}
+#zm-quick-entry{font-size:18px!important;font-weight:600}
+#kak .method-record{margin-bottom:clamp(30px,4.5vw,56px)!important}
+#rec6564162501.zm-contact-ready,#rec6988716401.zm-contact-ready{padding:clamp(34px,5vw,64px) 18px!important;box-sizing:border-box;background:#294345!important;color:#fff2d5}
+#rec6988716401.zm-contact-ready{background:#514132!important}
+.zm-contact-ready>.t484{display:none!important}
+.zm-contact-panel{max-width:1080px;margin:0 auto;box-sizing:border-box;font-family:ZBonche,Georgia,serif;color:#fff1d7;text-align:left}
+.zm-contact-panel *{box-sizing:border-box}
+.zm-contact-panel h2{font-family:ZKalissa,ZBonche,Georgia,serif;font-size:clamp(36px,5vw,52px);line-height:1.15;font-weight:400;text-align:center;color:#fff0ce;margin:0 0 24px}
+.zm-contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.zm-contact-card{padding:clamp(20px,3vw,32px);border:1px solid #c4ad7777;border-radius:24px;background:#ffffff0b;min-width:0}
+.zm-contact-card h3{font-family:ZBonche,Georgia,serif;font-size:clamp(25px,3vw,31px);font-weight:600;line-height:1.16;margin:0 0 12px;color:#fff0d0}
+.zm-contact-card p{font-size:19px;line-height:1.5;margin:0 0 18px;color:#f0e4cc}
+.zm-contact-card a{font-family:ZBonche,Georgia,serif;color:#ffebbd!important;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;font-weight:600}
+.zm-contact-card .zm-contact-action{display:inline-flex;align-items:center;justify-content:center;min-height:46px;max-width:100%;padding:11px 20px;border-radius:30px;background:linear-gradient(145deg,#fff0cb,#e9c78b);border:1px solid #f4dca8;color:#372b20!important;text-decoration:none;font-size:18px;text-align:center;line-height:1.25}
+.zm-contact-list{display:grid;gap:11px;margin:0;padding:0;list-style:none}
+.zm-contact-list li{display:grid;grid-template-columns:1fr;gap:2px;font-size:17px;line-height:1.3}
+.zm-contact-list li span{color:#e7d9ba;font-size:16px}
+.zm-contact-panel a:focus-visible{outline:2px solid #fff1c9;outline-offset:4px}
+@media(max-width:700px){#zm-dual-entrance .zdu-lead{font-size:17px}#zm-dual-entrance a{font-size:16px;padding:9px 10px}#zm-dual-entrance .zdu-account,#zm-dual-entrance .zdu-bottom a{font-size:15px} .zm-contact-grid{grid-template-columns:1fr}.zm-contact-panel h2{margin-bottom:18px}.zm-contact-card p{font-size:18px}.zm-contact-list li{font-size:18px}}
+</style>
+<script>
+(function(){const apply=()=>{const r=document.getElementById(location.pathname.replace(/\/+$/,'')==='/tsarstvo'?'rec6988716401':'rec6564162501');if(!r||r.querySelector('.zm-contact-panel'))return;const p=document.createElement('section');p.className='zm-contact-panel';p.setAttribute('aria-label','Связаться с нами');p.innerHTML='<h2>Связаться с нами</h2><div class="zm-contact-grid"><article class="zm-contact-card"><h3>Индивидуальная сказка</h3><p>Мы можем написать авторскую сказку-медитацию специально под твой личный запрос и жизненную ситуацию. Расскажи, что для тебя важно, — обсудим идею и формат твоей сказки.</p><a class="zm-contact-action" href="mailto:support@zamarochie.ru?subject='+encodeURIComponent('Индивидуальная сказка')+'">Обсудить свою сказку</a></article><article class="zm-contact-card"><h3>Вопросы и помощь</h3><p>Если нужна помощь с сайтом, сказками, доступом или оплатой, напиши нам по подходящему адресу.</p><ul class="zm-contact-list"><li><span>Общие вопросы</span><a href="mailto:support@zamarochie.ru">support@zamarochie.ru</a></li><li><span>Техническая поддержка</span><a href="mailto:tech@zamarochie.ru">tech@zamarochie.ru</a></li><li><span>Оплата и подписки</span><a href="mailto:billing@zamarochie.ru">billing@zamarochie.ru</a></li><li><span>Персональные данные</span><a href="mailto:privacy@zamarochie.ru">privacy@zamarochie.ru</a></li></ul></article></div>';r.append(p);r.classList.add('zm-contact-ready')};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();
+</script>

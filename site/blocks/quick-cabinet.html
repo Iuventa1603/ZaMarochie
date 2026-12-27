@@ -1,3 +1,17 @@
 <!-- ЗаМарочье · быстрый подбор из личного кабинета, без влияния на доступы -->
 <style>.zm-cabinet-quick{max-width:980px;margin:18px auto;padding:19px 22px;border:1px solid #bea677;border-radius:22px;background:#f8f0e1;color:#423b2d;font-family:Arial,sans-serif;box-sizing:border-box;display:flex;align-items:center;gap:18px;justify-content:space-between}.zm-cabinet-quick h2{font-size:22px;margin:0 0 5px;font-weight:600;color:inherit}.zm-cabinet-quick p{margin:0;font-size:15px;line-height:1.4}.zm-cabinet-quick a{background:#2e6c60;color:white!important;text-decoration:none;border-radius:50px;min-height:46px;padding:12px 18px;display:inline-flex;align-items:center;justify-content:center;font-weight:650;white-space:nowrap}.zm-cabinet-quick.men a{background:#835b3d}@media(max-width:600px){.zm-cabinet-quick{margin:12px 14px;padding:16px;display:block}.zm-cabinet-quick a{width:100%;margin-top:13px;white-space:normal;box-sizing:border-box}}</style>
 <script>(function(){const p=location.pathname.replace(/\/+$/,'');const men=['/kabinet-tsarstva','/my-kingdom-access'].includes(p);if(!men&&p!=='/my-stories')return;const insert=()=>{if(document.getElementById('zm-cabinet-quick'))return;const anchor=document.querySelector('#allrecords .t-rec:not([data-record-type="396"])')||document.querySelector('#allrecords .t-rec');if(!anchor)return;const box=document.createElement('section');box.id='zm-cabinet-quick';box.className='zm-cabinet-quick'+(men?' men':'');box.innerHTML='<div><h2>Что у тебя на душе?</h2><p>Найди сказку по своему переживанию в '+(men?'Царстве':'Королевстве')+'.</p></div><a href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/?quick='+(men?'men':'women')+'">Подобрать сказку</a>';anchor.before(box);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',insert,{once:true});else insert()})();</script>
+
+<style id="zm-design-20261227-cabinet">
+@font-face{font-family:ZBonche;src:url("https://zamarochie-kingdom-web.website.yandexcloud.net/bonche.woff") format("woff");font-display:swap}
+body:has(#zm-cabinet-quick),#allrecords:has(>#zm-cabinet-quick){background:#172b2e!important}
+body:has(#zm-cabinet-quick.men),#allrecords:has(>#zm-cabinet-quick.men){background:#3b2b1e!important}
+#allrecords:has(>#zm-cabinet-quick){display:flow-root}
+#zm-cabinet-quick{width:calc(100% - 36px);max-width:980px;margin:22px auto 0;padding:22px 26px;gap:22px;background:#294448;color:#fff1d4;border:1px solid #bfa87999;border-radius:22px;font-family:ZBonche,Georgia,serif!important}
+#zm-cabinet-quick.men{background:#514031;color:#fff0d2;border-color:#c2a46d99}
+#zm-cabinet-quick h2{font-family:ZBonche,Georgia,serif!important;font-size:26px;font-weight:600;line-height:1.2;color:inherit;margin:0 0 7px}
+#zm-cabinet-quick p{font-size:19px;line-height:1.4;color:#f2e5cd}
+#zm-cabinet-quick a{font-family:ZBonche,Georgia,serif!important;font-size:18px;font-weight:600;background:linear-gradient(145deg,#fff0cb,#e9c78b)!important;color:#372b20!important;min-height:46px;padding:12px 19px;border:1px solid #e9d09e;box-sizing:border-box;text-align:center}
+#zm-cabinet-quick a:focus-visible{outline:2px solid #fff0cc;outline-offset:3px}
+@media(max-width:600px){#zm-cabinet-quick{margin:14px auto 0;width:calc(100% - 28px);padding:17px}#zm-cabinet-quick h2{font-size:23px}#zm-cabinet-quick p{font-size:18px}#zm-cabinet-quick a{margin-top:13px}}
+</style>
