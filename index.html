@@ -561,6 +561,10 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 #intro .direct-entrance button{min-height:44px;flex:1;padding:8px 12px;background:#38281de8;color:#ffebc5;border:1px solid #ddbc83;border-radius:24px;font-size:16px;line-height:1.25}
 #intro .hint{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 62px);white-space:normal;width:max-content;max-width:95%;text-align:center}
 #intro.playing .direct-entrance{display:none}
+/* Keep the intro sound switch clear of the direct-map controls on narrow screens. */
+html.zm-narrow #intro:not(.hidden):not(.playing) ~ #gsnd{top:max(12px,env(safe-area-inset-top));bottom:auto}
+@media(max-width:600px){#intro:not(.hidden):not(.playing) ~ #gsnd{top:max(12px,env(safe-area-inset-top));bottom:auto}}
+
 #intro #skip{z-index:9;background:#38281de8}
 .quick-map-link{display:inline-flex;min-height:44px;text-decoration:none;align-items:center;margin:0 0 10px}
 @media(max-width:600px){#library .wrap{width:100%;padding:12px 12px 32px}#library .top{margin-inline:0;padding:0;justify-content:center;flex-wrap:wrap}#library .map-brand{min-height:60px;padding:0 46px}#library .map-brand img{width:45px}#library .map-brand span{font-size:22px}#library .top .ghost{font-size:15px;padding-inline:10px}#library .ksearch{flex-wrap:wrap}#library .ksearch input{min-width:0;max-width:100%}#intro .direct-entrance button{font-size:14px;padding:8px}#intro .hint{font-size:14px}#intro #skip{top:max(12px,env(safe-area-inset-top));bottom:auto;right:12px}}
