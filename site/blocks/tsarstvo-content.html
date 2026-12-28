@@ -1,0 +1,373 @@
+<!-- ЗаМарочье · блок для Тильды (HTML-блок T123): как слушать сказку -->
+<style>
+@font-face{font-family:"ZBonche";src:url("https://zamarochie-kingdom-web.website.yandexcloud.net/bonche.woff") format("woff");font-display:swap}
+@font-face{font-family:"ZKalissa";src:url("https://zamarochie-kingdom-web.website.yandexcloud.net/kalissa.woff") format("woff");font-display:swap}
+.zl{--cr:#f6dcb0;--fg:#f3e7d3;--fg2:#cdbfa8;--gold:#e9c46a;position:relative;overflow:hidden;
+  background:radial-gradient(900px 500px at 80% 0%,#4a3a5c 0%,transparent 60%),radial-gradient(900px 600px at 10% 100%,#635346 0%,transparent 60%),linear-gradient(180deg,#3b2b1e,#4a3a2d);
+  color:var(--fg);font-family:ZBonche,Georgia,serif;padding:84px 20px 92px;line-height:1.55;font-size:18px;-webkit-font-smoothing:antialiased}
+.zl *{box-sizing:border-box}
+.zl .sky{position:absolute;inset:0;pointer-events:none;background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 28% 62%,#fff6 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 47% 12%,#fffa 50%,transparent 51%),radial-gradient(1px 1px at 66% 40%,#fff7 50%,transparent 51%),
+  radial-gradient(2px 2px at 84% 24%,#f6dcb0 50%,transparent 51%),radial-gradient(1px 1px at 92% 70%,#fff6 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 6% 82%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 55% 88%,#fff5 50%,transparent 51%);animation:zlTw 6s ease-in-out infinite alternate}
+@keyframes zlTw{from{opacity:.55}to{opacity:1}}
+.zl .in{position:relative;max-width:1040px;margin:0 auto}
+.zl .moon{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff6dc,#f6dcb0 45%,#d9a95c 100%);box-shadow:0 0 60px rgba(246,220,176,.45),0 0 140px rgba(233,196,106,.2)}
+.zl h2{font-family:ZKalissa,ZBonche,Georgia,serif;font-weight:400;color:var(--cr);font-size:clamp(32px,4.6vw,48px);line-height:1.15;text-align:center;margin:0 0 12px}
+.zl .lead{text-align:center;color:var(--fg2);max-width:640px;margin:0 auto 50px;font-size:19px}
+.zl .path{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:relative}
+.zl .path:before{content:"";position:absolute;left:16%;right:16%;top:44px;border-top:1px dashed rgba(233,196,106,.45)}
+.zl .st{position:relative;text-align:center;padding:0 10px}
+.zl .ic{position:relative;width:88px;height:88px;margin:0 auto 20px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#6a5a4d,#423225);border:1px solid rgba(233,196,106,.55);box-shadow:0 0 0 6px rgba(233,196,106,.07),0 0 30px rgba(233,196,106,.18)}
+.zl .ic svg{width:42px;height:42px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.zl .n{position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#2a1d0c;font-size:15px;display:flex;align-items:center;justify-content:center}
+.zl .st b{display:block;font-weight:400;color:var(--cr);font-size:23px;margin-bottom:8px}
+.zl .st p{margin:0 auto;color:var(--fg2);font-size:17px;max-width:290px}
+.zl .care{margin:54px auto 0;max-width:620px;text-align:center;font-size:16px;color:var(--fg2);padding:14px 22px;border-radius:999px;border:1px solid rgba(233,196,106,.25);background:rgba(255,240,215,.04)}
+.zl .care span{color:var(--gold)}
+@media(max-width:760px){.zl{padding:64px 18px 70px}.zl .path{grid-template-columns:1fr;gap:38px}.zl .path:before{display:none}.zl .care{border-radius:20px}}
+.zm .portrait-frame{width:100%;margin:0 0 24px;box-shadow:0 12px 25px #3b2b1e60}
+.zm .portrait-frame img{display:block;width:100%;height:auto}
+</style>
+<div class="zl" id="kak-slushat">
+  <div class="sky"></div>
+  <div class="in">
+    <div class="moon"></div>
+    <h2>Как слушать сказку</h2>
+    <p class="lead">Никакой подготовки и «правильного» настроя. Только ты, тишина и полчаса для себя.</p>
+    <div class="path">
+      <div class="st">
+        <div class="ic"><span class="n">1</span><svg viewBox="0 0 48 48"><path d="M8 30v-6a16 16 0 0 1 32 0v6"/><rect x="6" y="28" width="9" height="13" rx="3"/><rect x="33" y="28" width="9" height="13" rx="3"/></svg></div>
+        <b>Устройся уютно</b>
+        <p>Лёжа или сидя, где тебя никто не потревожит. Лучше в наушниках: так голос и музыка окружают со всех сторон.</p>
+      </div>
+      <div class="st">
+        <div class="ic"><span class="n">2</span><svg viewBox="0 0 48 48"><path d="M8 22c5 6 11 9 16 9s11-3 16-9"/><path d="M13 29l-3 4M24 31v5M35 29l3 4"/></svg></div>
+        <b>Закрой глаза и иди за историей</b>
+        <p>Не нужно стараться «правильно» представлять. Всё нужное сделает твоё воображение — оно умнее, чем кажется.</p>
+      </div>
+      <div class="st">
+        <div class="ic"><span class="n">3</span><svg viewBox="0 0 48 48"><path d="M30 10a14 14 0 1 0 8 25a12 12 0 0 1-8-25z"/><path d="M36 9l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg></div>
+        <b>Побудь в тишине после</b>
+        <p>Когда сказка закончится, не спеши. Пара минут тишины — и то, что открылось внутри, останется с тобой.</p>
+      </div>
+    </div>
+    <p class="care"><span>✦</span> Сказки глубоко расслабляют — не включай их за рулём и там, где нужна внимательность.</p>
+  </div>
+</div>
+
+<!-- ЗаМарочье · блок для Тильды (HTML-блок T123): Библиотека царства (цены) -->
+<style>
+@font-face{font-family:"ZBonche";src:url("https://zamarochie-kingdom-web.website.yandexcloud.net/bonche.woff") format("woff");font-display:swap}
+@font-face{font-family:"ZKalissa";src:url("https://zamarochie-kingdom-web.website.yandexcloud.net/kalissa.woff") format("woff");font-display:swap}
+.zb{--cr:#f6dcb0;--fg:#f3e7d3;--fg2:#cdbfa8;--gold:#e9c46a;
+  background:radial-gradient(1000px 520px at 50% 0%,#5a4466 0%,transparent 65%),linear-gradient(180deg,#2a2438,#4a3a2d);
+  color:var(--fg);font-family:ZBonche,Georgia,serif;padding:84px 20px 92px;line-height:1.5;font-size:18px;-webkit-font-smoothing:antialiased}
+.zb *{box-sizing:border-box}
+.zb .in{max-width:1040px;margin:0 auto}
+.zb .crown{display:block;width:56px;height:40px;margin:0 auto 14px;stroke:var(--gold);fill:rgba(233,196,106,.15);stroke-width:1.6;stroke-linejoin:round}
+.zb h2{font-family:ZKalissa,ZBonche,Georgia,serif;font-weight:400;color:var(--cr);font-size:clamp(32px,4.6vw,48px);line-height:1.15;text-align:center;margin:0 0 12px}
+.zb .lead{text-align:center;color:var(--fg2);max-width:660px;margin:0 auto 44px;font-size:18px}
+.zb .one{display:flex;align-items:center;gap:22px;max-width:760px;margin:0 auto 40px;padding:20px 26px;border-radius:22px;background:rgba(255,240,215,.06);border:1px solid rgba(233,196,106,.3)}
+.zb .one .t{flex:1}
+.zb .one b{display:block;font-weight:400;color:var(--cr);font-size:22px}
+.zb .one span{color:var(--fg2);font-size:16px}
+.zb .one .p{font-size:28px;color:var(--gold);white-space:nowrap}
+.zb .sub{text-align:center;color:var(--cr);font-size:20px;margin:0 0 18px}
+.zb .sub:before,.zb .sub:after{content:"";display:inline-block;width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));vertical-align:middle;margin:0 12px}
+.zb .sub:after{background:linear-gradient(90deg,var(--gold),transparent)}
+.zb .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.zb .c{position:relative;text-align:center;padding:24px 16px 20px;border-radius:20px;background:rgba(255,240,215,.05);border:1px solid rgba(233,196,106,.22);display:flex;flex-direction:column}
+.zb .c .nm{color:var(--fg2);font-size:16px;letter-spacing:.04em;text-transform:lowercase}
+.zb .c .pr{font-size:32px;color:var(--cr);margin:6px 0 2px}
+.zb .c .pm{font-size:14px;color:var(--fg2);min-height:21px}
+.zb .c .bd{display:inline-block;margin:12px auto 16px;font-size:13px;color:var(--gold);border:1px solid rgba(233,196,106,.4);border-radius:999px;padding:2px 10px}
+.zb .c .bd.no{visibility:hidden}
+.zb .btn{margin-top:auto;display:block;text-decoration:none;font-size:16px;padding:10px 14px;border-radius:999px;border:1px solid rgba(233,196,106,.55);color:var(--cr);transition:.2s}
+.zb .btn:hover{background:rgba(233,196,106,.12)}
+.zb .c.best{background:linear-gradient(180deg,rgba(233,196,106,.16),rgba(255,240,215,.05));border-color:var(--gold);box-shadow:0 0 34px rgba(233,196,106,.18)}
+.zb .c.best .rib{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;background:var(--gold);color:#2a1d0c;border-radius:999px;padding:3px 12px}
+.zb .c.best .btn{background:linear-gradient(180deg,#f3d68a,#d9a95c);color:#2a1d0c;border-color:transparent}
+.zb .open{text-align:center;color:var(--gold);font-size:16px;margin:-6px auto 22px;max-width:620px}
+.zb .note{text-align:center;color:var(--fg2);font-size:15px;margin:30px auto 0;max-width:620px}
+.zb .tales{max-width:860px;margin:0 auto 50px;display:grid;gap:12px}
+.zb .tl{display:flex;align-items:center;gap:16px;padding:12px 16px 12px 12px;border-radius:18px;background:rgba(255,240,215,.05);border:1px solid rgba(233,196,106,.2)}
+.zb .tl .sp{flex:none;width:14px;align-self:stretch;min-height:58px;border-radius:6px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));box-shadow:inset -2px 0 0 var(--k)}
+.zb .tl .tx{flex:1;min-width:0}
+.zb .tl .tx b{display:block;font-weight:400;color:var(--cr);font-size:20px;line-height:1.25}
+.zb .tl .tx span{display:block;color:var(--fg2);font-size:15px}
+.zb .tl .tx i{font-style:normal;font-size:13px;color:var(--gold)}
+.zb .tl .bt{display:flex;gap:8px;flex:none}
+.zb .tl .bt>*{font:inherit;font-size:14px;cursor:pointer;text-decoration:none;padding:7px 14px;border-radius:999px;border:1px solid rgba(233,196,106,.5);background:none;color:var(--cr)}
+.zb .tl .bt .op{background:linear-gradient(180deg,#f3d68a,#d9a95c);color:#2a1d0c;border-color:transparent}
+.zb .tl .pv.on{background:rgba(233,196,106,.18)}
+.zb .soon{text-align:center;color:var(--fg2);font-size:15px;margin:-34px 0 50px}
+@media(max-width:600px){.zb .tl{flex-wrap:wrap}.zb .tl .bt{width:100%;padding-left:30px}.zb .tl .bt>*{flex:1;text-align:center}}
+@media(max-width:860px){.zb .grid{grid-template-columns:1fr 1fr;gap:20px 14px}}
+@media(max-width:520px){.zb{padding:64px 16px 70px}.zb .one{flex-wrap:wrap;gap:10px 16px;padding:18px}.zb .one .btn{width:100%;text-align:center}.zb .c .pr{font-size:27px}}
+</style>
+<div class="zb" id="biblioteka">
+  <div class="in">
+    <svg class="crown" viewBox="0 0 56 40"><path d="M6 32 L4 10 L17 20 L28 4 L39 20 L52 10 L50 32 Z"/><path d="M8 36h40"/></svg>
+    <h2>Библиотека царства</h2>
+    <p class="lead">Возьми одну сказку, которая откликнулась, — или ключ сразу ко всем сказкам царства.</p>
+    <div class="one">
+      <div class="t"><b>Одна сказка</b><span>остаётся с тобой навсегда</span></div>
+      <div class="p">299 ₽</div>
+      <a class="btn" href="#skazki">Выбрать сказку</a>
+    </div>
+    <p class="sub" id="skazki">Сказки, которые уже ждут тебя</p>
+    <div class="tales"><p>Записи сказок царства пока готовятся к публикации.</p></div>
+<p class="soon">Новые сказки Царства добавляются в библиотеку по мере готовности.</p>
+    <p class="sub">Ключ ко всем сказкам царства</p>
+    <p class="open">Покупка откроется после публикации записей Царства.</p>
+    <div class="grid">
+      <div class="c"><div class="nm">месяц</div><div class="pr">999 ₽</div><div class="pm">&nbsp;</div><span class="bd no">—</span><p class="subscription-status" style="margin-top:auto">Скоро появится</p></div>
+      <div class="c"><div class="nm">3 месяца</div><div class="pr">1999 ₽</div><div class="pm">≈ 666 ₽ в месяц</div><span class="bd">выгода 33%</span><p class="subscription-status" style="margin-top:auto">Скоро появится</p></div>
+      <div class="c"><div class="nm">6 месяцев</div><div class="pr">3399 ₽</div><div class="pm">≈ 567 ₽ в месяц</div><span class="bd">выгода 43%</span><p class="subscription-status" style="margin-top:auto">Скоро появится</p></div>
+      <div class="c best"><span class="rib">выгоднее всего</span><div class="nm">год</div><div class="pr">5999 ₽</div><div class="pm">500 ₽ в месяц</div><span class="bd">выгода 50%</span><p class="subscription-status" style="margin-top:auto">Скоро появится</p></div>
+    </div>
+    <p class="note">Оплата один раз, без автосписаний. За 3 дня до конца срока мы напомним.</p>
+  </div>
+</div>
+<script>
+(function(){var a=new Audio(),cur=null;
+document.querySelectorAll('.zb .pv').forEach(function(b){b.addEventListener('click',function(){
+ if(cur===b){a.pause();b.classList.remove('on');b.textContent='▶ отрывок';cur=null;return}
+ if(cur){cur.classList.remove('on');cur.textContent='▶ отрывок'}
+ a.src=b.dataset.a;a.play();b.classList.add('on');b.textContent='❚❚ пауза';cur=b});});
+a.addEventListener('ended',function(){if(cur){cur.classList.remove('on');cur.textContent='▶ отрывок';cur=null}});
+document.querySelectorAll('.zb .op').forEach(function(l){l.addEventListener('click',function(e){
+ var f=[].slice.call(document.querySelectorAll('iframe')).filter(function(x){return /ZaMarochie/i.test(x.src)})[0];
+ if(!f)return; e.preventDefault(); a.pause();
+ f.src=f.src.split('?')[0]+'?tale='+encodeURIComponent(l.dataset.t); f.scrollIntoView({behavior:'smooth',block:'start'});});});
+})();
+</script>
+
+<!-- ЗаМарочье · блок для Тильды (HTML-блок T123): как это работает, почему работает, авторы, вопросы, бережная пометка -->
+<style>
+@font-face{font-family:"ZBonche";src:url("https://zamarochie-kingdom-web.website.yandexcloud.net/bonche.woff") format("woff");font-display:swap}
+@font-face{font-family:"ZKalissa";src:url("https://zamarochie-kingdom-web.website.yandexcloud.net/kalissa.woff") format("woff");font-display:swap}
+.zm{--bg:#564639;--bg2:#68584b;--cr:#f6dcb0;--sand:#e8bf8e;--fg:#f3e7d3;--fg2:#cdbfa8;--gold:#e9c46a;--plum:#775c78;
+  background:radial-gradient(1200px 600px at 50% -10%,#766659 0%,var(--bg) 55%,#4a3a2d 100%);color:var(--fg);font-family:ZBonche,Georgia,serif;
+  padding:72px 20px 80px;line-height:1.55;font-size:18px;-webkit-font-smoothing:antialiased}
+.zm *{box-sizing:border-box}
+.zm .in{max-width:1080px;margin:0 auto}
+.zm h2{font-family:ZKalissa,ZBonche,Georgia,serif;font-weight:400;color:var(--cr);font-size:clamp(30px,4.4vw,46px);line-height:1.15;text-align:center;margin:0 0 14px}
+.zm .lead{text-align:center;color:var(--fg2);max-width:720px;margin:0 auto 40px;font-size:19px}
+.zm section+section{margin-top:96px}
+.zm .orn{display:block;width:120px;height:14px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--gold),transparent);mask:radial-gradient(circle at 50% 50%,#000 2px,transparent 3px) center/100% 100%,linear-gradient(#000,#000) center/100% 1px no-repeat;-webkit-mask:linear-gradient(#000,#000) center/100% 1px no-repeat;opacity:.8}
+/* шаги */
+.zm .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.zm .step{background:rgba(255,240,215,.06);border:1px solid rgba(233,196,106,.28);border-radius:22px;padding:28px 24px;text-align:center}
+.zm .step i{display:flex;align-items:center;justify-content:center;width:62px;height:62px;margin:0 auto 14px;border-radius:50%;font-style:normal;font-size:28px;background:radial-gradient(circle at 35% 30%,#fff3d0,#e9c46a 60%,#b98b3a);color:#3a2410;box-shadow:0 0 24px rgba(233,196,106,.35)}
+.zm .step b{display:block;color:var(--cr);font-weight:400;font-size:22px;margin-bottom:6px}
+.zm .step p{margin:0;color:var(--fg2);font-size:17px}
+/* почему работает */
+.zm .why{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.zm .why div{padding:22px 24px;border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(233,196,106,.08),transparent)}
+.zm .why b{display:block;color:var(--cr);font-weight:400;font-size:21px;margin-bottom:4px}
+.zm .why p{margin:0;color:var(--fg2);font-size:17px}
+/* авторы */
+.zm .duo{text-align:center;max-width:780px;margin:0 auto 44px;font-size:19px}
+.zm .duo em{color:var(--cr);font-style:normal}
+.zm .duo p{margin:0 0 14px}
+.zm .authors{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.zm .au{background:rgba(255,240,215,.07);border:1px solid rgba(233,196,106,.3);border-radius:28px;padding:32px 28px 26px;text-align:center}
+.zm .ph span{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 30%,#9f8f82,#68584b);font-family:ZKalissa,Georgia,serif;font-size:64px;color:var(--cr)}
+.zm .au h3{font-family:ZKalissa,ZBonche,Georgia,serif;font-weight:400;color:var(--cr);font-size:28px;margin:0 0 4px}
+.zm .au .role{color:var(--gold);font-size:16px;letter-spacing:.03em;margin-bottom:16px}
+.zm .au .tag{font-size:20px;color:var(--cr);margin:0 0 14px}
+.zm .au p{text-align:left;color:var(--fg);font-size:17px;margin:0 0 12px}
+.zm .au .part{text-align:left;font-size:16px;color:var(--fg2);border-top:1px dashed rgba(233,196,106,.35);padding-top:12px;margin-top:6px}
+.zm .au .part b{color:var(--cr);font-weight:400}
+.zm details.edu{margin-top:16px;text-align:left}
+.zm details.edu summary{list-style:none;cursor:pointer;display:inline-block;padding:10px 20px;border-radius:999px;border:1px solid var(--gold);color:var(--cr);font-size:16px;transition:background .3s}
+.zm details.edu summary::-webkit-details-marker{display:none}
+.zm details.edu summary:hover{background:rgba(233,196,106,.15)}
+.zm details.edu[open] summary{background:rgba(233,196,106,.18)}
+.zm details.edu .eb{margin-top:14px;font-size:15px;color:var(--fg2)}
+.zm details.edu ul{margin:0;padding-left:18px}.zm details.edu li{margin:4px 0}
+.zm .promise{text-align:center;margin:40px auto 0;max-width:640px;font-size:21px;color:var(--cr)}
+/* вопросы */
+.zm .faq{max-width:820px;margin:0 auto}
+.zm .faq details{border-bottom:1px solid rgba(233,196,106,.25);padding:16px 4px}
+.zm .faq summary{list-style:none;cursor:pointer;color:var(--cr);font-size:20px;display:flex;justify-content:space-between;gap:16px}
+.zm .faq summary::-webkit-details-marker{display:none}
+.zm .faq summary:after{content:"+";color:var(--gold);font-size:26px;line-height:1;transition:transform .3s}
+.zm .faq details[open] summary:after{transform:rotate(45deg)}
+.zm .faq p{margin:10px 0 0;color:var(--fg2);font-size:17px}
+/* бережно */
+.zm .care{max-width:820px;margin:0 auto;padding:26px 28px;border-radius:22px;background:rgba(119,92,120,.25);border:1px solid rgba(212,163,192,.4);font-size:17px;color:var(--fg)}
+.zm .care b{color:var(--cr);font-weight:400;font-size:20px;display:block;margin-bottom:6px}
+.zm .care a{color:var(--cr)}
+.zm .dh{margin:16px 0 8px;color:var(--cr);font-size:16px}.zm .dh small{color:var(--fg2);font-size:13px}
+.zm .docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.zm .docs a{display:block;text-decoration:none;color:var(--fg2);font-size:12px;line-height:1.3}
+.zm .docs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid rgba(233,196,106,.35);margin-bottom:4px;transition:transform .2s}
+.zm .docs a:hover img{transform:scale(1.04)}
+#zmlb{position:fixed;inset:0;z-index:99999;background:rgba(10,14,15,.92);display:none;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:10px;cursor:zoom-out}
+#zmlb.on{display:flex}#zmlb img{max-width:100%;max-height:86vh;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.6)}#zmlb p{color:#f6dcb0;font-family:ZBonche,Georgia,serif;margin:0;text-align:center}
+@media (max-width:760px){.zm{padding:56px 16px 64px;font-size:17px}.zm .steps,.zm .why,.zm .authors{grid-template-columns:1fr}.zm section+section{margin-top:72px}}
+</style>
+
+<div class="zm"><div class="in">
+
+  <section id="kak">
+    <h2>Как это работает</h2>
+    <p class="lead">Никакой подготовки и «правильного» настроя. Только ты, наушники и полчаса тишины.</p>
+<style>
+.zm .method-record{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,170px);gap:clamp(20px,4vw,36px);align-items:center;max-width:820px;margin:32px auto 0;padding:clamp(20px,4vw,34px);border:1px solid rgba(233,196,106,.35);border-radius:22px;background:#443529;color:#f3e7d3}
+.zm .method-record h3{margin:0;color:#f6dcb0;font:inherit;font-size:25px}.zm .method-record p{margin:10px 0}.zm .method-record a{color:#f6dcb0;text-underline-offset:4px}.zm .method-record figure{margin:0}.zm .method-record img{display:block;width:100%;height:auto;border-radius:6px}.zm .method-note{max-width:820px;margin:30px auto 0;color:var(--fg2)}.zm .method-note p{margin:8px 0}
+@media(max-width:600px){.zm .method-record{grid-template-columns:1fr}.zm .method-record figure{width:min(100%,170px);margin:auto}}
+</style>
+<aside class="method-record" aria-labelledby="zm-certificate-title"><div><h3 id="zm-certificate-title">Уникальная авторская технология</h3><p style="white-space:pre-wrap">«ЗаМарочье» — это не просто сборник историй. Это  авторская методика врача-психотерапевта Нины Марченко, основанная на нейрофизиологии и глубокой работе с образами. Каждая сказка построена по строгому 7-этапному алгоритму, который помогает мозгу мягко перестраиваться и находить опору.</p><p>Чтобы защитить эту уникальную разработку и подтвердить её подлинность, описание методики официально зафиксировано в Национальном реестре интеллектуальной собственности (нРИС). Свидетельство подтверждает факт депонирования описания авторской методики.</p></div><figure><a href="https://static.tildacdn.com/tila3635-3062-4037-a564-383533326231/zam-cert.png" target="_blank" rel="noopener" aria-label="Открыть скан свидетельства в полном размере"><img src="https://static.tildacdn.com/tila3635-3062-4037-a564-383533326231/zam-cert.png" alt="Свидетельство n’RIS о депонировании описания методики ЗаМарочья" width="595" height="842" loading="lazy"></a><figcaption style="margin-top:8px;font-size:15px">Свидетельство о депонировании описания методики № 834-922-482 от 20.12.2026</figcaption></figure></aside>
+
+    <div class="steps">
+      <div class="step"><i>✦</i><b>Найди свою заморочку</b><p>Выбери место в царстве — бессонница, тревога, обида, усталость — или просто напиши боту, что тебя беспокоит. Он подберёт сказку сам.</p></div>
+      <div class="step"><i>☾</i><b>Закрой глаза и слушай</b><p>Голос ведёт тебя в мир, где ты ещё не был. По дороге ты сам решаешь, как поступить, — и история становится твоей.</p></div>
+      <div class="step"><i>❀</i><b>Почувствуй, как отпускает</b><p>Можно почувствовать больше спокойствия, заметить свои мысли и то, что помогает найти опору.</p></div>
+    </div>
+  </section>
+
+  <section id="pochemu">
+    <h2>Почему сказка помогает</h2>
+    <p class="lead">Когда тебе плохо, уговоры «не переживай» не работают. История может стать способом немного выдохнуть и посмотреть на переживание иначе.</p>
+    <div class="why">
+      <div><b>Воображение сильнее логики</b><p>Можно сто раз сказать себе «успокойся» — и не успокоиться. А можно оказаться в сказке, где тревога становится маленькой и смешной. Воображение дотягивается туда, куда не дотягиваются слова.</p></div>
+      <div><b>Расслабление открывает дверь</b><p>Сказка мягко погружает тело в покой. В этом состоянии новые мысли и чувства принимаются легче — без сопротивления и внутреннего «да, но…».</p></div>
+      <div><b>Ты выбираешь сам</b><p>В наших сказках есть момент выбора: герой решает, как поступить, — и ты вместе с ним. Ты можешь заметить, какое решение откликается именно тебе.</p></div>
+      <div><b>За каждой сказкой — метод</b><p>Это не просто красивые истории. В них спрятаны приёмы психотерапии и гипноза, которые врачи используют на приёме, — только в форме, которую хочется слушать.</p></div>
+    </div>
+  </section>
+
+  <section id="avtory">
+    <span class="orn"></span>
+    <h2>Кто пишет эти сказки</h2>
+    <div class="duo">
+      <p>Мы — Нина и Даша. И мы придумали это царство, потому что верим: помощь не обязана быть строгой и скучной. Она может быть волшебной.</p>
+      <p><em>Нина:</em> я много лет работаю с людьми — в психиатрии, психотерапии, гипнотерапии. Я столько раз видела, что должно случиться у человека внутри, чтобы ему стало легче. И со временем поняла, как превратить это в сказку, после которой становится легче.</p>
+      <p><em>Даша:</em> а я делаю так, чтобы сказку можно было не просто послушать, а прожить. Мы ведь видим не только глазами — ушами тоже. Люди, которые не видят, живут и узнают мир по звукам: по шагам, по ветру, по голосу. Звук рисует картинку прямо у тебя внутри. Поэтому мы вместе собираем звуки, пишем музыку и придумываем миры, где ты ещё никогда не был.</p>
+      <p>Бывают дни, когда тяжело, а сил идти к специалисту, разговаривать с близкими или читать умные книги просто нет. Для таких дней мы и сделали это царство. Надень наушники, включи сказку — и на полчаса окажись там, где тебя понимают. Здесь можно выдохнуть.</p>
+    </div>
+
+    <div class="authors">
+      <div class="au">
+        <figure class="portrait-frame"><img src="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/nina-gallery.jpg" alt="Сказочный портрет: Нина Марченко" width="1121" height="1403" loading="lazy"></figure>
+        <h3>Нина Марченко</h3>
+        <div class="role">врач-психотерапевт · психиатр · гипнотерапевт</div>
+        <p class="tag">«Сказка — самый короткий путь к себе»</p>
+        <p>Я давно заметила одну удивительную вещь: человек знает о себе гораздо больше, чем ему кажется. Где-то глубоко внутри у каждого уже есть ответ — как успокоиться, как отпустить, как снова почувствовать себя живым и свободным. Просто днём, среди дел и тревог, до этого ответа не дотянуться.</p>
+        <p>Сказка открывает туда дверь. Ты расслабляешься, закрываешь глаза — и попадаешь в мир, где возможно всё. Там ты сам выбираешь, как поступить, и сам находишь решение. Не я тебе его подсказываю — оно рождается в тебе. Поэтому оно и остаётся с тобой: становится проще, легче, свободнее, и то, что давно мешало, понемногу отпускает.</p>
+        <p>Мне очень хочется, чтобы в жизни было больше тепла. Чтобы в самый трудный вечер у тебя была история, которая обнимет, и голос, который скажет: тебе не обязательно справляться со всем в одиночку. Я пишу эти сказки и читаю их сама — с любовью к каждому, кто их услышит. Пусть они сделают тебя хоть чуточку счастливее.</p>
+        <div class="part"><b>В сказках:</b> сочиняю тексты, бережно вплетаю в них приёмы психотерапии и гипноза и полностью озвучиваю.</div>
+        <details class="edu"><summary>Образование и опыт</summary><div class="eb">
+          <ul>
+            <li>Психотерапией занимается более 20 лет; врач-психотерапевт, психиатр, гипнотерапевт</li>
+            <li>Самарский государственный медицинский университет, «Лечебное дело» (2003–2009)</li>
+            <li>«Ребёнок и детская психиатрия», Институт психиатрии, психологии и нейронаук, центр Майкла Раттера, Лондон (2008)</li>
+            <li>Буддийский монастырь Тикси, Ладакх — практика медитации (2009)</li>
+            <li>Интернатура по психиатрии, Ульяновский государственный университет (2011–2012)</li>
+            <li>«Гипнотерапия», Институт клинического гипноза, Москва (2011–2012)</li>
+            <li>Профессиональная переподготовка «Психотерапия», НИПНИ им. В.М. Бехтерева, Санкт-Петербург (2012–2013)</li>
+            <li>«Сексология», СЗГМУ им. И.И. Мечникова, Санкт-Петербург (2012–2013)</li>
+            <li>Медицинский факультет Université Paris VI, больница Питье-Сальпетриер: дипломы гипнотерапевта AFHYP (Французская ассоциация гипноза) и ISH (Международное общество гипноза) (2012–2014)</li>
+            <li>Член Российской психотерапевтической ассоциации с 2013 года</li>
+            <li>«Организация здравоохранения и общественное здоровье», Курский государственный медицинский университет (2015)</li>
+            <li>Специализация по психиатрии, Центр им. В.П. Сербского, Москва, с защитой работы «Соматизированные депрессии» (2016)</li>
+            <li>«Методы современной психотерапии. Личностно-ориентированная реконструктивная психотерапия», Институт им. Б.Д. Карвасарского, Санкт-Петербург (2018)</li>
+            <li>Международный центр медитации Rock Hill Hermitage, Шри-Ланка — медитативные техники (2018)</li>
+            <li>Психотерапия и психиатрия, Институт им. Б.Д. Карвасарского (2022)</li>
+            <li>Клуб управленцев «Золотой запас», две ступени</li>
+          </ul>
+          <p style="margin:12px 0 4px;color:var(--cr)">Повышение квалификации</p>
+          <ul>
+            <li>«Семейная психотерапия», НИПНИ им. В.М. Бехтерева</li>
+            <li>«Гипнотерапия — интенсив», филиал Института Милтона Эриксона</li>
+            <li>«Когнитивно-поведенческая терапия обсессивно-компульсивного расстройства», Париж</li>
+            <li>«Психология лжи» по Полу Экману, Тель-Авив</li>
+            <li>«Фармакотерапия депрессий», Ю.А. Александровский, Москва</li>
+            <li>«Психотерапия онкологических больных», МГУ</li>
+            <li>«Провокативная психотерапия», Д.А. Федоряк, Санкт-Петербург</li>
+            <li>Конгрессы Европейской психиатрической ассоциации — Мюнхен, Ницца</li>
+          </ul>
+          <p class="dh">Дипломы <small>(нажми на свиток, чтобы увеличить)</small></p>
+<div class="darya-diplomas nina-diplomas">
+<figure><a href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2016-scroll.webp" data-zmdoc title="Диплом врача, «Лечебное дело», СамГМУ, 2009"><img src="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2016-scroll.webp" alt="Диплом врача, «Лечебное дело», СамГМУ, 2009" width="1536" height="1024" loading="lazy"></a><figcaption>Диплом врача, «Лечебное дело», СамГМУ, 2009</figcaption></figure>
+<figure><a href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2013-scroll.webp" data-zmdoc title="Интернатура по психиатрии, Ульяновский государственный университет, 2012"><img src="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2013-scroll.webp" alt="Интернатура по психиатрии, Ульяновский государственный университет, 2012" width="1536" height="1024" loading="lazy"></a><figcaption>Интернатура по психиатрии, Ульяновский государственный университет, 2012</figcaption></figure>
+<figure><a href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2014-scroll.webp" data-zmdoc title="Сертификат специалиста по психиатрии, 2012"><img src="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2014-scroll.webp" alt="Сертификат специалиста по психиатрии, 2012" width="1536" height="1024" loading="lazy"></a><figcaption>Сертификат специалиста по психиатрии, 2012</figcaption></figure>
+<figure><a href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2017-scroll.webp" data-zmdoc title="Диплом о профессиональной переподготовке по психотерапии, Институт им. Бехтерева, 2013"><img src="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2017-scroll.webp" alt="Диплом о профессиональной переподготовке по психотерапии, Институт им. Бехтерева, 2013" width="1536" height="1024" loading="lazy"></a><figcaption>Диплом о профессиональной переподготовке по психотерапии, Институт им. Бехтерева, 2013</figcaption></figure>
+<figure><a href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2012-scroll.webp" data-zmdoc title="Сертификат специалиста по психотерапии, 2013"><img src="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2012-scroll.webp" alt="Сертификат специалиста по психотерапии, 2013" width="1536" height="1024" loading="lazy"></a><figcaption>Сертификат специалиста по психотерапии, 2013</figcaption></figure>
+<figure><a href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2011-scroll.webp" data-zmdoc title="Сертификат специалиста по психиатрии, Центр им. Сербского, 2016"><img src="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2011-scroll.webp" alt="Сертификат специалиста по психиатрии, Центр им. Сербского, 2016" width="1536" height="1024" loading="lazy"></a><figcaption>Сертификат специалиста по психиатрии, Центр им. Сербского, 2016</figcaption></figure>
+<figure><a href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2009-scroll.webp" data-zmdoc title="Повышение квалификации по психиатрии, Центр им. Сербского, 2016"><img src="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2009-scroll.webp" alt="Повышение квалификации по психиатрии, Центр им. Сербского, 2016" width="1536" height="1024" loading="lazy"></a><figcaption>Повышение квалификации по психиатрии, Центр им. Сербского, 2016</figcaption></figure>
+<figure><a href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2015-scroll.webp" data-zmdoc title="Сертификат специалиста по психотерапии, Институт им. Карвасарского, 2018"><img src="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2015-scroll.webp" alt="Сертификат специалиста по психотерапии, Институт им. Карвасарского, 2018" width="1536" height="1024" loading="lazy"></a><figcaption>Сертификат специалиста по психотерапии, Институт им. Карвасарского, 2018</figcaption></figure>
+<figure><a href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2018-scroll.webp" data-zmdoc title="Повышение квалификации, Институт им. Карвасарского, 2018"><img src="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2018-scroll.webp" alt="Повышение квалификации, Институт им. Карвасарского, 2018" width="1536" height="1024" loading="lazy"></a><figcaption>Повышение квалификации, Институт им. Карвасарского, 2018</figcaption></figure>
+<figure><a href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2010-scroll.webp" data-zmdoc title="Повышение квалификации «Современная когнитивно-поведенческая психотерапия», 2022"><img src="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/nina-2010-scroll.webp" alt="Повышение квалификации «Современная когнитивно-поведенческая психотерапия», 2022" width="1536" height="1024" loading="lazy"></a><figcaption>Повышение квалификации «Современная когнитивно-поведенческая психотерапия», 2022</figcaption></figure>
+</div>
+        </div></details>
+      </div>
+
+      <div class="au">
+        <figure class="portrait-frame"><img src="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/darya-gallery.jpg" alt="Сказочный портрет: Дарья Фигурнова" width="1122" height="1402" loading="lazy"></figure>
+        <h3>Дарья Фигурнова</h3>
+        <div class="role">психолог · журналист · автор музыки</div>
+        <p class="tag">«Я слышу сказку раньше, чем она написана»</p>
+        <p>Шорох старой карты, дыхание моря у борта, скрип деревянного моста, далёкий колокол на башне — для меня у каждой истории есть свой звук. Я пишу музыку к каждой сказке и собираю вокруг неё целый мир звуков, чтобы, закрыв глаза, ты по-настоящему оказался там.</p>
+        <p>А ещё мы с Ниной вместе придумываем, куда отправится слушатель: в каюту старинного корабля, на рыцарский турнир, в город, где ночью разрешено ничего не решать. Моя задача — чтобы ни одна сказка не была похожа на другую и каждую хотелось слушать снова.</p>
+        <div class="part"><b>В сказках:</b> пишу музыку и звуковое сопровождение, вместе с Ниной придумываю идеи, яркие повороты и страны, куда отправляется герой.</div>
+        <details class="edu"><summary>Образование и опыт</summary><div class="eb">
+          <style>.zm .darya-diplomas{display:grid;gap:18px;margin:10px 0 2px}.zm .darya-diplomas figure{margin:0;min-width:0;text-align:center}.zm .darya-diplomas figure>a:first-child{display:block;border-radius:9px;overflow:hidden;box-shadow:0 6px 15px #2c1c0f55}.zm .darya-diplomas img{display:block;width:100%;height:auto;cursor:zoom-in}.zm .darya-diplomas figcaption{font-size:clamp(15px,2vw,18px);line-height:1.4;margin:8px 0 3px}.zm .darya-diplomas .darya-original{color:var(--gold,#e9c46a);font-size:15px;text-decoration:underline;text-underline-offset:3px}.zm .darya-diplomas a:focus-visible{outline:2px solid #e9c46a;outline-offset:3px}</style><p class="dh">Дипломы <small>(нажми на свиток, чтобы увеличить)</small></p><div class="darya-diplomas"><figure><a href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/daria-psychology-scroll.png" data-zmdoc title="Профессиональная переподготовка «Психология», Институт им. Б. Д. Карвасарского, 2024 — свиток"><img src="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/daria-psychology-scroll.png" alt="Профессиональная переподготовка «Психология», Институт им. Б. Д. Карвасарского, 2024" width="1536" height="1024" loading="lazy"></a><figcaption>Профессиональная переподготовка «Психология», Институт им. Б. Д. Карвасарского, 2024</figcaption><a class="darya-original" href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/daria-psychology-original.jpg" data-zmdoc title="Профессиональная переподготовка «Психология», Институт им. Б. Д. Карвасарского, 2024 — оригинал">Посмотреть оригинал диплома</a></figure><figure><a href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/daria-journalism-scroll.png" data-zmdoc title="Бакалавриат «Журналистика», МГУ имени М. В. Ломоносова, 2020 — свиток"><img src="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/daria-journalism-scroll.png" alt="Бакалавриат «Журналистика», МГУ имени М. В. Ломоносова, 2020" width="1536" height="1024" loading="lazy"></a><figcaption>Бакалавриат «Журналистика», МГУ имени М. В. Ломоносова, 2020</figcaption><a class="darya-original" href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/blocks/docs/daria-journalism-original.jpg" data-zmdoc title="Бакалавриат «Журналистика», МГУ имени М. В. Ломоносова, 2020 — оригинал">Посмотреть оригинал диплома</a></figure></div>
+        </div></details>
+      </div>
+    </div>
+    <p class="promise">Мы пишем словами и звуками. А дорисовываешь ты.</p>
+  </section>
+
+  <section id="voprosy">
+    <h2>Частые вопросы</h2>
+    <p class="lead">Если чего-то здесь нет — напиши нам, ответим.</p>
+    <div class="faq">
+      <details><summary>Что такое сказка-медитация?</summary><p>Это аудиосказка для взрослых на 20–40 минут. Ты слушаешь её с закрытыми глазами, расслабляешься и вместе с героем проходишь историю, в которой твоя заморочка постепенно распутывается. Это не лекция и не совет — это путешествие.</p></details>
+      <details><summary>Чем это отличается от обычной медитации?</summary><p>В медитации бывает трудно удерживать внимание. Здесь тебе не нужно освобождать голову от мыслей — можно просто следовать за историей. Сюжет сам удерживает внимание, а внутри него работают приёмы психотерапии.</p></details>
+      <details><summary>Можно ли слушать перед сном? А если я засну?</summary><p>Можно. Многие сказки для этого и созданы. Если заснёшь на середине — ничего страшного: расслабление уже сделало своё дело. Захочется — дослушаешь в другой раз.</p></details>
+      <details><summary>Сколько раз нужно слушать?</summary><p>Слушай в своём темпе. Можно вернуться к сказке несколько раз, если хочется: каждый раз ты можешь заметить в ней что-то новое.</p></details>
+      <details><summary>Можно ли детям и подросткам?</summary><p>Наши сказки — для взрослых, от 16 лет. На Выходной ярмарке собраны истории для родителей: о детях и подростках, о капризах, бунте и о том, как не потерять связь с ребёнком. Эти истории адресованы родителям, а не самому ребёнку.</p></details>
+      <details><summary>Можно ли за рулём или на работе?</summary><p>Нет. Сказки погружают в расслабление, поэтому слушай их только там, где можно спокойно закрыть глаза.</p></details>
+      <details><summary>Как купить и что я получу?</summary><p>Можно купить одну сказку — она останется у тебя навсегда. А можно взять подписку на месяц, 3, 6 месяцев или год — тогда открыты все сказки царства и каждая новая. Оплата разовая, без автосписаний: за 3 дня до конца срока мы напомним. <b>Покупка откроется после публикации записей Царства.</b></p></details>
+      <details><summary>Сказка заменит психотерапевта?</summary><p>Нет — и мы честно об этом говорим. Сказка — это поддержка, тёплые руки в трудную минуту. Если тебе тяжело долго или очень сильно, обязательно обратись к врачу. Сказка может быть рядом с лечением, но не вместо него.</p></details>
+    </div>
+  </section>
+
+  <section id="berezhno">
+    <div class="care">
+      <b>Если тебе сейчас очень тяжело</b>
+      Сказки помогают успокоиться и переждать трудную минуту, но они не заменяют живую помощь. Если ты думаешь о том, чтобы причинить себе вред, или чувствуешь, что не справляешься, — позвони прямо сейчас по номеру <a href="tel:112">112</a>, скажи близкому человеку, что тебе плохо, или обратись к врачу. Ты можешь обратиться за помощью.
+    </div>
+  </section>
+
+  <section id="dokumenty" style="margin-top:56px">
+    <p style="text-align:center;font-size:14px;color:var(--fg2);margin:0">
+      <b style="color:var(--cr);font-weight:400;border:1px solid var(--gold);border-radius:6px;padding:1px 7px;margin-right:6px">16+</b>
+      Сказки-медитации — информационный и релаксационный контент, не медицинская услуга и не замена лечению.<br>
+      <a href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/docs/politika.html" target="_blank" style="color:var(--cr)">Политика конфиденциальности</a> ·
+      <a href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/docs/soglasie.html" target="_blank" style="color:var(--cr)">Согласие на обработку персональных данных</a> ·
+      <a href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/docs/oferta.html" target="_blank" style="color:var(--cr)">Публичная оферта</a> ·
+      <a href="https://zamarochie-kingdom-web.website.yandexcloud.net/site/docs/soglashenie.html" target="_blank" style="color:var(--cr)">Пользовательское соглашение</a>
+    </p>
+  </section>
+
+</div></div>
+<div id="zmlb"><img alt=""><p></p></div>
+<script>(function(){var lb=document.getElementById("zmlb");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-zmdoc]");if(a){e.preventDefault();lb.querySelector("img").src=a.href;lb.querySelector("p").textContent=a.title;lb.classList.add("on");return}if(e.target.closest&&e.target.closest("#zmlb"))lb.classList.remove("on")});document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("on")})})();</script>
+<style>
+/* Контакты и нижняя строка Тильды продолжают палитру сайта. */
+#rec6564162501,#rec6564182501{background-color:#4a3a2d!important;color:#f3e7d3}
+#rec6564162501 .t484__uptitle,#rec6564162501 .t484__descr,#rec6564182501 .t345-text{font-family:ZBonche,serif!important;color:#f3e7d3!important}
+#rec6564162501 .t484__title{font-family:ZKalissa,ZBonche,serif!important;color:#f6dcb0!important;font-weight:400}
+#rec6564162501 .t-btnflex,#rec6564162501 .t-btnflex__text{font-family:ZBonche,serif!important;color:#f6dcb0!important}
+#rec6564162501 .t-btnflex{background:#4a3a2d!important;border:1px solid #d5ad63!important;border-radius:28px}
+#rec6564182501 .t345-wrapper{border-top-color:#e9c46a45!important}
+#rec6564182501 .t-sociallinks__svg path[fill]{fill:#f6dcb0}
+</style><style>#rec6988716401,#rec6988716501,#rec6988716401 .t-cover,#rec6988716501 .t-container{background-color:#332316!important}</style>
